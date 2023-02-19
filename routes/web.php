@@ -23,3 +23,7 @@ Route::get('/portal', function () {
     return view('auth.login');
 })->name('portal');
 
+Route::get('/dashboard', function () {
+    return view('portal.admin.dashboard');
+})->name('dashboard');
+
