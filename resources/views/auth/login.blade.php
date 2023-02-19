@@ -7,9 +7,10 @@
             <div class="card auth-card">
                 <div class="card-body">
                     <div class="row">
-                        <div class="col-xl-6 left-pane" style="background: url('{{ asset('/images/left-bg.jpg') }}'); background-size: cover; background-position: center center;">
+                        <div class="col-xl-6 left-pane" style="background-image: url('{{ asset('/images/IMDINP logo.png') }}')">
                             <img src="{{ asset('/images/STCA logo.png') }}" alt="DOT logo.png" class="logo">
-                            <h5 class="auth-heading">Tourist Arrival Management System</h5>
+                            <h5 class="auth-heading">Tourism Arrival management system</h5>
+                            <span class="auth-subheading">Province of Sorsogon</span>
                         </div>
                         <div class="col-xl-6 right-pane">
                             <div class="d-flex justify-content-center">

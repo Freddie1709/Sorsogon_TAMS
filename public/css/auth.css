@@ -53,6 +53,11 @@
     border-radius: 15px 0px 0px 15px;
 
     padding: 3%;
+
+    background-color: #003d90;
+
+    background-position: right -120px bottom -120px;;
+    background-repeat: no-repeat;
 }
 
 .auth-heading {
@@ -171,7 +176,15 @@
 }
 
 .left-pane .auth-heading {
-    width: 50%;
+    width: 100%;
+
+    color: #fff;
 
     margin-top: 1rem;
+
+    font-size: 2.3rem;
+}
+
+.left-pane .auth-subheading {
+    color: #fff;
 }
