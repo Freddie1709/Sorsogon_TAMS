@@ -5,13 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-    <title>TAMS | Sorsogon Tourist Arrival Management System</title>
+    {{-- <title>TAMS | Sorsogon Tourist Arrival Management System</title> --}}
+    <title>@yield('title')</title>
 
     <link rel="icon" type="image/png" href="{{ asset('images/STCA logo.png') }}">
 
     {{-- Bootstrap --}}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <!-- FullCalendar -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.10.0/main.css" />
+
+    {{-- Datatables --}}
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.3/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" type="text/css"
+        ref="https://cdn.datatables.net/fixedcolumns/4.0.0/css/fixedColumns.bootstrap5.min.css">
+    <link rel="stylesheet" type="text/css"
+        href="https://cdn.datatables.net/responsive/2.2.9/css/responsive.bootstrap5.min.css">
+
+    {{-- Select2 --}}
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
     {{-- Local CSS --}}
     <link rel="stylesheet" href="{{ asset('css/portal.css') }}">
@@ -42,7 +56,7 @@
                 </span>
 
                 <div class="text logo-text">
-                    <span class="name">T.A.M.S.</span>
+                    <span class="name">TAMS</span>
                     <span class="profession">Province of Sorsogon</span>
                 </div>
             </div>
@@ -53,10 +67,10 @@
         <div class="menu-bar">
             <div class="menu">
 
-                <li class="search-box">
+                {{-- <li class="search-box">
                     <i class='bx bx-search icon'></i>
                     <input type="text" placeholder="Search...">
-                </li>
+                </li> --}}
 
                 <ul class="menu-links">
                     <li class="nav-link {{ request()->segment(1) == 'dashboard' ? 'nav-active' : '' }}"
@@ -67,9 +81,9 @@
                         </a>
                     </li>
 
-                    <li class="nav-link"
-                        data-tippy-content="Attendance" data-tippy-arrow="false">
-                        <a href="">
+                    <li class="nav-link {{ request()->segment(1) == 'establishments' ? 'nav-active' : '' }}"
+                        data-tippy-content="Establishments" data-tippy-arrow="false">
+                        <a href="{{ route('establishments') }}">
                             <i class='bx bxs-building-house icon'></i>
                             <span class="text nav-text">Establishments</span>
                         </a>
@@ -142,41 +156,123 @@
 
     </nav>
 
-    <section class="home">
-        <nav>
-            <div class="nav">
-                <div class="container">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div class="d-flex align-items-center">
-                            <img src="{{ asset('images/logo.png') }}" class="th-logo" alt="">
-                            {{-- <div class="search-wrapper ms-4">
-                                <span class="search-input"  data-bs-toggle="modal" data-bs-target="#exampleModal">Search by NPI</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
-                                    stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                    stroke-width="2" class="feather feather-search" viewBox="0 0 24 24">
-                                    <defs></defs>
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <path d="M21 21l-4.35-4.35"></path>
-                                </svg>
-                            </div> --}}
-                        </div>
-
-                        <div class="affiliates-logos">
-                            <img src="{{ asset('/images/SP logo.png') }}" alt="DOT logo.png">
-                            <img src="{{ asset('/images/DOT logo.png') }}" alt="DOT logo.png">
+    <section class="home row">
+        <div class="col-xl-9">
+            <nav>
+                <div class="nav">
+                    <div class="container">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center">
+                                {{-- <div class="search-wrapper ms-4">
+                                    <span class="search-input"  data-bs-toggle="modal" data-bs-target="#exampleModal">Search by NPI</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
+                                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                        stroke-width="2" class="feather feather-search" viewBox="0 0 24 24">
+                                        <defs></defs>
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <path d="M21 21l-4.35-4.35"></path>
+                                    </svg>
+                                </div> --}}
+                            </div>
+    
+                            <div class="affiliates-logos">
+                                <img src="{{ asset('/images/SP logo.png') }}" alt="DOT logo.png">
+                                <img src="{{ asset('/images/DOT logo.png') }}" alt="DOT logo.png">
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </nav>
+            </nav>
+    
+            <main>
+                <div class="container">
+                    @yield('main-content')
+                </div>
+            </main>
+        </div>
+        <div class="col-xl-3" style="padding: 0px;">
+            <div class="right-sidebar">
+                {{-- <div class="row time-date">
+                    <div class="col-xl-6 text-left">
+                        <h3>Feb 19</h3>
+                        <p>Sun. 2023</p>
+                    </div>
+                    <div class="col-xl-6 text-right">
+                        <h3>5:44 AM</h3>
+                        <p>Manila, PH (GMT+8)</p>
+                    </div>
+               </div> --}}
+               <div class="time-date">
+                    <div class="date-wpr">
+                        <span class="date-span">
+                            <i class='bx bxs-calendar' ></i>
+                            <span id="day">Tue,</span>
+                            <span id="date">Feb 1</span>
+                        </span>
+                        
+                    </div>
+                    <div class="time-wpr">
+                        <span class="time-span">
+                            <i class='bx bxs-time-five'></i>
+                            <span id="time">5:44 AM</span>
+                            <span id="zone">GMT+8</span>
+                        </span>
+                    </div>
+               </div>
 
-        <main>
-            <div class="container">
-                @yield('main-content')
+               <div class="row">
+                    <div id="calendar"></div>
+               </div>
+               <div class="row">
+                    <div class="upcoming-events d-flex align-items-center">
+                        <i class='bx bxs-calendar-event' ></i>
+                        <h4>Upcoming Events</h4>
+                    </div>
+               </div>
+               <div class="row">
+                {{-- <table class="event-tbl table" style="width: 100%">
+                    <thead>
+                        <th></th>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Juan Dela Cruz</td>
+                        </tr>
+                    </tbody>
+                </table> --}}
+                    <div class="event-wpr">
+                        <div class="event">
+                            <div>
+                                <h5>Feb 1</h5>
+                                <p>2023</p>
+                            </div>
+                            <div class="divider"></div>
+                            <div>
+                                <h5>Event Name</h5>
+                                <p>Sorsogon City</p>
+                            </div>
+                        </div>
+                        <div class="event">
+                            <div>
+                                <h5>Feb 1</h5>
+                                <p>2023</p>
+                            </div>
+                            <div class="divider"></div>
+                            <div>
+                                <h5>Event Name</h5>
+                                <p>Sorsogon City</p>
+                            </div>
+                        </div>
+                    </div>
+               </div>
             </div>
-        </main>
+        </div>
     </section>
 
+    {{-- Vue.js --}}
+    <script src="https://js.pusher.com/7.2/pusher.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+    
     {{-- JQuery --}}
     <script src="https://code.jquery.com/jquery-3.6.0.js"
         integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk=" crossorigin="anonymous"></script>
@@ -190,6 +286,30 @@
 
     {{-- Tippy --}}
     <script src="https://unpkg.com/tippy.js@6"></script>
+
+    {{-- Datatables Js --}}
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js">
+    </script>
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.3/js/dataTables.bootstrap5.min.js">
+    </script>
+    <script type="text/javascript" charset="utf8"
+        src="https://cdn.datatables.net/fixedcolumns/4.0.0/js/dataTables.fixedColumns.min.js"></script>
+    <script type="text/javascript" charset="utf8"
+        src="https://cdn.datatables.net/responsive/2.2.9/js/responsive.bootstrap5.min.js"></script>
+    <script type="text/javascript" charset="utf8"
+        src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
+
+    {{-- FullCalendar --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.10.0/main.js"></script>
+
+    {{-- Chart.js --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.8.0/chart.min.js"
+        integrity="sha512-sW/w8s4RWTdFFSduOTGtk4isV1+190E/GghVffMA9XczdJ2MDzSzLEubKAs5h0wzgSJOQTRYyaz73L3d6RtJSg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    {{-- Select2 --}}
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 
     {{-- Local JS --}}
     <script type="javascript" src="{{ asset('js/main.js') }}"></script>
@@ -215,6 +335,114 @@
             });
 
         })
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+        var calendarEl = document.getElementById('calendar');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            headerToolbar: {
+                left: 'dayGridMonth,listMonth',
+                center: '',
+                right: 'title'
+            },
+            timeFormat: 'H(:mm)',
+            events: [
+            {
+                title: 'Juana Dela Cruz',
+                start: '2023-02-10T00:00:00',
+                textColor: '#fff',
+                backgroundColor: '#FF6B00',
+                end: '2023-02-10T24:00:00',
+            },
+            {
+                title: 'Pedro Santiago',
+                start: '2023-02-03T00:00:00',
+                textColor: '#fff',
+                backgroundColor: '#458ac3',
+                end: '2023-02-04T24:00:00',
+            }
+            ]
+        });
+
+        calendar.render();
+
+        // DataTable
+
+        // $('.event-tbl').DataTable({
+        //     scrollX: true,
+        //     pagingType: 'full_numbers',
+        //     "oLanguage": {
+        //         "oPaginate": {
+        //             "sNext": '<i class="bx bx-chevron-right pagination-icon"></i>',
+        //             "sPrevious": '<i class="bx bx-chevron-left pagination-icon"></i>',
+        //             "sFirst": '<i class="bx bx-chevrons-left pagination-icon"></i>',
+        //             "sLast": '<i class="bx bx-chevrons-right pagination-icon"></i>'
+        //         }
+        //     }
+        // });
+
+        // var calendarInit = false;
+
+        // $('#myTab a').on('shown.bs.tab', function (e) {
+        //     if($(e.target).attr('href') == '#leave' && !calendarInit) {
+        //         calendar.render();
+        //     }
+        // });
+
+        // var dateNow = moment().format('MMM DD, YYYY');
+        // var day = moment().day();
+
+        // if (day === 1) {
+        //     var output = "Mon";
+        // } else if (day === 2) {
+        //     var output = "Tue";
+        // } else if (day === 3) {
+        //     var output = "Wed";
+        // } else if (day === 4) {
+        //     var output = "Thu";
+        // } else if (day === 5) {
+        //     var output = "Fri";
+        // } else if (day === 6) {
+        //     var output = "Sat";
+        // } else  {
+        //     var output = "Sun";
+        // }
+
+        // $('#dateNow').html(dateNow);
+        // $('#day').html(output);
+
+        // function showTime(){
+        //     var date = new Date();
+        //     var h = date.getHours(); // 0 - 23
+        //     var m = date.getMinutes(); // 0 - 59
+        //     var session = "AM";
+            
+        //     if(h == 0){
+        //         h = 12;
+        //     }
+            
+        //     if(h > 12){
+        //         h = h - 12;
+        //         session = "PM";
+        //     }
+            
+        //     h = (h < 10) ? "0" + h : h;
+        //     m = (m < 10) ? "0" + m : m;
+            
+        //     var time = h + ":" + m  + " " + session;
+        //     document.getElementById("MyClockDisplay").innerText = time;
+        //     document.getElementById("MyClockDisplay").textContent = time;
+            
+        //     setTimeout(showTime, 1000);
+            
+        // }
+
+        // showTime();
+
+    });
     </script>
 
 </body>

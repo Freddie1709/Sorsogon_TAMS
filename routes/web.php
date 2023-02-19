@@ -27,3 +27,7 @@ Route::get('/dashboard', function () {
     return view('portal.admin.dashboard');
 })->name('dashboard');
 
+Route::get('/establishments', function () {
+    return view('portal.admin.establishments.index');
+})->name('establishments');
+
