@@ -89,9 +89,9 @@
                         </a>
                     </li>
 
-                    <li class="nav-link"
-                        data-tippy-content="Payroll" data-tippy-arrow="false">
-                        <a href="">
+                    <li class="nav-link {{ request()->segment(1) == 'tourists' ? 'nav-active' : '' }}"
+                        data-tippy-content="Tourists" data-tippy-arrow="false">
+                        <a href="{{ route('tourists') }}">
                             <i class='bx bxs-group icon'></i>
                             <span class="text nav-text">Tourists</span>
                         </a>
@@ -223,44 +223,44 @@
                <div class="row">
                     <div id="calendar"></div>
                </div>
-               <div class="row">
+               <div class="d-flex align-items-center justify-content-between" style="margin-top: 40px;">
                     <div class="upcoming-events d-flex align-items-center">
                         <i class='bx bxs-calendar-event' ></i>
                         <h4>Upcoming Events</h4>
                     </div>
+                    <div class="d-flex">
+                        <button data-tippy-content="Add new event" data-tippy-arrow="false"
+                            type="submit" class="btn-table">
+                            <i class='bx bx-calendar-plus'></i>
+                        </button>
+                    </div>
                </div>
                <div class="row">
-                {{-- <table class="event-tbl table" style="width: 100%">
-                    <thead>
-                        <th></th>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Juan Dela Cruz</td>
-                        </tr>
-                    </tbody>
-                </table> --}}
                     <div class="event-wpr">
                         <div class="event">
                             <div>
-                                <h5>Feb 1</h5>
-                                <p>2023</p>
+                                <img src="{{ asset('/images/SP logo.png') }}" alt="DOT logo.png">
                             </div>
-                            <div class="divider"></div>
                             <div>
                                 <h5>Event Name</h5>
                                 <p>Sorsogon City</p>
+                            </div>
+                            <div>
+                                <h5>Feb 1</h5>
+                                <p>2023</p>
                             </div>
                         </div>
                         <div class="event">
                             <div>
-                                <h5>Feb 1</h5>
-                                <p>2023</p>
+                                <img src="{{ asset('/images/SP logo.png') }}" alt="DOT logo.png">
                             </div>
-                            <div class="divider"></div>
                             <div>
                                 <h5>Event Name</h5>
                                 <p>Sorsogon City</p>
+                            </div>
+                            <div>
+                                <h5>Feb 1</h5>
+                                <p>2023</p>
                             </div>
                         </div>
                     </div>
@@ -346,7 +346,7 @@
             headerToolbar: {
                 left: 'dayGridMonth,listMonth',
                 center: '',
-                right: 'title'
+                right: ''
             },
             timeFormat: 'H(:mm)',
             events: [
@@ -371,18 +371,24 @@
 
         // DataTable
 
-        // $('.event-tbl').DataTable({
-        //     scrollX: true,
-        //     pagingType: 'full_numbers',
-        //     "oLanguage": {
-        //         "oPaginate": {
-        //             "sNext": '<i class="bx bx-chevron-right pagination-icon"></i>',
-        //             "sPrevious": '<i class="bx bx-chevron-left pagination-icon"></i>',
-        //             "sFirst": '<i class="bx bx-chevrons-left pagination-icon"></i>',
-        //             "sLast": '<i class="bx bx-chevrons-right pagination-icon"></i>'
-        //         }
-        //     }
-        // });
+        $('.table').DataTable({
+            scrollX: true,
+            pagingType: 'full_numbers',
+            "oLanguage": {
+                "oPaginate": {
+                    "sNext": '<i class="bx bx-chevron-right pagination-icon"></i>',
+                    "sPrevious": '<i class="bx bx-chevron-left pagination-icon"></i>',
+                    "sFirst": '<i class="bx bx-chevrons-left pagination-icon"></i>',
+                    "sLast": '<i class="bx bx-chevrons-right pagination-icon"></i>'
+                }
+            }
+        });
+
+        $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function(e){
+            $($.fn.dataTable.tables(true)).DataTable()
+                .columns.adjust()
+                .responsive.recalc();
+        }); 
 
         // var calendarInit = false;
 

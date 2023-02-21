@@ -31,3 +31,7 @@ Route::get('/establishments', function () {
     return view('portal.admin.establishments.index');
 })->name('establishments');
 
+Route::get('/tourists', function () {
+    return view('portal.admin.tourists.index');
+})->name('tourists');
+
