@@ -51,14 +51,33 @@
 }
 
 .form-control {
-    font-size: .8rem;
+    border-radius: 10px;
+
+    background-color: var(--body-color);
+    color: var(--text-color);
+
+    padding: 0.5rem 1.5rem;
+
+    font-size: 0.8rem;
     font-family: var(--roboto);
 
-    border-radius: 30px;
+    transition: all 0.3s ease-in-out;
+}
 
-    padding: 0.5rem 1rem;
+.form-control:hover {
+    font-weight: 700;
+}
 
-    transition: all 0.2s ease;
+.form-row {
+    padding: .5rem 0rem;
+}
+
+label {
+    font-size: .8rem;
+    font-weight: var(--Bold);
+    font-family: var(--roboto);
+
+    margin-left: 3px;
 }
 
 /* ===== Sidebar ===== */
@@ -577,8 +596,22 @@ body.dark .mode .sun-moon i.moon{
     font-family: var(--barabara);
 }
 
-.table-card {
-    padding: 2rem;
+.card-header {
+    background-color: var(--body-color);
+    border: none;
+}
+
+.action-wpr {
+    display: flex;
+    /* justify-content: center; */
+    gap: 1rem;
+
+    /* margin-top: 20px; */
+}
+
+.table-card,
+.hotel-card {
+    padding: 1.5rem;
 
     background-color: var(--body-color);
     
@@ -588,6 +621,10 @@ body.dark .mode .sun-moon i.moon{
     -webkit-box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
     -moz-box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
     box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+}
+
+.hotel-card {
+    width: 33%;
 }
 
 .filter-wrp {
@@ -633,10 +670,172 @@ body.dark .mode .sun-moon i.moon{
     padding: 0.5rem 1rem;
 }
 
-.btn-filter i {
+.btn-filter i,
+.btn-add i,
+.btn-save i {
     font-size: 1.3rem;
 
     margin-right: 8px;
+}
+
+.btn-add {
+    border-radius: 30px;
+    border: none;
+
+    font-size: .8rem;
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
+
+    background-color: var(--primaryColor);
+    color: var(--body-color);
+
+    display: flex;
+    align-items: center;
+
+    padding: 0.5rem 1rem;
+
+    margin-bottom: 30px;
+}
+
+.hotel-card-wpr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.hotel-card h3 {
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
+
+    margin-top: 20px;
+}
+
+.hotel-card .location,
+.hotel-card .room,
+.hotel-card .desc {
+    font-size: .8rem;
+    font-family: var(--roboto);
+}
+
+.hotel-card .desc {
+    margin-top: 20px;
+}
+
+.hotel-card .est {
+    font-size: .8rem;
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
+
+    padding: .5rem 1rem;
+
+    background-color: var(--primary-color);
+    color: var(--text-color);
+
+    border-radius: 30px;
+}
+
+.hotel-card .status {
+    font-size: .8rem;
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
+
+    padding: .5rem 1rem;
+
+    background-color: var(--secondaryColor);
+    color: var(--body-color);
+
+    border-radius: 30px;
+}
+
+.hotel-card .stat {
+    margin-top: 20px;
+}
+
+.no-hotel {
+    padding: 3rem;
+
+    width: 33%;
+
+    background-color: var(--primary-color);
+
+    border-radius: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* height: 80%; */
+}
+
+.no-hotel .bxs-plus-circle {
+    font-size: 4rem;
+}
+
+.no-hotel .btn-hotel {
+    border: none;
+
+    color: #aeaeae;
+}
+
+.no-hotel .btn-hotel:hover {
+    color: var(--primaryColor);
+}
+
+.no-hotel h4 {
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
+
+    color: #aeaeae;
+}
+
+/* Modal */
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: var(--Bold);
+    font-family: var(--roboto);
+
+    display: flex;
+    align-items: center;
+}
+
+.modal-title i {
+    font-size: 2rem;
+
+    margin-right: 8px;
+}
+
+.modal-content {
+    border-radius: 20px;
+}
+
+.modal-header {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+
+    border-bottom: none;
+}
+
+.modal-header .btn-close {
+    margin: 0px;
+}
+
+.btn-save {
+    border-radius: 30px;
+    border: none;
+
+    font-size: .8rem;
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
+
+    background-color: var(--primaryColor);
+    color: var(--body-color);
+
+    display: flex;
+    align-items: center;
+
+    padding: 0.5rem 1rem;
 }
 
 /* Tabs */
@@ -700,7 +899,7 @@ div.dataTables_wrapper div.dataTables_length select {
 }
 
 div.dataTables_wrapper div.dataTables_filter input {
-    width: 70%;
+    width: 80%;
 }
 
 .pagination > li > a, 

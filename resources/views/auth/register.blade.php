@@ -33,22 +33,30 @@
                                     </div>
                                     <div class="form-row">
                                         <input type="text" class="form-control form-auth @error('email') is-invalid @enderror" name="email" placeholder="Email Address" value="{{ old('email') }}" required autocomplete="email" autofocus>
-                                        @error('email')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
+                                            @error('email')
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $message }}</strong>
+                                                </span>
+                                            @enderror
+                                    </div>
+                                    <div class="form-row row">
+                                        <div class="col-xl-6">
+                                            <input type="password" class="form-control form-auth @error('password') is-invalid @enderror" name="password" placeholder="Password" required autocomplete="current-password">
+                                            @error('password')
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $message }}</strong>
+                                                </span>
+                                            @enderror
+                                        </div>
+                                        <div class="col-xl-6">
+                                            <input id="password-confirm" type="password" class="form-control" name="password_confirmation" placeholder="Confirm password" required autocomplete="new-password">
+                                        </div>
                                     </div>
                                     <div class="form-row">
-                                        <input type="password" class="form-control form-auth @error('password') is-invalid @enderror" name="password" placeholder="Password" required autocomplete="current-password">
-                                        @error('password')
-                                            <span class="invalid-feedback" role="alert">
-                                                <strong>{{ $message }}</strong>
-                                            </span>
-                                        @enderror
+                                        <input type="text" class="form-control form-auth" name="position" placeholder="Position" value="{{ old('position') }}" required autocomplete="position">
                                     </div>
                                     <div class="form-row">
-                                        <input id="password-confirm" type="password" class="form-control" name="password_confirmation" placeholder="Confirm password" required autocomplete="new-password">
+                                        <input type="text" class="form-control form-auth" name="cnumber" placeholder="Contact Number" value="{{ old('cnumber') }}" required autocomplete="cnumber">
                                     </div>
                                     <div class="row btn-row">
                                         <button type="submit" class="btn btn-form">

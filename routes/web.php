@@ -35,3 +35,11 @@ Route::get('/tourists', function () {
     return view('portal.admin.tourists.index');
 })->name('tourists');
 
+Route::get('/my-hotel', function () {
+    return view('portal.owner.hotel.index');
+})->name('my-hotel');
+
+Route::get('/arrived-tourists', function () {
+    return view('portal.owner.tourist.index');
+})->name('arrived-tourists');
+

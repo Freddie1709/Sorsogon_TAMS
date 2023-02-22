@@ -81,7 +81,7 @@
                         </a>
                     </li>
 
-                    <li class="nav-link {{ request()->segment(1) == 'establishments' ? 'nav-active' : '' }}"
+                    {{-- <li class="nav-link {{ request()->segment(1) == 'establishments' ? 'nav-active' : '' }}"
                         data-tippy-content="Establishments" data-tippy-arrow="false">
                         <a href="{{ route('establishments') }}">
                             <i class='bx bxs-building-house icon'></i>
@@ -94,6 +94,22 @@
                         <a href="{{ route('tourists') }}">
                             <i class='bx bxs-group icon'></i>
                             <span class="text nav-text">Tourists</span>
+                        </a>
+                    </li> --}}
+
+                    <li class="nav-link {{ request()->segment(1) == 'my-hotel' ? 'nav-active' : '' }}"
+                        data-tippy-content="My Hotel" data-tippy-arrow="false">
+                        <a href="{{ route('my-hotel') }}">
+                            <i class='bx bxs-hotel icon'></i>
+                            <span class="text nav-text">My Hotel</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-link {{ request()->segment(1) == 'arrived-tourists' ? 'nav-active' : '' }}"
+                        data-tippy-content="Arrived Tourists" data-tippy-arrow="false">
+                        <a href="{{ route('arrived-tourists') }}">
+                            <i class='bx bxs-plane-land icon'></i>
+                            <span class="text nav-text">Arrived Tourists</span>
                         </a>
                     </li>
 
