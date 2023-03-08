@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Tourist extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'age',
+        'nationality',
+        'hotel',
+        'purpose',
+        'check_in',
+        'check_in_time',
+        'check_out',
+        'check_out_time',
+        'days',
+        'passport',
+    ];
+}

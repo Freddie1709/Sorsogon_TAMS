@@ -21,7 +21,7 @@
                                 </div>
                             </div>
                             <div class="form-container">
-                                <form method="POST" action="{{ route('login') }}">
+                                <form method="POST" action="{{ route('register') }}">
                                     @csrf
                                     <div class="form-row">
                                         <input type="text" class="form-control form-auth @error('name') is-invalid @enderror" name="name" placeholder="Name" value="{{ old('name') }}" required autocomplete="name" autofocus>
@@ -56,7 +56,7 @@
                                         <input type="text" class="form-control form-auth" name="position" placeholder="Position" value="{{ old('position') }}" required autocomplete="position">
                                     </div>
                                     <div class="form-row">
-                                        <input type="text" class="form-control form-auth" name="cnumber" placeholder="Contact Number" value="{{ old('cnumber') }}" required autocomplete="cnumber">
+                                        <input type="text" class="form-control form-auth" name="contact_no" placeholder="Contact Number" value="{{ old('contact_no') }}" required autocomplete="cnumber">
                                     </div>
                                     <div class="row btn-row">
                                         <button type="submit" class="btn btn-form">

@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Establishment;
+use Illuminate\Support\Facades\Auth;
+
+class EstablishmentController extends Controller
+{
+    
+    public function establishments()
+    {
+        $establishments = Establishment::all();
+
+        return view('portal.admin.establishments.index', compact('establishments'));
+    }
+
+    public function myHotel()
+    {
+        $establishments = Establishment::where('owner_id', Auth::user()->id)->get();
+
+        return view('portal.owner.hotel.index', compact('establishments'));
+    }
+
+    public function add(Request $request)
+    {
+        if($request->file('logo')) {
+            $file = $request->file('logo');
+            $name = $file->getClientOriginalName();
+            $file->move('images/uploads/events', $name);
+            $image = $name;
+        } else {
+            $image = '';
+        }
+
+        Establishment::create( [
+            'logo' => $image,
+            'owner_id' => $request->input('owner_id'),
+            'hotel_name' => $request->input('hotel_name'),
+            'address' => $request->input('address'),
+            'municipality' => $request->input('municipality'),
+            'province' => $request->input('province'),
+            'est_date' => $request->input('est_date'),
+            'rooms' => $request->input('rooms'),
+            'license_no' => $request->input('license_no'),
+            'desc' => $request->input('desc'),
+            // 'status' => $request->input('desc')
+        ]);
+
+        return redirect()->route('my-hotel')->with('message', 'Hotel added successfully!');
+    }
+
+}

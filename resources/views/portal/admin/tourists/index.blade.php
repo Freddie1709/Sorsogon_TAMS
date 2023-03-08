@@ -3,12 +3,13 @@
 @section('title', 'Tourists - TAMS')
     
 @section('main-content')
-    <div class="row page-row">
-        <div class="d-flex align-items-center">
+    @section('page-title')
+        <div class="page-title d-flex align-items-center">
             <i class='bx bxs-group icon'></i>
-            <h2>Tourists</h2>
+            <h5>Tourists</h5>
         </div>
-    </div>
+    @endsection
+    
     <div class="d-flex">
         <div class="filter-wrp">
             <p>Sort by check in date</p>
@@ -24,7 +25,7 @@
     <div class="row">
         <div class="card table-card">
             <div class="card-body">
-                <table class="table table-striped" style="width: 100%">
+                <table class="table page-table" style="width: 100%">
                     <thead>
                         <th>Name</th>
                         <th>Age</th>

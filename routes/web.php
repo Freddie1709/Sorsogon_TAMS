@@ -20,26 +20,33 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/portal', function () {
-    return view('auth.login');
+
+    if(Auth::check()) {
+        return redirect()->route('dashboard');
+    } else {
+        return view('auth.login');
+    }
+    
 })->name('portal');
 
-Route::get('/dashboard', function () {
-    return view('portal.admin.dashboard');
-})->name('dashboard');
+// Dashboard
+Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'dashboard'])->name('dashboard')->middleware('auth');
 
-Route::get('/establishments', function () {
-    return view('portal.admin.establishments.index');
-})->name('establishments');
+// Establishments
+Route::get('/establishments', [App\Http\Controllers\EstablishmentController::class, 'establishments'])->name('establishments')->middleware('auth');
+Route::get('/my-hotel', [App\Http\Controllers\EstablishmentController::class, 'myHotel'])->name('my-hotel')->middleware('auth');
+Route::post('/my-hotel/add', [App\Http\Controllers\EstablishmentController::class, 'add'])->name('add.my-hotel')->middleware('auth');
 
-Route::get('/tourists', function () {
-    return view('portal.admin.tourists.index');
-})->name('tourists');
+// Tourist
+Route::get('/tourists', [App\Http\Controllers\TouristController::class, 'tourists'])->name('tourists')->middleware('auth');
+Route::get('/arrived-tourists', [App\Http\Controllers\TouristController::class, 'arrived'])->name('arrived-tourists')->middleware('auth');
+Route::post('/tourists/add', [App\Http\Controllers\TouristController::class, 'add'])->name('add.tourists')->middleware('auth');
 
-Route::get('/my-hotel', function () {
-    return view('portal.owner.hotel.index');
-})->name('my-hotel');
+// Events
+Route::get('/events', [App\Http\Controllers\EventController::class, 'index'])->name('events')->middleware('auth');
+Route::post('/events/add', [App\Http\Controllers\EventController::class, 'add'])->name('add.events')->middleware('auth');
 
-Route::get('/arrived-tourists', function () {
-    return view('portal.owner.tourist.index');
-})->name('arrived-tourists');
+// Hotspots
+Route::get('/hotspots', [App\Http\Controllers\HotspotController::class, 'index'])->name('hotspots')->middleware('auth');
+Route::post('/hotspots/add', [App\Http\Controllers\HotspotController::class, 'add'])->name('add.hotspots')->middleware('auth');
 

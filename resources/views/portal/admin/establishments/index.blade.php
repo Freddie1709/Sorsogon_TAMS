@@ -3,12 +3,12 @@
 @section('title', 'Establishments - TAMS')
     
 @section('main-content')
-    <div class="row page-row">
-        <div class="d-flex align-items-center">
+    @section('page-title')
+        <div class="page-title d-flex align-items-center">
             <i class='bx bxs-building-house icon'></i>
-            <h2>Establishments</h2>
+            <h5>Establishments</h5>
         </div>
-    </div>
+    @endsection
 
     <div class="row">
         <ul class="nav nav-tabs" id="myTab" role="tablist">
@@ -38,7 +38,7 @@
                 <div class="col-lg-12">
                     <div class="card table-card">
                         <div class="card-body">
-                            <table class="table table-striped" style="width: 100%">
+                            <table class="table page-table" style="width: 100%">
                                 <thead>
                                     <th>Action</th>
                                     <th>Name</th>
@@ -49,34 +49,22 @@
                                     <th>Rooms</th>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td class="td-action">
-                                            <button data-tippy-content="Add new event" data-tippy-arrow="false"
-                                                type="submit" class="btn-table">
-                                                <i class='bx bx-group'></i>
-                                            </button>
-                                        </td>
-                                        <td>Recidencia Del Hamor</td>
-                                        <td class="td-address">Inlagadian, Casiguran, Sorsogon,Casiguran</td>
-                                        <td>09177745349</td>
-                                        <td>Lory Pifano</td>
-                                        <td>General Manager</td>
-                                        <td class="td-rooms">23</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="td-action">
-                                            <button data-tippy-content="Add new event" data-tippy-arrow="false"
-                                                type="submit" class="btn-table">
-                                                <i class='bx bx-group'></i>
-                                            </button>
-                                        </td>
-                                        <td>Vitton Beach Resort</td>
-                                        <td class="td-address">Pioduran Road, Purok 7, Dancalan, Donsol, Sorsogon,Donsol</td>
-                                        <td>09175444089</td>
-                                        <td>Annie P. Buenaagua</td>
-                                        <td>Booking Manager</td>
-                                        <td class="td-rooms">46</td>
-                                    </tr>
+                                    @foreach ($establishments as $establishment)
+                                        <tr>
+                                            <td class="td-action">
+                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"
+                                                    type="submit" class="btn-table">
+                                                    <i class='bx bx-group'></i>
+                                                </button>
+                                            </td>
+                                            <td>{{ $establishment->hotel_name }}</td>
+                                            <td class="td-address">{{ $establishment->address }}, {{ $establishment->municipality }}, {{ $establishment->province }}</td>
+                                            <td>09177745349</td>
+                                            <td>Lory Pifano</td>
+                                            <td>General Manager</td>
+                                            <td class="td-rooms">{{ $establishment->rooms }}</td>
+                                        </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -90,7 +78,7 @@
                 <div class="col-lg-12">
                     <div class="card table-card">
                         <div class="card-body">
-                            <table class="table table-striped" style="width: 100%">
+                            <table class="table page-table" style="width: 100%">
                                 <thead>
                                     <th>Action</th>
                                     <th>Name</th>

@@ -27,9 +27,6 @@
     {{-- Select2 --}}
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 
-    {{-- Local CSS --}}
-    <link rel="stylesheet" href="{{ asset('css/portal.css') }}">
-
     {{-- Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +41,31 @@
 
     {{-- Icons --}}
     <link href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" rel="stylesheet">
+
+    {{-- TinyMCE --}}
+    <script src="https://cdn.tiny.cloud/1/0gi9ii1xyute0e1jx10sm5n1v3g8fqz86psea8bldtq24ojk/tinymce/6/tinymce.min.js"
+        referrerpolicy="origin"></script>
+
+    <script>
+        tinymce.init({
+            selector: 'textarea',
+            content_style: "body { font-size: 14px; font-family: 'Poppins', sans-serif; }",
+            plugins: [
+                // 'a11ychecker','advlist','advcode','advtable','autolink','checklist','export',
+                // 'lists','link','image','charmap','preview','anchor','searchreplace','visualblocks',
+                // 'powerpaste','fullscreen','formatpainter','insertdatetime','media','table','help','wordcount'
+                'advlist', 'autolink',
+                'lists', 'link', 'image', 'charmap', 'preview', 'anchor', 'searchreplace', 'visualblocks',
+                'fullscreen', 'insertdatetime', 'media', 'table', 'help', 'wordcount'
+            ],
+            toolbar: 'undo redo | casechange blocks | bold italic bullist numlist link | ' +
+                'alignleft aligncenter alignright alignjustify | ' +
+                'backcolor outdent indent | removeformat | a11ycheck code table help'
+        });
+    </script>
+
+    {{-- Local CSS --}}
+    <link rel="stylesheet" href="{{ asset('css/portal.css') }}">
 
 </head>
 <body>
@@ -81,7 +103,7 @@
                         </a>
                     </li>
 
-                    {{-- <li class="nav-link {{ request()->segment(1) == 'establishments' ? 'nav-active' : '' }}"
+                    <li class="nav-link {{ request()->segment(1) == 'establishments' ? 'nav-active' : '' }}"
                         data-tippy-content="Establishments" data-tippy-arrow="false">
                         <a href="{{ route('establishments') }}">
                             <i class='bx bxs-building-house icon'></i>
@@ -95,9 +117,9 @@
                             <i class='bx bxs-group icon'></i>
                             <span class="text nav-text">Tourists</span>
                         </a>
-                    </li> --}}
+                    </li>
 
-                    <li class="nav-link {{ request()->segment(1) == 'my-hotel' ? 'nav-active' : '' }}"
+                    {{-- <li class="nav-link {{ request()->segment(1) == 'my-hotel' ? 'nav-active' : '' }}"
                         data-tippy-content="My Hotel" data-tippy-arrow="false">
                         <a href="{{ route('my-hotel') }}">
                             <i class='bx bxs-hotel icon'></i>
@@ -111,7 +133,7 @@
                             <i class='bx bxs-plane-land icon'></i>
                             <span class="text nav-text">Arrived Tourists</span>
                         </a>
-                    </li>
+                    </li> --}}
 
                     <li class="nav-link"
                         data-tippy-content="Employees" data-tippy-arrow="false">
@@ -121,19 +143,29 @@
                         </a>
                     </li>
 
-                    {{-- <li class="nav-link"
-                        data-tippy-content="Request Leave" data-tippy-arrow="false">
-                        <a href="">
-                            <i class='bx bx-file icon'></i>
-                            <span class="text nav-text">Request Leave</span>
-                        </a>
-                    </li> --}}
+                    <div class="sidebar-card">
+                        <li class="nav-link"
+                            data-tippy-content="Employees" data-tippy-arrow="false">
+                            <a href="{{ route('events') }}">
+                                <i class='bx bxs-calendar-event icon'></i>
+                                <span class="text nav-text">Events</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-link"
+                            data-tippy-content="Employees" data-tippy-arrow="false">
+                            <a href="{{ route('hotspots') }}">
+                                <i class='bx bxs-map icon' ></i>
+                                <span class="text nav-text">Tourist Spot</span>
+                            </a>
+                        </li>
+                    </div>
 
                 </ul>
             </div>
 
             <div class="bottom-content">
-                <div class="sidebar-card">
+                {{-- <div class="sidebar-card">
                     <li class="">
                         <i class='bx bx-user icon' id="profile-pic"></i>
                         <span class="text nav-text">
@@ -166,80 +198,125 @@
                             @csrf
                         </form>
                     </li>
-                </div>
+                </div> --}}
             </div>
         </div>
 
     </nav>
 
-    <section class="home row">
-        <div class="col-xl-9">
-            <nav>
-                <div class="nav">
-                    <div class="container">
-                        <div class="d-flex justify-content-between align-items-center">
-                            <div class="d-flex align-items-center">
-                                {{-- <div class="search-wrapper ms-4">
-                                    <span class="search-input"  data-bs-toggle="modal" data-bs-target="#exampleModal">Search by NPI</span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
-                                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                                        stroke-width="2" class="feather feather-search" viewBox="0 0 24 24">
-                                        <defs></defs>
-                                        <circle cx="11" cy="11" r="8"></circle>
-                                        <path d="M21 21l-4.35-4.35"></path>
-                                    </svg>
-                                </div> --}}
+    <section class="home">
+        <nav>
+            <div class="nav">
+                <div class="container">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center">
+                            {{-- <div class="search-wrapper ms-4">
+                                <span class="search-input"  data-bs-toggle="modal" data-bs-target="#exampleModal">Search by NPI</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none"
+                                    stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                    stroke-width="2" class="feather feather-search" viewBox="0 0 24 24">
+                                    <defs></defs>
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="M21 21l-4.35-4.35"></path>
+                                </svg>
+                            </div> --}}
+                            @yield('page-title')
+                        </div>
+                        <div class="time-date">
+                            <div class="date-wpr">
+                                <span class="date-span">
+                                    <i class='bx bxs-calendar' ></i>
+                                    <span id="day">Tue,</span>
+                                    <span id="date">Feb 1</span>
+                                </span>
+                                
                             </div>
-    
-                            <div class="affiliates-logos">
-                                <img src="{{ asset('/images/SP logo.png') }}" alt="DOT logo.png">
-                                <img src="{{ asset('/images/DOT logo.png') }}" alt="DOT logo.png">
+                            <div class="time-wpr">
+                                <span class="time-span">
+                                    <i class='bx bxs-time-five'></i>
+                                    <span id="time">5:44 AM</span>
+                                    <span id="zone">GMT+8</span>
+                                </span>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </nav>
-    
-            <main>
-                <div class="container">
-                    @yield('main-content')
-                </div>
-            </main>
-        </div>
-        <div class="col-xl-3" style="padding: 0px;">
-            <div class="right-sidebar">
-                {{-- <div class="row time-date">
-                    <div class="col-xl-6 text-left">
-                        <h3>Feb 19</h3>
-                        <p>Sun. 2023</p>
-                    </div>
-                    <div class="col-xl-6 text-right">
-                        <h3>5:44 AM</h3>
-                        <p>Manila, PH (GMT+8)</p>
-                    </div>
-               </div> --}}
-               <div class="time-date">
-                    <div class="date-wpr">
-                        <span class="date-span">
-                            <i class='bx bxs-calendar' ></i>
-                            <span id="day">Tue,</span>
-                            <span id="date">Feb 1</span>
-                        </span>
-                        
-                    </div>
-                    <div class="time-wpr">
-                        <span class="time-span">
-                            <i class='bx bxs-time-five'></i>
-                            <span id="time">5:44 AM</span>
-                            <span id="zone">GMT+8</span>
-                        </span>
-                    </div>
-               </div>
+                        <div class="icon-section">
+                            <i class='bx bx-bell'></i>
+                            <i class='bx bx-calendar-event' id="event-btn"></i>
+                            <div class="user-drp-wrp">
+                                <div class="d-flex">
+                                    <i class='bx bx-user icon' id="profile-pic"></i>
+                                </div>
+                                <i class='bx bx-chevron-down icon'></i>
+                            </div>
+                        </div>
 
-               <div class="row">
+                        {{-- <div class="affiliates-logos">
+                            <img src="{{ asset('/images/SP logo.png') }}" alt="DOT logo.png">
+                            <img src="{{ asset('/images/DOT logo.png') }}" alt="DOT logo.png">
+                        </div> --}}
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <div class="container">
+                @yield('main-content')
+            </div>
+        </main>
+        <div class="right-sidebar">
+
+            @php
+                use App\Models\Event;
+
+                $sidebar_event = Event::first();
+                $sidebar_events = Event::all();
+            @endphp
+            @if ($sidebar_event)
+                <div class="event-cover" style="background-image: linear-gradient(180deg, rgba(2,0,36,0) 10%, rgba(255, 255, 255,1) 50%), url('{{ asset('images/uploads/events/'. $sidebar_event->cover_photo) }}')"></div>
+            @endif
+            <div class="event-content">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="event-header">
+                        <i class='bx bxs-calendar-event'></i>
+                        <h5>Events</h5>
+                    </div>
+                    <div class="d-flex">
+                        <button data-tippy-content="Add new event" data-tippy-arrow="false"
+                            type="button" class="btn-table btn-cls" id="hide-event-btn">
+                            <i class='bx bx-x'></i>
+                        </button>
+                    </div>
+                </div>
+                @if ($sidebar_event)
+                    <div class="row event-now">
+                        <span class="event-date">
+                            <i class='bx bxs-calendar'></i>
+                            <span id="date">Happening Now</span>
+                        </span>
+                        <h3 class="">{{ $sidebar_event->event_name }}</h3>
+                        <span class="event-date">
+                            <i class='bx bxs-map'></i>
+                            <span id="date">{{ $sidebar_event->municipality }}</span>
+                        </span>
+                    </div>
+                @else
+                    <div class="row no-event-now">
+                        <span class="event-date">
+                            <i class='bx bxs-calendar'></i>
+                            <span id="date">Happening Now</span>
+                        </span>
+                        <h3 class="">No event scheduled today</h3>
+                        <span class="event-date">
+                            <i class='bx bxs-map'></i>
+                            <span id="date">Mar. 6 2023</span>
+                        </span>
+                    </div>
+                @endif
+                <div class="row">
                     <div id="calendar"></div>
-               </div>
-               <div class="d-flex align-items-center justify-content-between" style="margin-top: 40px;">
+                </div>
+                <div class="d-flex align-items-center justify-content-between" style="margin-top: 40px;">
                     <div class="upcoming-events d-flex align-items-center">
                         <i class='bx bxs-calendar-event' ></i>
                         <h4>Upcoming Events</h4>
@@ -250,37 +327,24 @@
                             <i class='bx bx-calendar-plus'></i>
                         </button>
                     </div>
-               </div>
-               <div class="row">
+                </div>
+                <div class="row">
                     <div class="event-wpr">
-                        <div class="event">
-                            <div>
-                                <img src="{{ asset('/images/SP logo.png') }}" alt="DOT logo.png">
+                        @foreach ($sidebar_events as $s_event)
+                            <div class="event">
+                                <div class="s_cover_photo" style="background-image: linear-gradient(90deg, rgba(2,0,36,0) 10%, rgba(255, 255, 255,1) 80%), url('{{ asset('images/uploads/events/'. $s_event->cover_photo) }}')"></div>
+                                <div class="s_event-content">
+                                    <h5>{{ $s_event->event_name }}</h5>
+                                    <p>{{ $s_event->municipality }}</p>
+                                    <span class="event-date">
+                                        <i class='bx bxs-calendar' ></i>
+                                        <span id="date">{{ $s_event->start_date }}</span>
+                                    </span>
+                                </div>
                             </div>
-                            <div>
-                                <h5>Event Name</h5>
-                                <p>Sorsogon City</p>
-                            </div>
-                            <div>
-                                <h5>Feb 1</h5>
-                                <p>2023</p>
-                            </div>
-                        </div>
-                        <div class="event">
-                            <div>
-                                <img src="{{ asset('/images/SP logo.png') }}" alt="DOT logo.png">
-                            </div>
-                            <div>
-                                <h5>Event Name</h5>
-                                <p>Sorsogon City</p>
-                            </div>
-                            <div>
-                                <h5>Feb 1</h5>
-                                <p>2023</p>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
-               </div>
+                </div>
             </div>
         </div>
     </section>
@@ -360,9 +424,9 @@
         var calendar = new FullCalendar.Calendar(calendarEl, {
             initialView: 'dayGridMonth',
             headerToolbar: {
-                left: 'dayGridMonth,listMonth',
+                left: 'title',
                 center: '',
-                right: ''
+                right: 'prev,next'
             },
             timeFormat: 'H(:mm)',
             events: [
@@ -405,6 +469,14 @@
                 .columns.adjust()
                 .responsive.recalc();
         }); 
+
+        $('#event-btn').on('click', function(){
+            $('.right-sidebar').css('right', '0%');
+        });
+
+        $('#hide-event-btn').on('click', function(){
+            $('.right-sidebar').css('right', '-25%');
+        });
 
         // var calendarInit = false;
 
