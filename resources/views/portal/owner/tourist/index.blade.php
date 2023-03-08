@@ -1,0 +1,133 @@
+@extends('layouts.portal')
+
+@section('title', 'Tourists - TAMS')
+    
+@section('main-content')
+    @section('page-title')
+        <div class="page-title d-flex align-items-center">
+            <i class='bx bxs-plane-land icon'></i>
+            <h5>Arrived Tourists</h5>
+        </div>
+    @endsection
+    
+    <div class="d-flex align-items-center justify-content-between">
+        <div class="filter-wrp">
+            <p>Sort by check in date</p>
+            <div class="d-flex">
+                <input type="date" class="form-control">
+                <button class="btn-filter">
+                    <i class='bx bx-filter'></i>
+                    Filter
+                </button>
+            </div>
+        </div>
+        <div>
+            <button class="btn-add" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                <i class='bx bxs-user-plus'></i>
+                Add Tourist
+            </button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="card table-card">
+            <div class="card-body">
+                <table class="table page-table" style="width: 100%">
+                    <thead>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Nationality</th>
+                        <th>Purpose</th>
+                        <th>Check in</th>
+                        <th>Check out</th>
+                        <th>Days stayed</th>
+                    </thead>
+                    <tbody>
+                        @foreach ($tourists as $tourist)
+                            <tr>
+                                <td>{{ $tourist->name }}</td>
+                                <td>{{ $tourist->age }}</td>
+                                <td>{{ $tourist->nationality }}</td>
+                                <td>{{ $tourist->purpose }}</td>
+                                <td>{{ $tourist->check_in }} |{{ $tourist->check_in_time }}</td>
+                                <td>{{ $tourist->check_out }} | {{ $tourist->check_out_time }}</td>
+                                <td>{{ $tourist->days }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+            <div class="modal-title" id="exampleModalLabel">
+                <i class='bx bxs-user-plus'></i>
+                Add Tourist
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ route('add.tourists') }}" method="post">
+                @csrf
+                <div class="modal-body">
+                    <div class="form-row">
+                        <label for="">Hotel</label>
+                        <select name="hotel" id="" class="form-control form-select">
+                            @foreach ($establishments as $establishment)
+                                <option value="{{ $establishment->id }}">{{ $establishment->hotel_name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="">Name</label>
+                        <input type="text" name="name" id="" class="form-control" placeholder="">
+                    </div>
+                    <div class="form-row">
+                        <label for="">Nationality</label>
+                        <input type="text" name="nationality" id="" class="form-control" placeholder="">
+                    </div>
+                    <div class="form-row row">
+                        <div class="col-xl-6">
+                            <label for="">Age</label>
+                            <input type="text" name="age" id="" class="form-control" placeholder="">
+                        </div>
+                        <div class="col-xl-6">
+                            <label for="">Purpose</label>
+                            <input type="text" name="purpose" id="" class="form-control" placeholder="">
+                        </div>
+                    </div>
+                    <div class="form-row row">
+                        <div class="col-xl-6">
+                            <label for="">Check in</label>
+                            <div class="form-row">
+                                <input type="date" name="check_in" id="" class="form-control">
+                            </div>
+                            <div class="form-row">
+                                <input type="time" name="check_in_time" id="" class="form-control">
+                            </div>
+                        </div>
+                        <div class="col-xl-6">
+                            <label for="">Check out</label>
+                            <div class="form-row">
+                                <input type="date" name="check_out" id="" class="form-control">
+                            </div>
+                            <div class="form-row">
+                                <input type="time" name="check_out_time" id="" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-save">
+                        <i class='bx bxs-save'></i>
+                        Save
+                    </button>
+                </div>
+            </form>
+        </div>
+        </div>
+    </div>
+@endsection

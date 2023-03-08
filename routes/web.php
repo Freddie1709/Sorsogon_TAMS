@@ -14,9 +14,39 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('welcome');
+    return view('landing');
 });
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/portal', function () {
+
+    if(Auth::check()) {
+        return redirect()->route('dashboard');
+    } else {
+        return view('auth.login');
+    }
+    
+})->name('portal');
+
+// Dashboard
+Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'dashboard'])->name('dashboard')->middleware('auth');
+
+// Establishments
+Route::get('/establishments', [App\Http\Controllers\EstablishmentController::class, 'establishments'])->name('establishments')->middleware('auth');
+Route::get('/my-hotel', [App\Http\Controllers\EstablishmentController::class, 'myHotel'])->name('my-hotel')->middleware('auth');
+Route::post('/my-hotel/add', [App\Http\Controllers\EstablishmentController::class, 'add'])->name('add.my-hotel')->middleware('auth');
+
+// Tourist
+Route::get('/tourists', [App\Http\Controllers\TouristController::class, 'tourists'])->name('tourists')->middleware('auth');
+Route::get('/arrived-tourists', [App\Http\Controllers\TouristController::class, 'arrived'])->name('arrived-tourists')->middleware('auth');
+Route::post('/tourists/add', [App\Http\Controllers\TouristController::class, 'add'])->name('add.tourists')->middleware('auth');
+
+// Events
+Route::get('/events', [App\Http\Controllers\EventController::class, 'index'])->name('events')->middleware('auth');
+Route::post('/events/add', [App\Http\Controllers\EventController::class, 'add'])->name('add.events')->middleware('auth');
+
+// Hotspots
+Route::get('/hotspots', [App\Http\Controllers\HotspotController::class, 'index'])->name('hotspots')->middleware('auth');
+Route::post('/hotspots/add', [App\Http\Controllers\HotspotController::class, 'add'])->name('add.hotspots')->middleware('auth');
+
