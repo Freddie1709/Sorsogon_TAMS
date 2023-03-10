@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tourist;
 use Illuminate\Http\Request;
 use App\Models\Establishment;
 use Illuminate\Support\Facades\Auth;
@@ -49,6 +50,19 @@ class EstablishmentController extends Controller
         ]);
 
         return redirect()->route('my-hotel')->with('message', 'Hotel added successfully!');
+    }
+
+    public function getTourists($id)
+    {
+        $getTourist = Tourist::where('hotel', $id)->get();
+
+        $tourists = [];
+
+        foreach ($getTourist as $data) {
+            $tourists[] = $data;
+        }
+
+        return response()->json(['data' => $tourists]);
     }
 
 }

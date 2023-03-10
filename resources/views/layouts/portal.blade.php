@@ -119,7 +119,7 @@
                         </a>
                     </li>
 
-                    {{-- <li class="nav-link {{ request()->segment(1) == 'my-hotel' ? 'nav-active' : '' }}"
+                    <li class="nav-link {{ request()->segment(1) == 'my-hotel' ? 'nav-active' : '' }}"
                         data-tippy-content="My Hotel" data-tippy-arrow="false">
                         <a href="{{ route('my-hotel') }}">
                             <i class='bx bxs-hotel icon'></i>
@@ -133,7 +133,7 @@
                             <i class='bx bxs-plane-land icon'></i>
                             <span class="text nav-text">Arrived Tourists</span>
                         </a>
-                    </li> --}}
+                    </li>
 
                     <li class="nav-link"
                         data-tippy-content="Employees" data-tippy-arrow="false">
@@ -538,6 +538,8 @@
 
     });
     </script>
+
+    @yield('page-scripts')
 
 </body>
 </html>

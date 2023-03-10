@@ -22,4 +22,9 @@ class Tourist extends Model
         'days',
         'passport',
     ];
+
+    function establishments()
+    {
+        return $this->belongsTo(Establishment::class, 'hotel');
+    }
 }

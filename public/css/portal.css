@@ -1086,6 +1086,7 @@ body.dark .mode .sun-moon i.moon{
 
 .modal-content {
     border-radius: 20px;
+    padding: 1rem;
 }
 
 .modal-header {
