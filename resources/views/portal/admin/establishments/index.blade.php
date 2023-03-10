@@ -43,8 +43,8 @@
                                     <th>Action</th>
                                     <th>Name</th>
                                     <th>Address</th>
-                                    <th>Contact Info</th>
                                     <th>Contact Person</th>
+                                    <th>Contact No.</th>
                                     <th>Position</th>
                                     <th>Rooms</th>
                                 </thead>
@@ -52,16 +52,15 @@
                                     @foreach ($establishments as $establishment)
                                         <tr>
                                             <td class="td-action">
-                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"
-                                                    type="submit" class="btn-table">
+                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $establishment->id }}" type="button" class="btn-table show-tourists">
                                                     <i class='bx bx-group'></i>
                                                 </button>
                                             </td>
                                             <td>{{ $establishment->hotel_name }}</td>
                                             <td class="td-address">{{ $establishment->address }}, {{ $establishment->municipality }}, {{ $establishment->province }}</td>
-                                            <td>09177745349</td>
-                                            <td>Lory Pifano</td>
-                                            <td>General Manager</td>
+                                            <td>{{ $establishment->owner->name }}</td>
+                                            <td>{{ $establishment->owner->contact_no }}</td>
+                                            <td>{{ $establishment->owner->position }}</td>
                                             <td class="td-rooms">{{ $establishment->rooms }}</td>
                                         </tr>
                                     @endforeach
@@ -111,4 +110,85 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal -->
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title" id="exampleModalLabel">
+                        <i class='bx bxs-group'></i>
+                        Tourists
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table page-table" style="width: 100%">
+                        <thead>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Nationality</th>
+                            <th>Purpose</th>
+                            <th>Check in</th>
+                            <th>Check out</th>
+                            <th>Days stayed</th>
+                        </thead>
+                        <tbody class="tourists-tbl">
+                            
+                        </tbody>
+                    </table>
+                </div>
+                {{-- <div class="modal-footer">
+                    <button type="submit" class="btn btn-save">
+                        <i class='bx bxs-save'></i>
+                        Save
+                    </button>
+                </div> --}}
+            </div>
+        </div>
+    </div>
+
+    @section('page-scripts')
+        
+        <script>
+
+            $(document).ready(function(){
+                
+                $(document).on('shown.bs.modal', function (e) {
+                    $.fn.dataTable.tables( {visible: true, api: true} ).columns.adjust();
+                });
+
+                $('.show-tourists').on('click', function(){
+
+                    var id = $(this).data('id');
+
+                    $.ajax({
+
+                        type: "GET",
+                        url: "/establishments/get-tourists/" + id,
+                        dataType: 'json',
+                        success: function (response){
+                            var tr = '';
+
+                            $.each(response.data, function(index, row){
+
+                                tr += '<tr><td>'+ row.name +'</td><td>'+ row.age +'</td><td>'+ row.nationality +'</td><td>'+ row.purpose +'</td><td>'+ row.check_in +' | '+ row.check_in_time +'</td><td>'+ row.check_out +' | '+ row.check_out_time +'</td><td>'+ row.days +'</td></tr>'
+                            });
+
+                            $('.tourists-tbl').html(tr);
+                        },
+                        error: function(error){
+                            console.log(error);
+                        }
+
+                    });
+
+                });
+
+            });
+
+        </script>
+
+    @endsection
 @endsection
