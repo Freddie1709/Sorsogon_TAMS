@@ -31,29 +31,24 @@
                         <th>Age</th>
                         <th>Nationality</th>
                         <th>Hotel</th>
+                        <th>Purpose</th>
                         <th>Check in</th>
                         <th>Check out</th>
                         <th>Days stayed</th>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>John Doe</td>
-                            <td>28</td>
-                            <td>American</td>
-                            <td>Stardust</td>
-                            <td>Feb. 1, 2023</td>
-                            <td>Feb. 3, 2023</td>
-                            <td>3 Days</td>
-                        </tr>
-                        <tr>
-                            <td>Juan Dela Cruz</td>
-                            <td>28</td>
-                            <td>Filipino</td>
-                            <td>Recidencia Del Hamor</td>
-                            <td>Feb. 1, 2023</td>
-                            <td>Feb. 3, 2023</td>
-                            <td>3 Days</td>
-                        </tr>
+                        @foreach ($tourists as $tourist)
+                            <tr>
+                                <td>{{ $tourist->name }}</td>
+                                <td>{{ $tourist->age }}</td>
+                                <td>{{ $tourist->nationality }}</td>
+                                <td>{{ $tourist->establishments->hotel_name }}</td>
+                                <td>{{ $tourist->purpose }}</td>
+                                <td>{{ $tourist->check_in }} |{{ $tourist->check_in_time }}</td>
+                                <td>{{ $tourist->check_out }} | {{ $tourist->check_out_time }}</td>
+                                <td>{{ $tourist->days }}</td>
+                            </tr>
+                        @endforeach
                     </tbody>
                 </table>
             </div>

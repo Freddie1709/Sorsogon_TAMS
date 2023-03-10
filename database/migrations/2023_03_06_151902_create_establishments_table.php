@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('establishments', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('owner_id')->unique();
+            $table->bigInteger('owner_id');
             $table->string('logo')->nullable();
             $table->string('hotel_name');
             $table->string('address');

@@ -12,18 +12,16 @@ class TouristController extends Controller
     
     public function tourists()
     {
-        return view('portal.admin.tourists.index');
+        $tourists = Tourist::with('establishments')->get();
+
+        return view('portal.admin.tourists.index', compact('tourists'));
     }
 
     public function arrived()
     {
         $establishments = Establishment::where('owner_id', Auth::user()->id)->get();
 
-        if($establishments) {
-            foreach ($establishments as $establishment) {
-                $tourists = Tourist::where('hotel', $establishment->id)->get();
-            } 
-        } 
+        $tourists = Tourist::with('establishments')->get(); 
         
         return view('portal.owner.tourist.index', compact('establishments', 'tourists'));
     }
