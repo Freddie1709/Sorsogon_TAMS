@@ -701,6 +701,44 @@ body.dark .mode .sun-moon i.moon{
     color: var(--text-color);
 }
 
+.btn-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    border-radius: 30px;
+
+    font-size: .8rem;
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
+
+    background-color: var(--btnColor);
+    color: var(--primaryColor);
+    
+    transition: var(--tran-05);
+}
+
+.btn-print {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    border-radius: 30px;
+
+    font-size: .8rem;
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
+
+    background-color: var(--readTextColor);
+    color: var(--body-color);
+    
+    transition: var(--tran-05);
+}
+
 .page-row {
     margin: 2rem 0rem;
 }
@@ -721,6 +759,25 @@ body.dark .mode .sun-moon i.moon{
     margin-top: 5px;
 
     color: var(--text-color);
+}
+
+.reports-header i{
+    font-size: 3.5rem;
+
+    margin-right: 1rem;
+    margin-top: -10px;
+}
+
+.reports-header p{
+    font-size: .8rem;
+    font-family: var(--roboto);
+
+    margin-top: -8px;
+}
+
+.reports-header h3{
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
 }
 
 .card-header {
@@ -790,6 +847,14 @@ body.dark .mode .sun-moon i.moon{
     width: 33%;
 } */
 
+.filter-container {
+    padding: .5rem 1.5rem;
+
+    background-color: var(--primary-color);
+
+    border-radius: 30px;
+}
+
 .filter-wrp {
     display: flex;
     align-items: center;
@@ -841,7 +906,9 @@ body.dark .mode .sun-moon i.moon{
 
 .btn-filter i,
 .btn-add i,
-.btn-save i {
+.btn-save i,
+.btn-form i,
+.btn-print i {
     font-size: 1.3rem;
 
     margin-right: 8px;

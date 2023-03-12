@@ -95,11 +95,11 @@
                 </li> --}}
 
                 <ul class="menu-links">
-                    <li class="nav-link {{ request()->segment(1) == 'dashboard' ? 'nav-active' : '' }}"
-                        data-tippy-content="Dashboard" data-tippy-arrow="false">
-                        <a href="{{ route('dashboard') }}">
+                    <li class="nav-link {{ request()->segment(1) == 'overview' ? 'nav-active' : '' }}"
+                        data-tippy-content="Overview" data-tippy-arrow="false">
+                        <a href="{{ route('overview') }}">
                             <i class='bx bxs-category-alt icon'></i>
-                            <span class="text nav-text">Dashboard</span>
+                            <span class="text nav-text">Overview</span>
                         </a>
                     </li>
 
@@ -137,7 +137,7 @@
 
                     <li class="nav-link {{ request()->segment(1) == 'reports' ? 'nav-active' : '' }}"
                         data-tippy-content="Employees" data-tippy-arrow="false">
-                        <a href="">
+                        <a href="{{ route('reports') }}">
                             <i class='bx bxs-report icon'></i>
                             <span class="text nav-text">Reports</span>
                         </a>

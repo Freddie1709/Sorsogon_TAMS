@@ -20,14 +20,15 @@ return new class extends Migration
             $table->string('type');
             $table->string('country')->nullable();
             $table->string('continent')->nullable();
-            $table->string('hotel');
-            $table->string('purpose');
-            $table->string('check_in');
-            $table->string('check_in_time');
-            $table->string('check_out');
-            $table->string('check_out_time');
-            $table->string('days');
+            $table->string('hotel')->nullable();
+            $table->string('purpose')->nullable();
+            $table->string('check_in')->nullable();
+            $table->string('check_in_time')->nullable();
+            $table->string('check_out')->nullable();
+            $table->string('check_out_time')->nullable();
+            $table->string('days')->nullable();
             $table->string('passport')->nullable();
+            $table->string('created')->nullable();
             $table->timestamps();
         });
     }
