@@ -29,7 +29,7 @@
                     <thead>
                         <th>Name</th>
                         <th>Age</th>
-                        <th>Nationality</th>
+                        <th>Continent</th>
                         <th>Hotel</th>
                         <th>Purpose</th>
                         <th>Check in</th>
@@ -41,8 +41,9 @@
                             <tr>
                                 <td>{{ $tourist->name }}</td>
                                 <td>{{ $tourist->age }}</td>
-                                <td>{{ $tourist->nationality }}</td>
-                                <td>{{ $tourist->establishments->hotel_name }}</td>
+                                <td>{{ $tourist->continent }}</td>
+                                <td></td>
+                                {{-- <td>{{ $tourist->establishments->hotel_name }}</td> --}}
                                 <td>{{ $tourist->purpose }}</td>
                                 <td>{{ $tourist->check_in }} |{{ $tourist->check_in_time }}</td>
                                 <td>{{ $tourist->check_out }} | {{ $tourist->check_out_time }}</td>
