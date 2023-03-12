@@ -12,7 +12,9 @@ class Tourist extends Model
     protected $fillable = [
         'name',
         'age',
-        'nationality',
+        'type',
+        'country',
+        'continent',
         'hotel',
         'purpose',
         'check_in',

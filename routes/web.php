@@ -51,3 +51,6 @@ Route::post('/events/add', [App\Http\Controllers\EventController::class, 'add'])
 Route::get('/hotspots', [App\Http\Controllers\HotspotController::class, 'index'])->name('hotspots')->middleware('auth');
 Route::post('/hotspots/add', [App\Http\Controllers\HotspotController::class, 'add'])->name('add.hotspots')->middleware('auth');
 
+// Officers
+Route::get('/officers', [App\Http\Controllers\OfficerController::class, 'index'])->name('officers')->middleware('auth');
+Route::post('/officers/add', [App\Http\Controllers\OfficerController::class, 'add'])->name('add.officers')->middleware('auth');

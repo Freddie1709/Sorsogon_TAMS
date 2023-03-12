@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('password');
             $table->string('contact_no')->nullable();
             $table->string('position')->nullable();
-            $table->string('municapility')->nullable();
+            $table->string('municipality')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

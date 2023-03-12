@@ -77,6 +77,10 @@ main {
     padding: .5rem 0rem;
 }
 
+.form-check-input {
+    margin-top: 6px;
+}
+
 label {
     font-size: .8rem;
     font-weight: var(--Bold);
@@ -1122,6 +1126,13 @@ body.dark .mode .sun-moon i.moon{
 .btn-save:hover {
     transform: scale(1.1);
     color: var(--primaryColor);
+}
+
+/* Radio */
+.radio-wpr {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
 }
 
 /* Tabs */

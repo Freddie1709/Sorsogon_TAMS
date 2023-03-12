@@ -135,7 +135,7 @@
                         </a>
                     </li>
 
-                    <li class="nav-link"
+                    <li class="nav-link {{ request()->segment(1) == 'reports' ? 'nav-active' : '' }}"
                         data-tippy-content="Employees" data-tippy-arrow="false">
                         <a href="">
                             <i class='bx bxs-report icon'></i>
@@ -144,7 +144,15 @@
                     </li>
 
                     <div class="sidebar-card">
-                        <li class="nav-link"
+                        <li class="nav-link {{ request()->segment(1) == 'officers' ? 'nav-active' : '' }}"
+                            data-tippy-content="Tourism Officers" data-tippy-arrow="false">
+                            <a href="{{ route('officers') }}">
+                                <i class='bx bxs-user-circle icon'></i>
+                                <span class="text nav-text">Tourism Officers</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-link {{ request()->segment(1) == 'events' ? 'nav-active' : '' }}"
                             data-tippy-content="Employees" data-tippy-arrow="false">
                             <a href="{{ route('events') }}">
                                 <i class='bx bxs-calendar-event icon'></i>
@@ -152,7 +160,7 @@
                             </a>
                         </li>
 
-                        <li class="nav-link"
+                        <li class="nav-link {{ request()->segment(1) == 'hotspots' ? 'nav-active' : '' }}"
                             data-tippy-content="Employees" data-tippy-arrow="false">
                             <a href="{{ route('hotspots') }}">
                                 <i class='bx bxs-map icon' ></i>

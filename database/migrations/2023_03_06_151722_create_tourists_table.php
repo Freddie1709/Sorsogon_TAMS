@@ -17,7 +17,9 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('age')->nullable();
-            $table->string('nationality')->nullable();
+            $table->string('type');
+            $table->string('country')->nullable();
+            $table->string('continent')->nullable();
             $table->string('hotel');
             $table->string('purpose');
             $table->string('check_in');

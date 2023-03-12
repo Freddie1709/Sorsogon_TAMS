@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Country;
 use App\Models\Tourist;
 use Illuminate\Http\Request;
 use App\Models\Establishment;
@@ -22,16 +23,19 @@ class TouristController extends Controller
         $establishments = Establishment::where('owner_id', Auth::user()->id)->get();
 
         $tourists = Tourist::with('establishments')->get(); 
+
+        $countries = Country::all(); 
         
-        return view('portal.owner.tourist.index', compact('establishments', 'tourists'));
+        return view('portal.owner.tourist.index', compact('establishments', 'tourists', 'countries'));
     }
 
     public function add(Request $request)
     {
-        Tourist::create( [
+        $tourist = Tourist::create( [
             'name' => $request->input('name'),
             'age' => $request->input('age'),
-            'nationality' => $request->input('nationality'),
+            'type' => $request->input('type'),
+            'continent' => $request->input('continent'),
             'hotel' => $request->input('hotel'),
             'purpose' => $request->input('purpose'),
             'check_in' => $request->input('check_in'),
@@ -40,6 +44,16 @@ class TouristController extends Controller
             'check_out_time' => $request->input('check_out_time'),
             'days' => '3 days'
         ]);
+
+        $saveCountry = Tourist::findOrFail($tourist->id);
+
+        if ($request->country === 'Others and Unspecified') {
+            $saveCountry->country = $request->other_country;
+        } else {
+            $saveCountry->country = $request->country;
+        }
+        
+        $saveCountry->save();
 
         return redirect()->route('arrived-tourists')->with('message', 'Tourist added successfully!');
     }

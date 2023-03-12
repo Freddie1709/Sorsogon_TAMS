@@ -46,7 +46,7 @@
                             <tr>
                                 <td>{{ $tourist->name }}</td>
                                 <td>{{ $tourist->age }}</td>
-                                <td>{{ $tourist->nationality }}</td>
+                                <td>{{ $tourist->country }}</td>
                                 <td>{{ $tourist->purpose }}</td>
                                 <td>{{ $tourist->check_in }} |{{ $tourist->check_in_time }}</td>
                                 <td>{{ $tourist->check_out }} | {{ $tourist->check_out_time }}</td>
@@ -86,8 +86,42 @@
                         <input type="text" name="name" id="" class="form-control" placeholder="">
                     </div>
                     <div class="form-row">
-                        <label for="">Nationality</label>
-                        <input type="text" name="nationality" id="" class="form-control" placeholder="">
+                        <label for="">Type</label>
+                        <div class="radio-wpr form-row">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="type" id="Domestic">
+                                <label class="form-check-label" for="Domestic">
+                                  Domestic
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="type" id="Foreign">
+                                <label class="form-check-label" for="Foreign">
+                                  Foreign
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row row">
+                        <div class="col-xl-6">
+                            <label for="">Country of Origin</label>
+                            <select name="country" id="country" class="form-control form-select">
+                                <option value="">Select country</option>
+                                @foreach ($countries as $country)
+                                    <option value="{{ $country->country }}" data-continent="{{ $country->continent }}">{{ $country->country }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                        <div class="col-xl-6">
+                            <label for="">Continent</label>
+                            <input type="text" name="continent" id="continent" class="form-control" placeholder="" readonly>
+                        </div>
+                    </div>
+                    <div class="form-row row other_country">
+                        <div class="col-xl-12">
+                            <label for="">Please input country of origin</label>
+                            <input type="text" name="other_country" id="" class="form-control" placeholder="">
+                        </div>
                     </div>
                     <div class="form-row row">
                         <div class="col-xl-6">
@@ -130,4 +164,33 @@
         </div>
         </div>
     </div>
+
+    @section('page-scripts')
+        
+        <script>
+
+            $(document).ready(function(){
+
+                $('.other_country').hide();
+                
+                $('#country').on('change', function(){
+
+                    var continent = $(this).find(':selected').data('continent');
+
+                    $('#continent').val(continent);
+
+                    if(continent === 'Others and Unspecified') {
+                        $('.other_country').show();
+                    } else {
+                        $('.other_country').hide();
+                    }
+
+                });
+
+            });
+
+        </script>
+
+    @endsection
+
 @endsection
