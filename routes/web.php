@@ -22,7 +22,7 @@ Auth::routes();
 Route::get('/portal', function () {
 
     if(Auth::check()) {
-        return redirect()->route('dashboard');
+        return redirect()->route('overview');
     } else {
         return view('auth.login');
     }
@@ -30,7 +30,7 @@ Route::get('/portal', function () {
 })->name('portal');
 
 // Dashboard
-Route::get('/dashboard', [App\Http\Controllers\DashboardController::class, 'dashboard'])->name('dashboard')->middleware('auth');
+Route::get('/overview', [App\Http\Controllers\DashboardController::class, 'dashboard'])->name('overview')->middleware('auth');
 
 // Establishments
 Route::get('/establishments', [App\Http\Controllers\EstablishmentController::class, 'establishments'])->name('establishments')->middleware('auth');
@@ -54,3 +54,6 @@ Route::post('/hotspots/add', [App\Http\Controllers\HotspotController::class, 'ad
 // Officers
 Route::get('/officers', [App\Http\Controllers\OfficerController::class, 'index'])->name('officers')->middleware('auth');
 Route::post('/officers/add', [App\Http\Controllers\OfficerController::class, 'add'])->name('add.officers')->middleware('auth');
+
+// Reports
+Route::get('/reports', [App\Http\Controllers\ReportController::class, 'index'])->name('reports')->middleware('auth');
