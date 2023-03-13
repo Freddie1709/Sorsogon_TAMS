@@ -6,6 +6,7 @@ use App\Models\Country;
 use App\Models\Tourist;
 use Illuminate\Http\Request;
 use App\Models\Establishment;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 
 class TouristController extends Controller
@@ -13,7 +14,7 @@ class TouristController extends Controller
     
     public function tourists()
     {
-        $tourists = Tourist::with('establishments')->get();
+        $tourists = Tourist::all();
 
         return view('portal.admin.tourists.index', compact('tourists'));
     }

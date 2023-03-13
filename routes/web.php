@@ -57,3 +57,5 @@ Route::post('/officers/add', [App\Http\Controllers\OfficerController::class, 'ad
 
 // Reports
 Route::get('/reports', [App\Http\Controllers\ReportController::class, 'index'])->name('reports')->middleware('auth');
+Route::get('/reports/region', [App\Http\Controllers\ReportController::class, 'region'])->name('region')->middleware('auth');
+Route::get('/reports/type', [App\Http\Controllers\ReportController::class, 'type'])->name('type')->middleware('auth');
