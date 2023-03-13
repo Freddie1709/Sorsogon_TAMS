@@ -461,6 +461,7 @@
 
         $('.table').DataTable({
             scrollX: true,
+            deferRender: true,
             pagingType: 'full_numbers',
             "oLanguage": {
                 "oPaginate": {

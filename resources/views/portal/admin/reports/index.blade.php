@@ -31,7 +31,7 @@
         <div class="col-xl-3">
             <div class="filter-container">
                 <div class="form-row row">
-                    <div class="col-xl-6">
+                    <div class="col-xl-12">
                         <label for="">Year</label>
                         <select name="" class="form-select form-control" id="">
                             <option value=""></option>
@@ -40,7 +40,9 @@
                             @endforeach
                         </select>
                     </div>
-                    <div class="col-xl-6">
+                </div>
+                <div class="form-row row">
+                    <div class="col-xl-12">
                         <label for="">Month</label>
                         <select name="" class="form-select form-control" id="">
                             <option value=""></option>
@@ -60,26 +62,6 @@
                     </div>
                 </div>
                 <div class="form-row row">
-                    <div class="col-xl-6">
-                        <label for="">Region</label>
-                        <select name="" class="form-select form-control" id="">
-                            <option value=""></option>
-                            @foreach ($continents as $continent)
-                                <option value="{{ $continent }}">{{ $continent }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div class="col-xl-6">
-                        <label for="">Type</label>
-                        <select name="" class="form-select form-control" id="">
-                            <option value=""></option>
-                            @foreach ($types as $type)
-                                <option value="{{ $type }}">{{ $type }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-                </div>
-                <div class="form-row row">
                     <div class="col-xl-12">
                         <button type="submit" class="btn btn-form">
                             <i class='bx bx-filter btn-icon'></i>
@@ -92,6 +74,35 @@
                         <i class='bx bx-printer btn-icon'></i>
                         DOT Report
                     </button>
+                </div>
+                <div class="form-row">
+                    <div class="dropdown">
+                        <a class="btn dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class='bx bxs-chart'></i>
+                            Data Presentation
+                        </a>
+                      
+                        <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                            <li>
+                                <a class="dropdown-item" href="{{ route('reports') }}">
+                                    <i class='bx bxs-calendar'></i>
+                                    Reports
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('region') }}">
+                                    <i class='bx bxs-map'></i>
+                                    By Region
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('type') }}">
+                                    <i class='bx bxs-group'></i>
+                                    By Type
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
