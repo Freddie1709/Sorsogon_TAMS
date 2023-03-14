@@ -18,11 +18,14 @@
                         <div class="d-flex align-items-center">
                             <i class="bx bxs-group"></i>
                             <div>
-                                <h3>{{ $countByYear }}</h3>
+                                <h3 id="countByYear">{{ $countByYear }}</h3>
                                 <p>Total Tourist</p>
                             </div>
                         </div>
-                        <h3>{{ $yearNow }}</h3>
+                        <div class="d-flex">
+                            <h3 id="txt_month"></h3>
+                            <h3 class="ms-2" id="txt_year">{{ $yearNow }}</h3>
+                        </div>
                     </div>
                     <canvas id="myChart" class="mt-3"></canvas>
                 </div>
@@ -33,7 +36,7 @@
                 <div class="form-row row">
                     <div class="col-xl-12">
                         <label for="">Year</label>
-                        <select name="" class="form-select form-control" id="">
+                        <select name="year" id="year" class="form-select form-control" id="">
                             <option value=""></option>
                             @foreach ($years as $year)
                                 <option value="{{ $year }}">{{ $year }}</option>
@@ -44,26 +47,26 @@
                 <div class="form-row row">
                     <div class="col-xl-12">
                         <label for="">Month</label>
-                        <select name="" class="form-select form-control" id="">
+                        <select name="month" id="month" class="form-select form-control" id="">
                             <option value=""></option>
-                            <option value="">January</option>
-                            <option value="">February</option>
-                            <option value="">March</option>
-                            <option value="">April</option>
-                            <option value="">May</option>
-                            <option value="">June</option>
-                            <option value="">July</option>
-                            <option value="">August</option>
-                            <option value="">September</option>
-                            <option value="">October</option>
-                            <option value="">November</option>
-                            <option value="">December</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
                         </select>
                     </div>
                 </div>
                 <div class="form-row row">
                     <div class="col-xl-12">
-                        <button type="submit" class="btn btn-form">
+                        <button type="button" class="btn btn-form" id="btn_generate">
                             <i class='bx bx-filter btn-icon'></i>
                             Filter
                         </button>
@@ -144,7 +147,48 @@
         
     </script>
 
-    
+    <script>
+
+        $(document).ready(function(){
+
+            $('#btn_generate').on('click', function(){
+                
+                var year = $('#year').val();
+                var month = $('#month').val();
+
+
+                $.ajax({
+
+                    type: "GET",
+                    url: "/reports/filter",
+                    data: {
+                        'year':year,
+                        'month':month
+                    },
+                    dataType: 'json',
+                    success: function (response){
+                        console.log(response.data);
+
+                        myChart.data.labels = response.data.label;
+                        myChart.data.datasets[0].data = response.data.data;
+                        myChart.update();
+
+                        $('#countByYear').html(response.countByYear);
+                        $('#txt_month').html(response.month);
+                        $('#txt_year').html(response.year);
+
+                    },
+                    error: function(error){
+                        console.log(error);
+                    }
+
+                });
+
+            });
+
+        });
+
+    </script>
 
     @endsection
 
