@@ -89,6 +89,17 @@ label {
     margin-left: 3px;
 }
 
+a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+/* Overview */
+
+.dash-icon {
+    font-size: 2.5rem;
+}
+
 /* ===== Sidebar ===== */
 
 .nav-link,

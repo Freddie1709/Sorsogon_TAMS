@@ -21,6 +21,7 @@ class Establishment extends Model
         'license_no',
         'desc',
         'status',
+        'isAccredited',
     ];
 
     function owner()
