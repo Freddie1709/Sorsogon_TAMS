@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('province');
             $table->string('est_date');
             $table->string('rooms');
+            $table->string('isAccredited')->default(0);
             $table->string('license_no')->nullable();
             $table->longText('desc')->nullable();
             $table->longText('status')->nullable();
