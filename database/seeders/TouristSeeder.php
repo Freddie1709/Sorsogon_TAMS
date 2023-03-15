@@ -23,7 +23,7 @@ class TouristSeeder extends Seeder
 
         $data = [];
 
-        for($i = 0; $i < 20000; $i++){
+        for($i = 0; $i < 30000; $i++){
             $data[] = [
                 'name' => $faker->name(), 
                 // 'age' => rand(16, 40),

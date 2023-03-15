@@ -148,6 +148,8 @@ ul {
     font-family: var(--barabara);
     text-transform: uppercase;
     font-size: 3.5rem;
+
+    width: 50%;
 }
 
 .site-subheading {
@@ -165,7 +167,7 @@ ul {
 
     margin-top: 2rem;
     
-    width: 70%;
+    width: 55%;
 }
 
 .hero-buttons {

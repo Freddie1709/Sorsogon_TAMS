@@ -97,7 +97,75 @@ a {
 /* Overview */
 
 .dash-icon {
-    font-size: 2.5rem;
+    font-size: 1.5rem;
+
+    z-index: 100;
+
+    position: relative;
+
+}
+
+.dash-event .dash-icon {
+    position: absolute;
+
+    top: 1.5rem;
+    left: 1.5rem;
+
+    border-radius: 100%;
+
+    padding: .5rem;
+
+    background-color: var(--body-color) !important;
+    color: var(--text-color) !important;
+}
+
+.arrival {
+    background-color: var(--sidebar-color) !important;
+    color: var(--body-color);
+}
+
+.dash-card p {
+    font-size: .8rem;
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
+
+    margin-bottom: 0px;
+}
+
+.dash-event {
+    position: relative;
+}
+
+.dash-card .cover {
+    background-color: #f2f2f2;
+
+    height: 230px;
+    width: 100%;
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    z-index: 1;
+
+    border-radius: 20px 20px 0px 0px;
+
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+.dash-card .content {
+    position: relative;
+    z-index: 100;
+
+    margin-top: 150px;
+}
+
+.dash-card .no-event-now {
+    position: relative;
+    z-index: 100;
 }
 
 /* ===== Sidebar ===== */
