@@ -72,8 +72,8 @@
     <div class="hero-banner">
         <div class="row">
             <div class="col-xl-7 left-pane">
-                <h1 class="site-subheading">Welcome to Sorsogon</h1>
-                <h1 class="site-heading">The Land of Kasanggayahan</h1>
+                <h1 class="site-subheading">Welcome to</h1>
+                <h1 class="site-heading">Beautiful Sorsogon</h1>
                 <p class="hero-p">A toe of land with a striking volcanic topography and some little-known beaches, lakes, hot springs and waterfalls. The province is best known to tourists for the chance to snorkel with whale sharks off the coast near Donsol, but it’s also a great area for activities such as hiking and caving.</p>
                 <div class="hero-buttons">
                     <button class="btn-hero">

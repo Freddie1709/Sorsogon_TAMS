@@ -79,6 +79,12 @@
                     </button>
                 </div>
                 <div class="form-row">
+                    <a href="{{ route('monthly') }}" type="button" class="btn btn-print">
+                        <i class='bx bx-calendar btn-icon'></i>
+                        Arrivals for the month
+                    </a>
+                </div>
+                <div class="form-row">
                     <div class="dropdown">
                         <a class="btn dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class='bx bxs-chart'></i>

@@ -128,6 +128,26 @@ class ReportController extends Controller
         return view('portal.admin.reports.type',['touristDomestic' => $touristDomesticArray, 'touristForeign' => $touristForeignArray], compact('years', 'countByYear', 'yearNow'));
     }
 
+    public function monthly()
+    {
+        $yearNow = Carbon::now()->year;
+        $getmonth = Carbon::now();
+        $monthNow = $getmonth->format('F');
+
+        $count = Tourist::where(DB::raw("YEAR(created)"), "=", $yearNow)
+                                ->where(DB::raw("MONTHNAME(created)"), "=", $monthNow)
+                                ->count();
+
+        $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("continent as regions"), \DB::raw("max(created) as created_At"))
+                                ->where(DB::raw("YEAR(created)"), "=", $yearNow)
+                                ->where(DB::raw("MONTHNAME(created)"), "=", $monthNow)
+                                ->groupBy('regions')
+                                ->orderBy('created_At')
+                                ->get();
+
+        return view('portal.admin.reports.monthly', compact('count', 'monthNow', 'yearNow', 'touristData'));
+    }
+
     public function filter_reports(Request $request)
     {
         $year = $request->year;
