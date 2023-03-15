@@ -13,7 +13,7 @@
 
     <div class="row">
         <div class="col-xl-4">
-            <a href="{{ route('establishments') }}">
+            <a href="{{ route('establishments') }}" class="dash-link">
                 <div class="card hotel-card dash-card">
                     <div class="card-body">
                         <div>
@@ -23,13 +23,13 @@
                             <h3>{{ $countEstablishments }}</h3>
                             <p>Establishments</p>
                         </div>
-                        {{-- <canvas id="myChart"></canvas> --}}
+                        <canvas id="myChart"></canvas>
                     </div>
                 </div>
             </a>
         </div>
         <div class="col-xl-2">
-            <a href="{{ route('tourists') }}">
+            <a href="{{ route('tourists') }}" class="dash-link">
                 <div class="card hotel-card dash-card arrival">
                     <div class="card-body">
                         <div>
@@ -42,7 +42,7 @@
                     </div>
                 </div>
             </a>
-            <a href="{{ route('reports') }}">
+            <a href="{{ route('reports') }}" class="dash-link">
                 <div class="card hotel-card dash-card arrival mt-3">
                     <div class="card-body">
                         <div>
@@ -57,7 +57,7 @@
             </a>
         </div>
         <div class="col-xl-3">
-            <a href="{{ route('events') }}">
+            <a href="{{ route('events') }}" class="dash-link">
                 <div class="card hotel-card dash-card dash-event">
                     <div class="card-body">
                         <div class="cover" style="background-image: linear-gradient(180deg, rgba(2,0,36,0) 30%, rgba(255, 255, 255,1) 100%), url('{{ asset('images/events.jpg') }}')"></div>
@@ -82,7 +82,7 @@
             </a>
         </div>
         <div class="col-xl-3">
-            <a href="{{ route('hotspots') }}">
+            <a href="{{ route('hotspots') }}" class="dash-link">
                 <div class="card hotel-card dash-card dash-event">
                     <div class="card-body">
                         <div class="cover" style="background-image: linear-gradient(180deg, rgba(2,0,36,0) 30%, rgba(255, 255, 255,1) 100%), url('{{ asset('images/hotspot.webp') }}')"></div>
@@ -105,20 +105,19 @@
         const myChart = new Chart(ctx, {
             type: 'doughnut',
             data: {
-                labels: ["Africa", "Asia", "Europe", "Latin America", "North America"],
+                labels: ["Accredited", "Non-Accredited"],
                 datasets: [{
-                    label: "Population (millions)",
-                    backgroundColor: ["#3e95cd", "#8e5ea2","#3cba9f","#e8c3b9","#c45850"],
-                    data: [2478,5267,734,784,433]
+                    label: "Establishments",
+                    backgroundColor: ["#d4415a", "#012d6b"],
+                    data: [2478,5267]
                 }]
             },
             options: {
-                title: {
-                    display: true,
-                    text: 'Predicted world population (millions) in 2050'
-                },
-                legend: {
-                    position: 'bottom'
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
                 }
             }
         });

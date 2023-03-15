@@ -89,7 +89,8 @@ label {
     margin-left: 3px;
 }
 
-a {
+.dash-link,
+.dash-link:hover {
     color: var(--text-color);
     text-decoration: none;
 }
