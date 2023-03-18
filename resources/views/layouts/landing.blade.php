@@ -22,10 +22,19 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
     <style type="text/css">
         @font-face {
             font-family: BARABARA-final;
             src: url('{{ public_path('fonts/BARABARA-final.otf') }}');
+        }
+
+        @font-face {
+            font-family: SARAH SCRIPT Regular;
+            src: url('{{ public_path('fonts/SARAH SCRIPT Regular.ttf') }}');
         }
     </style>
 
@@ -39,7 +48,7 @@
     <nav class="navigation-bar">
         <div class="navigation-container">
             <div class="navigation-logo">
-                <img src="{{ asset('/images/IMDINP logo.png') }}" alt="IMDINP logo.png" class="site-logo">
+                <img src="{{ asset('/images/officialLogo.png') }}" alt="IMDINP logo.png" class="site-logo">
             </div>
             {{-- <div class="ms-3">
                 <h5 class="navigation-heading">Sorsogon Provincial Tourism</h5>
@@ -53,7 +62,7 @@
                 <li class="link-item">
                     <a href="{{ route('portal') }}" class="portal">
                         <i class='bx bx-user'></i>
-                        Portal
+                        TAMS
                     </a>
                 </li>
             </ul>
@@ -63,32 +72,84 @@
             </button> --}}
         </div>
         <div class="affiliates-logos">
+            <img src="{{ asset('/images/7k.png') }}" alt="DOT logo.png">
             <img src="{{ asset('/images/STCA logo.png') }}" alt="DOT logo.png">
             <img src="{{ asset('/images/SP logo.png') }}" alt="DOT logo.png">
             <img src="{{ asset('/images/DOT logo.png') }}" alt="DOT logo.png">
         </div>
     </nav>
+    
+    <main>
+        @yield('content')
+    </main>
 
-    <div class="hero-banner">
-        <div class="row">
-            <div class="col-xl-7 left-pane">
-                <h1 class="site-subheading">Welcome to</h1>
-                <h1 class="site-heading">Beautiful Sorsogon</h1>
-                <p class="hero-p">A toe of land with a striking volcanic topography and some little-known beaches, lakes, hot springs and waterfalls. The province is best known to tourists for the chance to snorkel with whale sharks off the coast near Donsol, but it’s also a great area for activities such as hiking and caving.</p>
-                <div class="hero-buttons">
-                    <button class="btn-hero">
-                        Learn More
-                        <i class='bx bx-right-arrow-alt'></i>
-                    </button>
-                    <button class="btn-video" data-tippy-content="Play promotional video" data-tippy-arrow="false">
-                        <i class='bx bx-play-circle'></i>
-                    </button>
+    <footer>
+        <div class="footer-wpr">
+            <div class="content">
+                <div class="row">
+                    <div class="col-xl-4">
+                        <div class="navigation-logo">
+                            <img src="{{ asset('/images/officialLogo.png') }}" alt="IMDINP logo.png" class="site-logo">
+                        </div>
+                        <h1 class="site-heading">Beautiful</h1>
+                        <h1 class="site-heading1">Sorsogon</h1>
+                        <p class="hero-p">The land of Kasanggayahan a peaceful progressive, flourishing GOD-loving, gender fair, responsive populace committed to principles of go governance, establishing living in a harmonious environment towards a healthy and improved quality of life of Sorsoganons.</p>
+                        <div class="d-flex align-items-center gap-4 mt-4 footer-social-icons">
+                            <i class='bx bxl-facebook-square'></i>
+                            <i class='bx bxl-youtube' ></i>
+                        </div>
+                    </div>
+                    <div class="col-xl-4">
+                        <div class="row footer-links">
+                            <div class="col-xl-6">
+                                <h6>Navigation</h6>
+                                <ul>
+                                    <li><a href="">Home</a></li>
+                                    <li><a href="">Establishments</a></li>
+                                    <li><a href="">About</a></li>
+                                    <li><a href="">Events</a></li>
+                                    <li><a href="">TAMS</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-xl-6">
+                                <h6>Contact Information</h6>
+                                <ul>
+                                    <li>
+                                        <i class="bx bxs-map"></i>
+                                        Sample Address, City
+                                    </li>
+                                    <li>
+                                        <i class="bx bxs-envelope"></i>
+                                        sample.email@domain.com
+                                    </li>
+                                    <li>
+                                        <i class="bx bxs-phone"></i>
+                                        0900 000 0000
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 d-flex align-items-center justify-content-center">
+                        <div>
+                            <img src="{{ asset('/images/IMFITP.png') }}" alt="" class="IMFITP">
+                            <div class="affiliates-logos">
+                                <img src="{{ asset('/images/7k.png') }}" alt="DOT logo.png">
+                                <img src="{{ asset('/images/STCA logo.png') }}" alt="DOT logo.png">
+                                <img src="{{ asset('/images/SP logo.png') }}" alt="DOT logo.png">
+                                <img src="{{ asset('/images/DOT logo.png') }}" alt="DOT logo.png">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-5">
+                    <div class="col-xl-12 d-flex align-items-center justify-content-center">
+                        <h6 class="copyright">Copyright 2023 <strong>Province of Sorsogon Department of Tourism Office</strong>; All rights reserved.</h6>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-    
-    @yield('content')
+    </footer>
 
 
     {{-- JQuery --}}
@@ -116,7 +177,15 @@
             animation: 'myAnimation',
             placement: 'right',
         });
+
+        tippy('.pin', {
+            content: 'Global content',
+            theme: 'pinTheme',
+            animation: 'pinAnimation',
+        });
     </script>
+
+    @yield('page-scripts')
 
 </body>
 
