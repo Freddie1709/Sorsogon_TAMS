@@ -60,6 +60,7 @@ Route::get('/reports', [App\Http\Controllers\ReportController::class, 'index'])-
 Route::get('/reports/region', [App\Http\Controllers\ReportController::class, 'region'])->name('region')->middleware('auth');
 Route::get('/reports/type', [App\Http\Controllers\ReportController::class, 'type'])->name('type')->middleware('auth');
 Route::get('/reports/monthly', [App\Http\Controllers\ReportController::class, 'monthly'])->name('monthly')->middleware('auth');
+Route::get('/reports/monthly/region', [App\Http\Controllers\ReportController::class, 'monthly_region'])->name('monthly.region')->middleware('auth');
 
 Route::get('/reports/filter', [App\Http\Controllers\ReportController::class, 'filter_reports'])->name('filter.reports')->middleware('auth');
 Route::get('/reports/region/filter', [App\Http\Controllers\ReportController::class, 'filter_region'])->name('filter.region')->middleware('auth');

@@ -29,7 +29,7 @@
                     </div>
                     <table class="table page-table" style="width: 100%">
                         <thead>
-                            <th>Region</th>
+                            <th>Country</th>
                             <th>No. of arrivals</th>
                         </thead>
                         <tbody>
@@ -96,6 +96,12 @@
                         <i class='bx bx-printer btn-icon'></i>
                         Print
                     </button>
+                </div>
+                <div class="form-row">
+                    <a href="{{ route('monthly.region') }}" type="button" class="btn btn-print">
+                        <i class='bx bx-printer btn-icon'></i>
+                        By Region
+                    </a>
                 </div>
                 <div class="form-row">
                     <div class="dropdown">
