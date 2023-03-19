@@ -49,19 +49,19 @@
                                     <th>Rooms</th>
                                 </thead>
                                 <tbody>
-                                    @foreach ($establishments as $establishment)
+                                    @foreach ($acc_establishments as $acc_establishment)
                                         <tr>
                                             <td class="td-action">
                                                 <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $establishment->id }}" type="button" class="btn-table show-tourists">
                                                     <i class='bx bx-group'></i>
                                                 </button>
                                             </td>
-                                            <td>{{ $establishment->hotel_name }}</td>
-                                            <td class="td-address">{{ $establishment->address }}, {{ $establishment->municipality }}, {{ $establishment->province }}</td>
-                                            <td>{{ $establishment->owner->name }}</td>
-                                            <td>{{ $establishment->owner->contact_no }}</td>
-                                            <td>{{ $establishment->owner->position }}</td>
-                                            <td class="td-rooms">{{ $establishment->rooms }}</td>
+                                            <td>{{ $acc_establishment->hotel_name }}</td>
+                                            <td class="td-address">{{ $acc_establishment->address }}, {{ $acc_establishment->municipality }}, {{ $acc_establishment->province }}</td>
+                                            <td>{{ $acc_establishment->owner->name }}</td>
+                                            <td>{{ $acc_establishment->owner->contact_no }}</td>
+                                            <td>{{ $acc_establishment->owner->position }}</td>
+                                            <td class="td-rooms">{{ $acc_establishment->rooms }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -82,26 +82,27 @@
                                     <th>Action</th>
                                     <th>Name</th>
                                     <th>Address</th>
-                                    <th>Contact Info</th>
                                     <th>Contact Person</th>
+                                    <th>Contact No.</th>
                                     <th>Position</th>
                                     <th>Rooms</th>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td class="td-action">
-                                            <button data-tippy-content="Add new event" data-tippy-arrow="false"
-                                                type="submit" class="btn-table">
-                                                <i class='bx bx-group'></i>
-                                            </button>
-                                        </td>
-                                        <td>Star Dust Beach Resort II</td>
-                                        <td class="td-address">Sta. Isabel, Matnog, Sorsogon,Matnog</td>
-                                        <td>09173084434</td>
-                                        <td>Melchor Garbida</td>
-                                        <td>Caretaker</td>
-                                        <td class="td-rooms">6</td>
-                                    </tr>
+                                    @foreach ($non_acc_establishments as $non_acc_establishment)
+                                        <tr>
+                                            <td class="td-action">
+                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $establishment->id }}" type="button" class="btn-table show-tourists">
+                                                    <i class='bx bx-group'></i>
+                                                </button>
+                                            </td>
+                                            <td>{{ $non_acc_establishment->hotel_name }}</td>
+                                            <td class="td-address">{{ $non_acc_establishment->address }}, {{ $non_acc_establishment->municipality }}, {{ $non_acc_establishment->province }}</td>
+                                            <td>{{ $non_acc_establishment->owner->name }}</td>
+                                            <td>{{ $non_acc_establishment->owner->contact_no }}</td>
+                                            <td>{{ $non_acc_establishment->owner->position }}</td>
+                                            <td class="td-rooms">{{ $non_acc_establishment->rooms }}</td>
+                                        </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
