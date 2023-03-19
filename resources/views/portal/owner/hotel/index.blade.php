@@ -11,7 +11,7 @@
     @endsection
     
     <div class="row">
-        <div class="col-xl-4">
+        <div class="col-xl-3">
             <div class="no-hotel">
                 <div class="text-center">
                     <div class="button-wpr">
@@ -24,11 +24,12 @@
             </div>
         </div>
         @foreach ($establishments as $establishment)
-            <div class="col-xl-4">
+        
+            <div class="col-xl-3 mb-5">
                 <div class="card hotel-card">
                     <div class="card-body">
                         <span class="est">Est. {{ $establishment->est_date }}</span>
-                        <h3>{{ $establishment->hotel_name }}</h3>
+                        <h4>{{ $establishment->hotel_name }}</h4>
                         <div class="row">
                             <span class="location">
                                 <i class='bx bx-map' ></i>
@@ -53,10 +54,10 @@
                                     type="submit" class="btn-table">
                                     <i class='bx bx-edit'></i>
                                 </button>
-                                <button data-tippy-content="Add new event" data-tippy-arrow="false"
+                                {{-- <button data-tippy-content="Add new event" data-tippy-arrow="false"
                                     type="submit" class="btn-table">
                                     <i class='bx bx-trash'></i>
-                                </button>
+                                </button> --}}
                             </div>
                         </div>
                     </div>
@@ -129,9 +130,26 @@
                                 <input type="text" name="rooms" id="" class="form-control" placeholder="">
                             </div>
                         </div>
-                        <div class="form-row">
+                        {{-- <div class="form-row">
                             <label for="">License No. (Optional)</label>
                             <input type="text" name="license_no" id="" class="form-control" placeholder="">
+                        </div> --}}
+                        <div class="form-row">
+                            <label for="">Status</label>
+                            <div class="radio-wpr form-row">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="status" id="acc" value="Accredited">
+                                    <label class="form-check-label" for="acc">
+                                        Accredited
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="status" id="non_acc" value="Non-Accredited">
+                                    <label class="form-check-label" for="non_acc">
+                                        Non-Accredited
+                                    </label>
+                                </div>
+                            </div>
                         </div>
                         <div class="form-row">
                             <label for="">Description</label>

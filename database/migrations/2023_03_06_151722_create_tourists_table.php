@@ -21,6 +21,8 @@ return new class extends Migration
             $table->string('country')->nullable();
             $table->string('continent')->nullable();
             $table->string('hotel')->nullable();
+            $table->string('email')->nullable();
+            $table->string('phone_no')->nullable();
             $table->string('purpose')->nullable();
             $table->string('check_in')->nullable();
             $table->string('check_in_time')->nullable();

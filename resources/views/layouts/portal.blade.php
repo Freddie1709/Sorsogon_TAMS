@@ -32,6 +32,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    {{-- Animate CSS --}}
+    <link rel="stylesheet" href="{{ asset('/css/animate.css') }}">
+
     <style type="text/css">
         @font-face {
             font-family: BARABARA-final;
@@ -95,118 +102,96 @@
                 </li> --}}
 
                 <ul class="menu-links">
-                    <li class="nav-link {{ request()->segment(1) == 'overview' ? 'nav-active' : '' }}"
-                        data-tippy-content="Overview" data-tippy-arrow="false">
-                        <a href="{{ route('overview') }}">
-                            <i class='bx bxs-category-alt icon'></i>
-                            <span class="text nav-text">Overview</span>
-                        </a>
-                    </li>
+                    
+                    @if (Auth::user()->hasRole(['superAdmin', 'tourismOfficer']))
+                        <li class="nav-link {{ request()->segment(2) == 'overview' ? 'nav-active' : '' }}"
+                            data-tippy-content="Overview" data-tippy-arrow="false">
+                            <a href="{{ route('overview') }}">
+                                <i class='bx bxs-category-alt icon'></i>
+                                <span class="text nav-text">Overview</span>
+                            </a>
+                        </li>
 
-                    <li class="nav-link {{ request()->segment(1) == 'establishments' ? 'nav-active' : '' }}"
-                        data-tippy-content="Establishments" data-tippy-arrow="false">
-                        <a href="{{ route('establishments') }}">
-                            <i class='bx bxs-building-house icon'></i>
-                            <span class="text nav-text">Establishments</span>
-                        </a>
-                    </li>
+                        <li class="nav-link {{ request()->segment(2) == 'establishments' ? 'nav-active' : '' }}"
+                            data-tippy-content="Establishments" data-tippy-arrow="false">
+                            <a href="{{ route('establishments') }}">
+                                <i class='bx bxs-building-house icon'></i>
+                                <span class="text nav-text">Establishments</span>
+                            </a>
+                        </li>
 
-                    <li class="nav-link {{ request()->segment(1) == 'tourists' ? 'nav-active' : '' }}"
-                        data-tippy-content="Tourists" data-tippy-arrow="false">
-                        <a href="{{ route('tourists') }}">
-                            <i class='bx bxs-group icon'></i>
-                            <span class="text nav-text">Tourists</span>
-                        </a>
-                    </li>
+                        <li class="nav-link {{ request()->segment(2) == 'tourists' ? 'nav-active' : '' }}"
+                            data-tippy-content="Tourists" data-tippy-arrow="false">
+                            <a href="{{ route('tourists') }}">
+                                <i class='bx bxs-group icon'></i>
+                                <span class="text nav-text">Tourists</span>
+                            </a>
+                        </li>
 
-                    <li class="nav-link {{ request()->segment(1) == 'my-hotel' ? 'nav-active' : '' }}"
-                        data-tippy-content="My Hotel" data-tippy-arrow="false">
-                        <a href="{{ route('my-hotel') }}">
-                            <i class='bx bxs-hotel icon'></i>
-                            <span class="text nav-text">My Hotel</span>
-                        </a>
-                    </li>
+                        <li class="nav-link {{ request()->segment(2) == 'reports' ? 'nav-active' : '' }}"
+                            data-tippy-content="Employees" data-tippy-arrow="false">
+                            <a href="{{ route('reports') }}">
+                                <i class='bx bxs-report icon'></i>
+                                <span class="text nav-text">Reports</span>
+                            </a>
+                        </li>
+                    @endif
 
-                    <li class="nav-link {{ request()->segment(1) == 'arrived-tourists' ? 'nav-active' : '' }}"
-                        data-tippy-content="Arrived Tourists" data-tippy-arrow="false">
-                        <a href="{{ route('arrived-tourists') }}">
-                            <i class='bx bxs-plane-land icon'></i>
-                            <span class="text nav-text">Arrived Tourists</span>
-                        </a>
-                    </li>
+                    @if (Auth::user()->hasRole('hotelOwner'))
+                        <li class="nav-link {{ request()->segment(2) == 'my-hotel' ? 'nav-active' : '' }}"
+                            data-tippy-content="My Hotel" data-tippy-arrow="false">
+                            <a href="{{ route('my-hotel') }}">
+                                <i class='bx bxs-hotel icon'></i>
+                                <span class="text nav-text">My Hotel</span>
+                            </a>
+                        </li>
 
-                    <li class="nav-link {{ request()->segment(1) == 'reports' ? 'nav-active' : '' }}"
-                        data-tippy-content="Employees" data-tippy-arrow="false">
-                        <a href="{{ route('reports') }}">
-                            <i class='bx bxs-report icon'></i>
-                            <span class="text nav-text">Reports</span>
-                        </a>
-                    </li>
+                        <li class="nav-link {{ request()->segment(2) == 'arrived-tourists' ? 'nav-active' : '' }}"
+                            data-tippy-content="Arrived Tourists" data-tippy-arrow="false">
+                            <a href="{{ route('arrived-tourists') }}">
+                                <i class='bx bxs-plane-land icon'></i>
+                                <span class="text nav-text">Arrived Tourists</span>
+                            </a>
+                        </li>
+                    @endif
 
                     <div class="sidebar-card">
-                        <li class="nav-link {{ request()->segment(1) == 'officers' ? 'nav-active' : '' }}"
-                            data-tippy-content="Tourism Officers" data-tippy-arrow="false">
-                            <a href="{{ route('officers') }}">
-                                <i class='bx bxs-user-circle icon'></i>
-                                <span class="text nav-text">Tourism Officers</span>
-                            </a>
-                        </li>
 
-                        <li class="nav-link {{ request()->segment(1) == 'events' ? 'nav-active' : '' }}"
-                            data-tippy-content="Employees" data-tippy-arrow="false">
-                            <a href="{{ route('events') }}">
-                                <i class='bx bxs-calendar-event icon'></i>
-                                <span class="text nav-text">Events</span>
-                            </a>
-                        </li>
+                        @if (Auth::user()->hasRole('superAdmin'))
+                            <li class="nav-link {{ request()->segment(2) == 'officers' ? 'nav-active' : '' }}"
+                                data-tippy-content="Tourism Officers" data-tippy-arrow="false">
+                                <a href="{{ route('officers') }}">
+                                    <i class='bx bxs-user-circle icon'></i>
+                                    <span class="text nav-text">Tourism Officers</span>
+                                </a>
+                            </li>
+                        @endif
 
-                        <li class="nav-link {{ request()->segment(1) == 'hotspots' ? 'nav-active' : '' }}"
-                            data-tippy-content="Employees" data-tippy-arrow="false">
-                            <a href="{{ route('hotspots') }}">
-                                <i class='bx bxs-map icon' ></i>
-                                <span class="text nav-text">Tourist Spot</span>
-                            </a>
-                        </li>
+                        @if (Auth::user()->hasRole(['superAdmin', 'tourismOfficer']))
+                            <li class="nav-link {{ request()->segment(2) == 'events' ? 'nav-active' : '' }}"
+                                data-tippy-content="Employees" data-tippy-arrow="false">
+                                <a href="{{ route('events') }}">
+                                    <i class='bx bxs-calendar-event icon'></i>
+                                    <span class="text nav-text">Events</span>
+                                </a>
+                            </li>
+
+                            <li class="nav-link {{ request()->segment(2) == 'hotspots' ? 'nav-active' : '' }}"
+                                data-tippy-content="Employees" data-tippy-arrow="false">
+                                <a href="{{ route('hotspots') }}">
+                                    <i class='bx bxs-map icon' ></i>
+                                    <span class="text nav-text">Tourist Spot</span>
+                                </a>
+                            </li>
+                        @endif
+
                     </div>
 
                 </ul>
             </div>
 
             <div class="bottom-content">
-                {{-- <div class="sidebar-card">
-                    <li class="">
-                        <i class='bx bx-user icon' id="profile-pic"></i>
-                        <span class="text nav-text">
-                            <span class="user-name">Juan Dela Cruz</span>
-                            <br>
-                            <span class="user-position">
-                                Administrator
-                            </span>
-                        </span>
-                    </li>
-
-                    <li class="more_options t_link"
-                        data-tippy-content="More Options" data-tippy-arrow="false">
-                        <a>
-                            <i class='bx bxs-cog icon'></i>
-                            <span class="text nav-text">Setting</span>
-
-                        </a>
-                    </li>
-
-                    <li class="t_link" data-tippy-content="Logout" data-tippy-arrow="false">
-                        <a href=""
-                            onclick="event.preventDefault();
-                        document.getElementById('logout-form').submit();">
-                            <i class='bx bxs-log-out icon'></i>
-                            <span class="text nav-text">Logout</span>
-                        </a>
-
-                        <form id="logout-form" action="" method="POST" class="d-none">
-                            @csrf
-                        </form>
-                    </li>
-                </div> --}}
+                
             </div>
         </div>
 
@@ -252,10 +237,41 @@
                             <i class='bx bx-calendar-event' id="event-btn"></i>
                             <div class="user-drp-wrp">
                                 <div class="d-flex">
-                                    <i class='bx bx-user icon' id="profile-pic"></i>
+                                    {{-- <i class='bx bx-user icon' id="profile-pic"></i> --}}
+                                    <div id="profile-pic">
+                                        J
+                                    </div>
                                 </div>
-                                <i class='bx bx-chevron-down icon'></i>
+                                <i class='bx bx-chevron-down icon' id="trigger-drop"></i>
                             </div>
+                        </div>
+
+                        <div class="dropdown-card animate__animated animate__fadeInDown">
+                            <li class="">
+                                <span class="text nav-text">
+                                    <span class="user-name">Juan Dela Cruz</span>
+                                    <br>
+                                    <span class="user-position">
+                                        Administrator
+                                    </span>
+                                </span>
+                            </li>
+
+                            <li class="more_options t_link"
+                                data-tippy-content="More Options" data-tippy-arrow="false">
+                                <a>
+                                    <i class='bx bxs-cog icon'></i>
+                                    <span class="text nav-text">Setting</span>
+
+                                </a>
+                            </li>
+
+                            <li class="t_link" data-tippy-content="Logout" data-tippy-arrow="false">
+                                <a href="{{ route('logout') }}">
+                                    <i class='bx bxs-log-out icon'></i>
+                                    <span class="text nav-text">Logout</span>
+                                </a>
+                            </li>
                         </div>
 
                         {{-- <div class="affiliates-logos">
@@ -281,21 +297,21 @@
                 $sidebar_events = Event::all();
             @endphp
             @if ($sidebar_event)
-                <div class="event-cover" style="background-image: linear-gradient(180deg, rgba(2,0,36,0) 10%, rgba(255, 255, 255,1) 50%), url('{{ asset('images/uploads/events/'. $sidebar_event->cover_photo) }}')"></div>
+                <div class="event-cover" style="background-image: linear-gradient(180deg, rgba(2,0,36,0) 100%, rgba(255, 255, 255,1) 100%), url('{{ asset('images/uploads/events/'. $sidebar_event->cover_photo) }}')"></div>
             @endif
-            <div class="event-content">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div class="event-header">
-                        <i class='bx bxs-calendar-event'></i>
-                        <h5>Events</h5>
-                    </div>
-                    <div class="d-flex">
-                        <button data-tippy-content="Add new event" data-tippy-arrow="false"
-                            type="button" class="btn-table btn-cls" id="hide-event-btn">
-                            <i class='bx bx-x'></i>
-                        </button>
-                    </div>
+            <div class="card-content-header d-flex justify-content-between align-items-center">
+                <div class="event-header">
+                    <i class='bx bxs-calendar-event'></i>
+                    <h5>Events</h5>
                 </div>
+                <div class="d-flex">
+                    <button data-tippy-content="Add new event" data-tippy-arrow="false"
+                        type="button" class="btn-table btn-cls" id="hide-event-btn">
+                        <i class='bx bx-x'></i>
+                    </button>
+                </div>
+            </div>
+            <div class="event-content">
                 @if ($sidebar_event)
                     <div class="row event-now">
                         <span class="event-date">
@@ -340,7 +356,7 @@
                     <div class="event-wpr">
                         @foreach ($sidebar_events as $s_event)
                             <div class="event">
-                                <div class="s_cover_photo" style="background-image: linear-gradient(90deg, rgba(2,0,36,0) 10%, rgba(255, 255, 255,1) 80%), url('{{ asset('images/uploads/events/'. $s_event->cover_photo) }}')"></div>
+                                <div class="s_cover_photo" style="background-image: linear-gradient(90deg, rgba(2,0,36,0) 100%, rgba(255, 255, 255,1) 100%), url('{{ asset('images/uploads/events/'. $s_event->cover_photo) }}')"></div>
                                 <div class="s_event-content">
                                     <h5>{{ $s_event->event_name }}</h5>
                                     <p>{{ $s_event->municipality }}</p>
@@ -485,6 +501,21 @@
 
         $('#hide-event-btn').on('click', function(){
             $('.right-sidebar').css('right', '-25%');
+        });
+
+        $('.user-drp-wrp').on('click', function () {
+            // $('.dropdown-card').css('display', 'block');
+
+            var $user_drp = $('.dropdown-card');
+
+            if ($user_drp.is(':visible')) {
+                // Slide away
+                $user_drp.css('display', 'none');
+                // $logo.show();
+            } else {
+                // Slide in
+                $user_drp.css('display', 'block');
+            }
         });
 
         // var calendarInit = false;

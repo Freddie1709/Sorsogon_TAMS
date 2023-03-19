@@ -24,7 +24,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    {{-- Swiper JS --}}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+    {{-- Animate CSS --}}
+    <link rel="stylesheet" href="{{ asset('/css/animate.css') }}">
 
     <style type="text/css">
         @font-face {
@@ -55,10 +61,12 @@
                 <h5 class="navigation-subheading">Culture and Arts Office</h5>
             </div> --}}
             <ul class="navigation-links">
-                <li class="link-item"><a href="">Home</a></li>
-                <li class="link-item"><a href="">Establishments</a></li>
-                <li class="link-item"><a href="">About</a></li>
-                <li class="link-item"><a href="">Events</a></li>
+                <li class="link-item"><a href="{{ route('landing') }}">Home</a></li>
+                <li class="link-item"><a href="{{ route('about') }}">About</a></li>
+                <li class="link-item"><a href="{{ route('landing.events') }}">Events</a></li>
+                <li class="link-item"><a href="{{ route('spots') }}">Spots</a></li>
+                <li class="link-item"><a href="{{ route('landing.establishments') }}">Establishments</a></li>
+                <li class="link-item"><a href="">Municipalities</a></li>
                 <li class="link-item">
                     <a href="{{ route('portal') }}" class="portal">
                         <i class='bx bx-user'></i>
@@ -87,7 +95,7 @@
         <div class="footer-wpr">
             <div class="content">
                 <div class="row">
-                    <div class="col-xl-4">
+                    <div class="col-xl-3">
                         <div class="navigation-logo">
                             <img src="{{ asset('/images/officialLogo.png') }}" alt="IMDINP logo.png" class="site-logo">
                         </div>
@@ -99,38 +107,75 @@
                             <i class='bx bxl-youtube' ></i>
                         </div>
                     </div>
-                    <div class="col-xl-4">
+                    <div class="col-xl-6">
                         <div class="row footer-links">
-                            <div class="col-xl-6">
+                            <div class="col-xl-3">
                                 <h6>Navigation</h6>
-                                <ul>
-                                    <li><a href="">Home</a></li>
-                                    <li><a href="">Establishments</a></li>
-                                    <li><a href="">About</a></li>
-                                    <li><a href="">Events</a></li>
-                                    <li><a href="">TAMS</a></li>
-                                </ul>
+                                <div class="row">
+                                    <div class="col-xl-12">
+                                        <ul>
+                                            <li><a href="">Home</a></li>
+                                            <li><a href="">About</a></li>
+                                            <li><a href="">Events</a></li>
+                                            <li><a href="">Spots</a></li>
+                                            <li><a href="">Establishments</a></li>
+                                            <li><a href="">TAMS</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="col-xl-6">
+                            <div class="col-xl-5">
+                                <h6>Municipalities</h6>
+                                <div class="row">
+                                    <div class="col-xl-6">
+                                        <ul>
+                                            <li><a href="{{ route('sorsogon_city') }}">Sorsogon City</a></li>
+                                            <li><a href="{{ route('donsol') }}">Donsol</a></li>
+                                            <li><a href="{{ route('pilar') }}">Pilar</a></li>
+                                            <li><a href="{{ route('castilla') }}">Castilla</a></li>
+                                            <li><a href="{{ route('gubat') }}">Gubat</a></li>
+                                            <li><a href="{{ route('prieto_diaz') }}">Prieto Diaz</a></li>
+                                            <li><a href="{{ route('casiguran') }}">Casiguran</a></li>
+                                            <li><a href="{{ route('juban') }}">Juban</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-xl-6">
+                                        <ul>
+                                            <li><a href="{{ route('barcelona') }}">Barcelona</a></li>
+                                            <li><a href="{{ route('bulusan') }}">Bulusan</a></li>
+                                            <li><a href="{{ route('sta_magdalena') }}">Sta. Magdalena</a></li>
+                                            <li><a href="{{ route('matnog') }}">Matnog</a></li>
+                                            <li><a href="{{ route('bulan') }}">Bulan</a></li>
+                                            <li><a href="{{ route('irosin') }}">Irosin</a></li>
+                                            <li><a href="{{ route('magallanes') }}">Magallanes</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-4">
                                 <h6>Contact Information</h6>
-                                <ul>
-                                    <li>
-                                        <i class="bx bxs-map"></i>
-                                        Sample Address, City
-                                    </li>
-                                    <li>
-                                        <i class="bx bxs-envelope"></i>
-                                        sample.email@domain.com
-                                    </li>
-                                    <li>
-                                        <i class="bx bxs-phone"></i>
-                                        0900 000 0000
-                                    </li>
-                                </ul>
+                                <div class="row">
+                                    <div class="col-xl-12">
+                                        <ul>
+                                            <li>
+                                                <i class="bx bxs-map"></i>
+                                                Sample Address, City
+                                            </li>
+                                            <li>
+                                                <i class="bx bxs-envelope"></i>
+                                                sample.email@domain.com
+                                            </li>
+                                            <li>
+                                                <i class="bx bxs-phone"></i>
+                                                0900 000 0000
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-4 d-flex align-items-center justify-content-center">
+                    <div class="col-xl-3 d-flex align-items-center justify-content-center">
                         <div>
                             <img src="{{ asset('/images/IMFITP.png') }}" alt="" class="IMFITP">
                             <div class="affiliates-logos">
@@ -143,7 +188,7 @@
                     </div>
                 </div>
                 <div class="row mt-5">
-                    <div class="col-xl-12 d-flex align-items-center justify-content-center">
+                    <div class="col-xl-12">
                         <h6 class="copyright">Copyright 2023 <strong>Province of Sorsogon Department of Tourism Office</strong>; All rights reserved.</h6>
                     </div>
                 </div>
@@ -162,6 +207,9 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
         integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous">
     </script>
+
+    {{-- Swiper JS --}}
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
 
     {{-- Tippy --}}
     <script src="https://unpkg.com/tippy.js@6"></script>
