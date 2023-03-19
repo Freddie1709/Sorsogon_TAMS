@@ -69,6 +69,8 @@
                                         </a>
                                     </div>
                                     <div class="affiliates-logos">
+                                        <img src="{{ asset('/images/7k.png') }}" alt="DOT logo.png">
+                                        <img src="{{ asset('/images/STCA logo.png') }}" alt="DOT logo.png">
                                         <img src="{{ asset('/images/SP logo.png') }}" alt="DOT logo.png">
                                         <img src="{{ asset('/images/DOT logo.png') }}" alt="DOT logo.png">
                                     </div>
