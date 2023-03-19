@@ -219,15 +219,15 @@
                             <div class="date-wpr">
                                 <span class="date-span">
                                     <i class='bx bxs-calendar' ></i>
-                                    <span id="day">Tue,</span>
-                                    <span id="date">Feb 1</span>
+                                    <span id="day" class="now_day">,</span>
+                                    <span id="date" class="now_date"></span>
                                 </span>
                                 
                             </div>
                             <div class="time-wpr">
                                 <span class="time-span">
                                     <i class='bx bxs-time-five'></i>
-                                    <span id="time">5:44 AM</span>
+                                    <span id="MyClockDisplay" class="now_time" onload="showTime()"></span>
                                     <span id="zone">GMT+8</span>
                                 </span>
                             </div>
@@ -526,55 +526,55 @@
         //     }
         // });
 
-        // var dateNow = moment().format('MMM DD, YYYY');
-        // var day = moment().day();
+        var dateNow = moment().format('MMM DD, YYYY');
+        var day = moment().day();
 
-        // if (day === 1) {
-        //     var output = "Mon";
-        // } else if (day === 2) {
-        //     var output = "Tue";
-        // } else if (day === 3) {
-        //     var output = "Wed";
-        // } else if (day === 4) {
-        //     var output = "Thu";
-        // } else if (day === 5) {
-        //     var output = "Fri";
-        // } else if (day === 6) {
-        //     var output = "Sat";
-        // } else  {
-        //     var output = "Sun";
-        // }
+        if (day === 1) {
+            var output = "Mon";
+        } else if (day === 2) {
+            var output = "Tue";
+        } else if (day === 3) {
+            var output = "Wed";
+        } else if (day === 4) {
+            var output = "Thu";
+        } else if (day === 5) {
+            var output = "Fri";
+        } else if (day === 6) {
+            var output = "Sat";
+        } else  {
+            var output = "Sun";
+        }
 
-        // $('#dateNow').html(dateNow);
-        // $('#day').html(output);
+        $('.now_date').html(dateNow);
+        $('.now_day').html(output);
 
-        // function showTime(){
-        //     var date = new Date();
-        //     var h = date.getHours(); // 0 - 23
-        //     var m = date.getMinutes(); // 0 - 59
-        //     var session = "AM";
+        function showTime(){
+            var date = new Date();
+            var h = date.getHours(); // 0 - 23
+            var m = date.getMinutes(); // 0 - 59
+            var session = "AM";
             
-        //     if(h == 0){
-        //         h = 12;
-        //     }
+            if(h == 0){
+                h = 12;
+            }
             
-        //     if(h > 12){
-        //         h = h - 12;
-        //         session = "PM";
-        //     }
+            if(h > 12){
+                h = h - 12;
+                session = "PM";
+            }
             
-        //     h = (h < 10) ? "0" + h : h;
-        //     m = (m < 10) ? "0" + m : m;
+            h = (h < 10) ? "0" + h : h;
+            m = (m < 10) ? "0" + m : m;
             
-        //     var time = h + ":" + m  + " " + session;
-        //     document.getElementById("MyClockDisplay").innerText = time;
-        //     document.getElementById("MyClockDisplay").textContent = time;
+            var time = h + ":" + m  + " " + session;
+            document.getElementById("MyClockDisplay").innerText = time;
+            document.getElementById("MyClockDisplay").textContent = time;
             
-        //     setTimeout(showTime, 1000);
+            setTimeout(showTime, 1000);
             
-        // }
+        }
 
-        // showTime();
+        showTime();
 
     });
     </script>
