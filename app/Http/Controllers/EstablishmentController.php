@@ -12,9 +12,10 @@ class EstablishmentController extends Controller
     
     public function establishments()
     {
-        $establishments = Establishment::all();
+        $acc_establishments = Establishment::where('status', 'Accredited')->get();
+        $non_acc_establishments = Establishment::where('status', 'Accredited')->get();
 
-        return view('portal.admin.establishments.index', compact('establishments'));
+        return view('portal.admin.establishments.index', compact('acc_establishments', 'non_acc_establishments'));
     }
 
     public function myHotel()
