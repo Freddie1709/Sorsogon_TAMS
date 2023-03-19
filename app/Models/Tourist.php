@@ -16,6 +16,8 @@ class Tourist extends Model
         'country',
         'continent',
         'hotel',
+        'email',
+        'phone_no',
         'purpose',
         'check_in',
         'check_in_time',

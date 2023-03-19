@@ -43,7 +43,7 @@
                                 <i class='bx bxs-calendar'></i>
                                 <span id="date">Happening Now</span>
                             </span>
-                            <h3 class="">No event scheduled today</h3>
+                            <h4 class="">No event scheduled today</h4>
                             <span class="event-date">
                                 <i class='bx bxs-map'></i>
                                 <span id="date">Mar. 6 2023</span>
@@ -87,7 +87,7 @@
 
                     <div class="explore">
                         <h2 class="section-heading">Explore</h2>
-                        <p class="section-p">A toe of land with a striking volcanic topography and some little-known beaches, lakes, hot springs and waterfalls. The province is best known to tourists for the chance to snorkel with whale sharks off the coast near Donsol, but it’s also a great area for activities such as hiking and caving.</p>
+                        <p class="">A toe of land with a striking volcanic topography and some little-known beaches, lakes, hot springs and waterfalls. The province is best known to tourists for the chance to snorkel with whale sharks off the coast near Donsol, but it’s also a great area for activities such as hiking and caving.</p>
                     </div>
                 </div>
                 <div class="col-xl-4 d-flex align-items-end" style="height: 80vh; position: relative;">
@@ -96,7 +96,7 @@
                         <p class="">Officially the Province of Sorsogon (Bikol: Probinsya kan Sorsogon; Waray: Probinsya han Sorsogon; Tagalog: Lalawigan ng Sorsogon), is a province in the Philippines located in the Bicol Region. It is the southernmost province in Luzon and is subdivided into fourteen municipalities (towns) and one city. Its capital is Sorsogon City (formerly the towns of Sorsogon and Bacon) and borders the province of Albay to the north.</p>
                     </div>
 
-                    <div class="details details-sorsogon">
+                    <div class="details details-sorsogon animate__animated animate__fadeInUp">
                         <h2 class="">Sorsogon City</h2>
                         <p class="">Officially the City of Sorsogon (Waray Sorsogon: Syudad san Sorsogon; Central Bikol: Siyudad nin Sorsogon; Filipino: Lungsod ng Sorsogon), is a 3rd class component city and capital of the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 182,237 people.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -114,14 +114,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('sorsogon_city') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-castilla">
+                    <div class="details details-castilla animate__animated animate__fadeInUp">
                         <h2 class="">Castilla</h2>
                         <p class="">Officially the Municipality of Castilla, is a 3rd class municipality in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 60,635 people.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -139,14 +139,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('castilla') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-pilar">
+                    <div class="details details-pilar animate__animated animate__fadeInUp">
                         <h2 class="">Pilar</h2>
                         <p class="">Officially the Municipality of Pilar, is a 1st class municipality in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 75,793 people.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -164,14 +164,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('pilar') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-donsol">
+                    <div class="details details-donsol animate__animated animate__fadeInUp">
                         <h2 class="">Donsol</h2>
                         <p class="">Officially the Municipality of Donsol, (Central Bikol: Banwaan kan Donsol; Tagalog: Bayan ng Donsol) is a 3rd class municipality in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 50,281 people.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -189,14 +189,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('donsol') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-prieto-diaz">
+                    <div class="details details-prieto-diaz animate__animated animate__fadeInUp">
                         <h2 class="">Prieto Diaz</h2>
                         <p class="">Officially the Municipality of Prieto Diaz, is a 5th class municipality in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 22,644 people.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -214,14 +214,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('prieto_diaz') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-gubat">
+                    <div class="details details-gubat animate__animated animate__fadeInUp">
                         <h2 class="">Gubat</h2>
                         <p class="">Officially the Municipality of Gubat (Gubatnon: Bungto san Gubat; Waray: Bungto han Gubat, Tagalog: Bayan ng Gubat), is a 2nd class municipality in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 60,294 people.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -239,14 +239,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('gubat') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-barcelona">
+                    <div class="details details-barcelona animate__animated animate__fadeInUp">
                         <h2 class="">Barcelona</h2>
                         <p class="">Officially the Municipality of Barcelona (Waray Sorsogon: Bungto san Barcelona; Waray: Bungto han Barcelona, Tagalog: Bayan ng Barcelona), is a 5th class municipality in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 20,987 people.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -264,14 +264,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('barcelona') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-bulusan">
+                    <div class="details details-bulusan animate__animated animate__fadeInUp">
                         <h2 class="">Bulusan</h2>
                         <p class="">A 5th class town in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 23,932 in 5,747 households.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -289,14 +289,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('bulusan') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-sta-magdalena">
+                    <div class="details details-sta-magdalena animate__animated animate__fadeInUp">
                         <h2 class="">Sta. Magdalena</h2>
                         <p class="">Officially the Municipality of Santa Magdalena (Waray Sorsogon: Bungto san Santa Magdalena; Waray: Bungto han Santa Magdalena, Tagalog: Bayan ng Santa Magdalena), is a 5th class municipality in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 17,096 people.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -314,14 +314,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('sta_magdalena') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-matnog">
+                    <div class="details details-matnog animate__animated animate__fadeInUp">
                         <h2 class="">Matnog</h2>
                         <p class="">Officially the Municipality of Matnog (Waray Sorsogon: Bungto san Matnog; Waray: Bungto han Matnog, Tagalog: Bayan ng Matnog), is a 3rd class municipality in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 41,989 people.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -339,14 +339,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('matnog') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-bulan">
+                    <div class="details details-bulan animate__animated animate__fadeInUp">
                         <h2 class="">Bulan</h2>
                         <p class="">Officially the Municipality of Bulan, is a 1st class municipality in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 105,190 people, making it the most populated town in the province.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -364,14 +364,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('bulan') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-irosin">
+                    <div class="details details-irosin animate__animated animate__fadeInUp">
                         <h2 class="">Irosin</h2>
                         <p class="">Officially the Municipality of Irosin (Waray Sorsogon: Bungto san Irosin; Waray: Bungto han Irosin, Tagalog: Bayan ng Irosin), is a 2nd class municipality in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 59,267 people.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -389,14 +389,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('irosin') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-magallanes">
+                    <div class="details details-magallanes animate__animated animate__fadeInUp">
                         <h2 class="">Magallanes</h2>
                         <p class="">Officially the Municipality of Magallanes, is a 2nd class municipality in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 37,411 people.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -414,14 +414,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('magallanes') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-juban">
+                    <div class="details details-juban animate__animated animate__fadeInUp">
                         <h2 class="">Juban</h2>
                         <p class="">Officially the Municipality of Juban, is a 4th class municipality in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 35,297 people.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -439,14 +439,14 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('juban') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
 
-                    <div class="details details-casiguran">
+                    <div class="details details-casiguran animate__animated animate__fadeInUp">
                         <h2 class="">Casiguran</h2>
                         <p class="">Officially the Municipality of Casiguran, is a 4th class municipality in the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 35,602 people.</p>
                         <div class="d-flex gap-3 mt-2">
@@ -464,10 +464,10 @@
                             </div>
                         </div>
                         <div class="hero-buttons">
-                            <button class="btn-hero">
+                            <a href="{{ route('casiguran') }}" type="button" class="btn-hero">
                                 Explore
                                 <i class='bx bx-right-arrow-alt'></i>
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </div>

@@ -268,6 +268,8 @@ main {
     gap: 1rem;
 
     transition: all 0.3s ease-in-out;
+
+    text-decoration: none;
 }
 
 .btn-video {
@@ -291,7 +293,8 @@ main {
 }
 
 .btn-hero:hover {
-    gap: 1.8rem
+    gap: 1.8rem;
+    color: var(--body-color)
 }
 
 .btn-hero i {
@@ -310,7 +313,7 @@ main {
 
     position: absolute;
 
-    padding: .5rem;
+    padding: 1.5rem;
 
     -webkit-box-shadow: none;
     -moz-box-shadow: none;
@@ -511,11 +514,13 @@ main {
 
 }
 
-.no-event-now h3 {
+.no-event-now h4 {
     font-family: var(--poppins);
     font-weight: var(--Bold);
 
     line-height: 100%;
+
+    margin: 1rem 0rem
 }
 
 .event-wpr h5 {
@@ -597,14 +602,6 @@ main {
     font-family: var(--sara);
     /* text-transform: uppercase; */
     font-size: 6rem;
-}
-
-.section-p {
-    font-family: var(--poppins);
-    font-weight: 400;
-    font-size: .8rem;
-
-    margin-top: -1rem;
 }
 
 .sorsogon {
@@ -773,6 +770,8 @@ main {
 
 .details p {
     font-size: .8rem;
+
+    margin-top: 1rem;
 }
 
 .footer-wpr {
@@ -808,10 +807,14 @@ main {
 .footer-wpr .site-logo {
     width: 200px;
     height: 200px;
+
+    z-index: 2;
+
+    position: relative;
 }
 
 .footer-wpr .hero-p {
-    width: 80%;
+    width: 85%;
 }
 
 .footer-wpr .navigation-logo {
@@ -838,7 +841,7 @@ main {
 }
 
 .footer-links {
-    padding-top: 8rem;
+    padding-top: 7rem;
 }
 
 .footer-links h6 {
@@ -867,6 +870,288 @@ main {
 
     font-size: .8rem;
 }
+
+
+/* Municipalities */
+
+.hero-municipality {
+    min-height: 100vh;
+
+    background: var(--body-color);
+
+    z-index: -2;
+
+}
+
+.hero-municipality h2 {
+    font-family: var(--sara);
+    font-size: 6rem;
+    font-weight: 700;
+
+    line-height: 4.5rem;
+
+    color: var(--text-color);
+
+    /* padding-left: 11px; */
+
+    margin-top: 1rem;
+}
+
+.section h2 {
+    font-family: var(--poppins);
+    font-size: 2.5rem;
+    font-weight: 700;
+
+    line-height: 4.5rem;
+
+    color: var(--text-color);
+
+    /* padding-left: 11px; */
+
+    margin-top: 1rem;
+}
+
+.hero-municipality p{
+    font-family: var(--poppins);
+    font-weight: 400;
+    font-size: .8rem;
+
+    margin-top: 1rem;
+
+    width: 90%;
+}
+
+.section p,
+.explore p {
+    font-family: var(--poppins);
+    font-weight: 400;
+    font-size: .8rem;
+
+    margin-top: -1rem;
+
+    /* width: 90%; */
+}
+
+.section-p {
+    font-family: var(--poppins);
+    font-weight: 400;
+    font-size: .8rem;
+
+    margin-top: 1rem;
+
+    width: 50%;
+}
+
+.section {
+    padding: 4rem 0rem;
+    /* min-height: auto; */
+}
+
+/* .section-left-pane {
+    padding-right: 5rem;
+} */
+
+iframe {
+    border-radius: 20px;
+
+    z-index: 2;
+    position: absolute;
+
+    top: 25%;
+    left: 20%;
+
+    -webkit-box-shadow: 20px 21px 61px -3px rgba(0,0,0,0.46);
+    -moz-box-shadow: 20px 21px 61px -3px rgba(0,0,0,0.46);
+    box-shadow: 20px 21px 61px -3px rgba(0,0,0,0.46);
+
+    width: 70%;
+    height: 50%;
+}
+
+.event-card {
+    /* width: 33%; */
+
+    background-color: var(--body-color);
+
+    border-radius: 20px;
+    border: none;
+
+    -webkit-box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    -moz-box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    
+    position: relative;
+}
+
+.event-card .est {
+    font-size: .8rem;
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
+
+    padding: .5rem 1rem;
+
+    background-color: var(--body-color);
+    color: var(--text-color);
+
+    border-radius: 30px;
+}
+
+.cover-photo {
+    background-color: #f2f2f2;
+
+    height: 75%;
+    width: 100%;
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    z-index: 1;
+
+    border-radius: 20px 20px 0px 0px;
+
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+.event-card .copyright {
+    font-size: 2rem;
+
+    color: var(--body-color);
+}
+
+.event-card .desc,
+.hotel-card .desc {
+    margin-top: 20px;
+    margin-bottom: 20px;
+
+    height: 100px;
+    line-height: 20px;
+    word-break: break-all;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -moz-box-orient: vertical;
+    -ms-box-orient: vertical;
+    box-orient: vertical;
+    -webkit-line-clamp: 5;
+    -moz-line-clamp: 5;
+    -ms-line-clamp: 5;
+    line-clamp: 5;
+    overflow: hidden;
+}
+
+.event-card h3 {
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
+}
+
+.event-card .room,
+.event-card .desc,
+.hotel-card .location,
+.hotel-card .room,
+.hotel-card .desc {
+    font-size: .8rem;
+    font-family: var(--roboto);
+}
+
+.card-content {
+    padding: 1.5rem;
+
+    position: relative;
+
+    z-index: 10;
+
+    background-color: var(--body-color);
+
+    margin-top: 150px;
+
+    border-radius: 20px;
+}
+
+.card-content-header {
+    padding: 1.5rem;
+
+    position: relative;
+
+    z-index: 10;
+}
+
+.card-body {
+    padding: 0px;
+}
+
+.hotel-card {
+    padding: 1.5rem;
+
+    background-color: var(--body-color);
+    
+    border-radius: 20px;
+    border: none;
+
+    -webkit-box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    -moz-box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+}
+
+.hotel-card h3 {
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
+
+    margin-top: 20px;
+}
+
+.hotel-card .est {
+    font-size: .8rem;
+    font-family: var(--roboto);
+    font-weight: bolder;
+
+    padding: .5rem 1rem;
+
+    background-color: var(--primary-color);
+    color: var(--readTextColor);
+
+    border-radius: 30px;
+}
+
+.hotel-card .status {
+    font-size: .8rem;
+    font-family: var(--roboto);
+    font-weight: var(--Bold);
+
+    padding: .5rem 1rem;
+
+    background-color: var(--readTextColor);
+    color: var(--primary-color);
+
+    border-radius: 30px;
+}
+
+.missing-icon {
+    font-size: 4rem;
+
+    margin-bottom: .5rem;
+
+    color: #a6a6a6;
+}
+
+.missing-text {
+    font-weight: 700;
+    font-size: 1.5rem;
+
+    color: #a6a6a6;
+}
+
+.swiper {
+    width: 80%;
+    height: auto;
+}
+
+.swiper-slide {
+    padding: 1rem;
+}
+
 
 /* Tippy */
 

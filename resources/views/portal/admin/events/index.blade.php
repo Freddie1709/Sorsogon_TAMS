@@ -11,7 +11,7 @@
     @endsection
     
     <div class="row">
-        <div class="col-xl-4">
+        <div class="col-xl-3">
             <div class="no-hotel">
                 <div class="text-center">
                     <div class="button-wpr">
@@ -24,28 +24,22 @@
             </div>
         </div>
         @foreach ($events as $event)
-            <div class="col-xl-4">
+            <div class="col-xl-3 mb-5">
                 <div class="card event-card">
                     <div class="card-body">
+                        <div class="card-content-header d-flex align-items-center justify-content-between">
+                            <span class="est d-flex align-items-center">
+                                <i class='bx bxs-map'></i>
+                                <span class="ms-2">{{ $event->municipality }}</span>
+                            </span>
+                            <i class='bx bxs-copyright copyright'></i>
+                        </div>
                         <div class="card-content">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <span class="est d-flex align-items-center">
-                                    <i class='bx bxs-map'></i>
-                                    <span class="ms-2">{{ $event->municipality }}</span>
-                                </span>
-                                <i class='bx bxs-copyright copyright'></i>
-                            </div>
-                            <h3>{{ $event->event_name }}</h3>
-                            {{-- <div class="row">
-                                <span class="location">
-                                    <i class='bx bx-map' ></i>
-                                    {{ $event->municipality }}, {{ $event->province }} 
-                                </span>
-                            </div> --}}
+                            <h4>{{ $event->event_name }}</h4>
                             <div class="row">
                                 <span class="room">
                                     <i class='bx bx-calendar' ></i>
-                                    {{ $event->start_date }} - {{ $event->end_date }} 
+                                    {{ $event->start_date }} - {{ $event->end_date }}
                                 </span>
                             </div>
                             <div class="row">
@@ -57,14 +51,14 @@
                                         type="submit" class="btn-table">
                                         <i class='bx bx-edit'></i>
                                     </button>
-                                    <button data-tippy-content="Add new event" data-tippy-arrow="false"
+                                    {{-- <button data-tippy-content="Add new event" data-tippy-arrow="false"
                                         type="submit" class="btn-table">
                                         <i class='bx bx-trash'></i>
-                                    </button>
+                                    </button> --}}
                                 </div>
                             </div>
                         </div>
-                        <div class="cover-photo" style="background-image: linear-gradient(180deg, rgba(2,0,36,0) 20%, rgba(255,255,255,1) 65%), url('{{ asset('images/uploads/events/'. $event->cover_photo) }}')"></div>
+                        <div class="cover-photo" style="background-image: linear-gradient(180deg, rgba(2,0,36,0) 100%, rgba(255,255,255,1) 100%), url('{{ asset('images/uploads/events/'. $event->cover_photo) }}')"></div>
                     </div>
                 </div>
             </div>

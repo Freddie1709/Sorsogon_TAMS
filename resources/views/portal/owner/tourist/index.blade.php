@@ -33,9 +33,12 @@
             <div class="card-body">
                 <table class="table page-table" style="width: 100%">
                     <thead>
+                        <th>Action</th>
                         <th>Name</th>
                         <th>Age</th>
                         <th>Nationality</th>
+                        <th>Email</th>
+                        <th>Phone Number</th>
                         <th>Purpose</th>
                         <th>Check in</th>
                         <th>Check out</th>
@@ -44,11 +47,18 @@
                     <tbody>
                         @foreach ($tourists as $tourist)
                             <tr>
+                                <td>
+                                    <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#checkOut" data-id="{{ $tourist->id }}" type="button" class="btn-table btn-checkOut">
+                                        <i class='bx bxs-log-out'></i>
+                                    </button>
+                                </td>
                                 <td>{{ $tourist->name }}</td>
                                 <td>{{ $tourist->age }}</td>
                                 <td>{{ $tourist->country }}</td>
+                                <td>{{ $tourist->email }}</td>
+                                <td>{{ $tourist->phone_no }}</td>
                                 <td>{{ $tourist->purpose }}</td>
-                                <td>{{ $tourist->check_in }} |{{ $tourist->check_in_time }}</td>
+                                <td>{{ $tourist->check_in }} | {{ $tourist->check_in_time }}</td>
                                 <td>{{ $tourist->check_out }} | {{ $tourist->check_out_time }}</td>
                                 <td>{{ $tourist->days }}</td>
                             </tr>
@@ -125,6 +135,16 @@
                     </div>
                     <div class="form-row row">
                         <div class="col-xl-6">
+                            <label for="">Email</label>
+                            <input type="email" name="email" id="" class="form-control" placeholder="">
+                        </div>
+                        <div class="col-xl-6">
+                            <label for="">Phone Number</label>
+                            <input type="text" name="phone_no" id="" class="form-control" placeholder="">
+                        </div>
+                    </div>
+                    <div class="form-row row">
+                        <div class="col-xl-6">
                             <label for="">Age</label>
                             <input type="text" name="age" id="" class="form-control" placeholder="">
                         </div>
@@ -139,17 +159,11 @@
                             <div class="form-row">
                                 <input type="date" name="check_in" id="" class="form-control">
                             </div>
-                            <div class="form-row">
-                                <input type="time" name="check_in_time" id="" class="form-control">
-                            </div>
                         </div>
                         <div class="col-xl-6">
-                            <label for="">Check out</label>
+                            <label for="">Check in time</label>
                             <div class="form-row">
-                                <input type="date" name="check_out" id="" class="form-control">
-                            </div>
-                            <div class="form-row">
-                                <input type="time" name="check_out_time" id="" class="form-control">
+                                <input type="time" name="check_in_time" id="" class="form-control">
                             </div>
                         </div>
                     </div>
@@ -162,6 +176,48 @@
                 </div>
             </form>
         </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="checkOut" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                <div class="modal-title" id="exampleModalLabel">
+                    <i class='bx bxs-log-out'></i>
+                    Check out
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ route('checkout.tourists') }}" method="post">
+                    @csrf
+                    <div class="modal-body">
+                        <div class="form-row row">
+                            <div class="col-xl-6">
+                                <label for="">Check out</label>
+                                <div class="form-row">
+                                    <input type="date" name="check_out" id="" class="form-control">
+                                    <input type="hidden" name="ref_check_in" id="ref_check_in" class="form-control">
+                                    <input type="hidden" name="ref_check_in_time" id="ref_check_in_time" class="form-control">
+                                    <input type="hidden" name="ref_id" id="ref_id" class="form-control">
+                                </div>
+                            </div>
+                            <div class="col-xl-6">
+                                <label for="">Check out time</label>
+                                <div class="form-row">
+                                    <input type="time" name="check_out_time" id="" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-save">
+                            <i class='bx bxs-save'></i>
+                            Save
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
@@ -185,6 +241,29 @@
                         $('.other_country').hide();
                     }
 
+                });
+
+                $('.btn-checkOut').on('click', function(){
+
+                    var id = $(this).data('id');
+
+                    $.ajax({
+
+                        type: "GET",
+                        url: "/get-tourist-data/" + id,
+                        dataType: 'json',
+                        success: function (response){
+                            console.log(response.checkin);
+
+                            $('#ref_check_in').val(response.checkin);
+                            $('#ref_check_in_time').val(response.checkin_time);
+                            $('#ref_id').val(response.t_id);
+                        },
+                        error: function(error){
+                            console.log(error);
+                        }
+
+                    });
                 });
 
             });

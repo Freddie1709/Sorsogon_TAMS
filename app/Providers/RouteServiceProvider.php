@@ -17,7 +17,7 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
-    public const HOME = '/overview';
+    public const HOME = '/tams/overview';
 
     /**
      * Define your route model bindings, pattern filters, and other route configuration.

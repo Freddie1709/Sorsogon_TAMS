@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use App\Models\Country;
 use App\Models\Tourist;
 use Illuminate\Http\Request;
@@ -38,12 +39,14 @@ class TouristController extends Controller
             'type' => $request->input('type'),
             'continent' => $request->input('continent'),
             'hotel' => $request->input('hotel'),
+            'email' => $request->input('email'),
+            'phone_no' => $request->input('phone_no'),
             'purpose' => $request->input('purpose'),
             'check_in' => $request->input('check_in'),
             'check_in_time' => $request->input('check_in_time'),
-            'check_out' => $request->input('check_out'),
-            'check_out_time' => $request->input('check_out_time'),
-            'days' => '3 days'
+            // 'check_out' => $request->input('check_out'),
+            // 'check_out_time' => $request->input('check_out_time'),
+            // 'days' => '3 days'
         ]);
 
         $saveCountry = Tourist::findOrFail($tourist->id);
@@ -57,6 +60,36 @@ class TouristController extends Controller
         $saveCountry->save();
 
         return redirect()->route('arrived-tourists')->with('message', 'Tourist added successfully!');
+    }
+
+    public function checkout(Request $request)
+    {
+        $data = Tourist::findOrFail($request->ref_id);
+        
+        $checkin = Carbon::parse($request->ref_checkin." ".$request->ref_check_in_time);
+        $checkout = Carbon::parse($request->check_out." ".$request->check_out_time);
+
+        $diff = $checkin->diffInDays($checkout);
+
+        $days = $diff . " day/s";
+
+        $data->check_out = $request->check_out;
+        $data->check_out_time = $request->check_out_time;
+        $data->days = $days;
+        $data->save();
+
+
+        return redirect()->route('arrived-tourists')->with('message', 'Tourist checked out!');
+    }
+
+    public function getData($id)
+    {
+        $data = Tourist::findOrFail($id);
+        $checkin = $data->check_in;
+        $checkin_time = $data->check_in_time;
+        $t_id = $data->id;
+
+        return response()->json(['checkin' => $checkin, 't_id' => $t_id, 'checkin_time' => $checkin_time]);
     }
 
 }

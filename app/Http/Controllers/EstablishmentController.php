@@ -46,7 +46,7 @@ class EstablishmentController extends Controller
             'rooms' => $request->input('rooms'),
             'license_no' => $request->input('license_no'),
             'desc' => $request->input('desc'),
-            // 'status' => $request->input('desc')
+            'status' => $request->input('status'),
         ]);
 
         return redirect()->route('my-hotel')->with('message', 'Hotel added successfully!');

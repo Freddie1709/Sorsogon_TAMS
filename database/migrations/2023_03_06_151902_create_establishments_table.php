@@ -15,14 +15,14 @@ return new class extends Migration
     {
         Schema::create('establishments', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('owner_id');
+            $table->bigInteger('owner_id')->nullable();
             $table->string('logo')->nullable();
             $table->string('hotel_name');
-            $table->string('address');
-            $table->string('municipality');
-            $table->string('province');
-            $table->string('est_date');
-            $table->string('rooms');
+            $table->string('address')->nullable();
+            $table->string('municipality')->nullable();
+            $table->string('province')->nullable();
+            $table->string('est_date')->nullable();
+            $table->string('rooms')->nullable();
             $table->string('isAccredited')->default(0);
             $table->string('license_no')->nullable();
             $table->longText('desc')->nullable();
