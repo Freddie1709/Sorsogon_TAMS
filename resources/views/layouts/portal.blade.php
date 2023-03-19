@@ -239,7 +239,7 @@
                                 <div class="d-flex">
                                     {{-- <i class='bx bx-user icon' id="profile-pic"></i> --}}
                                     <div id="profile-pic">
-                                        J
+                                        {{ Auth::user()->name[0] }}
                                     </div>
                                 </div>
                                 <i class='bx bx-chevron-down icon' id="trigger-drop"></i>
@@ -249,10 +249,16 @@
                         <div class="dropdown-card animate__animated animate__fadeInDown">
                             <li class="">
                                 <span class="text nav-text">
-                                    <span class="user-name">Juan Dela Cruz</span>
+                                    <span class="user-name">{{ Auth::user()->name }}</span>
                                     <br>
                                     <span class="user-position">
-                                        Administrator
+                                        @if (Auth::user()->hasRole('hotelOwner'))
+                                            Hotel Owner
+                                        @elseif(Auth::user()->hasRole('tourismOfficer'))
+                                            Tourism Officer
+                                        @else
+                                            Administrator
+                                        @endif
                                     </span>
                                 </span>
                             </li>
