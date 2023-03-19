@@ -52,7 +52,7 @@
                                     @foreach ($acc_establishments as $acc_establishment)
                                         <tr>
                                             <td class="td-action">
-                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $establishment->id }}" type="button" class="btn-table show-tourists">
+                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $acc_establishment->id }}" type="button" class="btn-table show-tourists">
                                                     <i class='bx bx-group'></i>
                                                 </button>
                                             </td>
@@ -91,7 +91,7 @@
                                     @foreach ($non_acc_establishments as $non_acc_establishment)
                                         <tr>
                                             <td class="td-action">
-                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $establishment->id }}" type="button" class="btn-table show-tourists">
+                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $non_acc_establishment->id }}" type="button" class="btn-table show-tourists">
                                                     <i class='bx bx-group'></i>
                                                 </button>
                                             </td>
