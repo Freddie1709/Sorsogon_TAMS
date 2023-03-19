@@ -49,16 +49,16 @@
                             @if ($establishment->status)
                                 <span class="status">{{ $establishment->status }}</span>
                             @endif
-                            <div class="action-wpr">
+                            {{-- <div class="action-wpr">
                                 <button data-tippy-content="Add new event" data-tippy-arrow="false"
                                     type="submit" class="btn-table">
                                     <i class='bx bx-edit'></i>
                                 </button>
-                                {{-- <button data-tippy-content="Add new event" data-tippy-arrow="false"
+                                <button data-tippy-content="Add new event" data-tippy-arrow="false"
                                     type="submit" class="btn-table">
                                     <i class='bx bx-trash'></i>
-                                </button> --}}
-                            </div>
+                                </button>
+                            </div> --}}
                         </div>
                     </div>
                 </div>
