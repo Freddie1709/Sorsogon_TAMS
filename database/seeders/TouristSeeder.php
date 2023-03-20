@@ -23,7 +23,7 @@ class TouristSeeder extends Seeder
 
         $data = [];
 
-        for($i = 0; $i < 1000; $i++){
+        for($i = 0; $i < 10000; $i++){
             $data[] = [
                 'name' => $faker->name(), 
                 // 'age' => rand(16, 40),
@@ -31,7 +31,9 @@ class TouristSeeder extends Seeder
                 'country' => $faker->country(),
                 'continent' => $faker->randomElement(['Philippines', 'ASEAN', 'East Asia', 'South Asia', 'Middle East', 'North America', 'South America', 'Western Europe', 'Northern Europe', 'Southern Europe', 'Eastern Europe', 'Australia/Pacific', 'Africa', 'Others and Unspecified']),
                 'created' =>  $faker->dateTimeBetween($startDate = '-2 years', $endDate = 'now', $timezone = null),
-                'municipality' =>  'Gubat',
+                // 'municipality' =>  'Gubat',
+                'age' =>  rand(18, 65),
+
             ];
         }
 

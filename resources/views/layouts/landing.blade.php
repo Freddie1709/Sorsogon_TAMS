@@ -91,6 +91,11 @@
         @yield('content')
     </main>
 
+    <div class="promotional-wpr animate__animated animate__fadeInUp">
+        <iframe class="promotional-video" src="https://www.youtube.com/embed/2_II3pJ7BDc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <i class='bx bxs-x-circle close'></i>
+    </div>
+
     <footer>
         <div class="footer-wpr">
             <div class="content">

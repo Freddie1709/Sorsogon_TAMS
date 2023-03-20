@@ -782,6 +782,18 @@
                 $('.details-casiguran').hide();
             });
 
+            $('.btn-video').on('click', function(){
+
+                $('.promotional-wpr').css('display', 'flex');
+
+            });
+
+            $('.close').on('click', function(){
+
+                $('.promotional-wpr').css('display', 'none');
+
+            });
+
         });
 
     </script>
