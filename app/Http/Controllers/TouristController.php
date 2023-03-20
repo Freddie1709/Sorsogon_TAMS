@@ -18,12 +18,8 @@ class TouristController extends Controller
         if(Auth::user()->hasRole('tourismOfficer'))
         {
             $municipality = Auth::user()->municipality;
-            $hotels = Establishment::where('municipality', $municipality)->get(); 
 
-            foreach ($hotels as $hotel) 
-            {
-                $tourists = Tourist::where('hotel', $hotel->id)->get();
-            }
+            $tourists = Tourist::with('establishments')->where('municipality', $municipality)->get();
 
         } else {
             $tourists = Tourist::all();

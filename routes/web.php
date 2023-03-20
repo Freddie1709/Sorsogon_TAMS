@@ -46,7 +46,11 @@ Route::get('/tams/overview', [App\Http\Controllers\DashboardController::class, '
 // Establishments
 Route::get('/tams/establishments', [App\Http\Controllers\EstablishmentController::class, 'establishments'])->name('establishments')->middleware('auth');
 Route::get('/tams/establishments/get-tourists/{id}', [App\Http\Controllers\EstablishmentController::class, 'getTourists'])->name('establishments.getTourists')->middleware('auth');
+
+Route::get('/tams/establishments/verify/{id}', [App\Http\Controllers\EstablishmentController::class, 'verify'])->name('verify.establishment')->middleware('auth');
+
 Route::get('/tams/my-hotel', [App\Http\Controllers\EstablishmentController::class, 'myHotel'])->name('my-hotel')->middleware('auth');
+Route::post('/tams/my-hotel/add', [App\Http\Controllers\EstablishmentController::class, 'add'])->name('add.my-hotel')->middleware('auth');
 Route::post('/tams/my-hotel/add', [App\Http\Controllers\EstablishmentController::class, 'add'])->name('add.my-hotel')->middleware('auth');
 
 // Tourist

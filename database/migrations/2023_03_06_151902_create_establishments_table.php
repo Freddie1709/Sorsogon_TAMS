@@ -24,6 +24,7 @@ return new class extends Migration
             $table->string('est_date')->nullable();
             $table->string('rooms')->nullable();
             $table->string('isAccredited')->default(0);
+            $table->string('verified')->default(0);
             $table->string('license_no')->nullable();
             $table->longText('desc')->nullable();
             $table->longText('status')->nullable();

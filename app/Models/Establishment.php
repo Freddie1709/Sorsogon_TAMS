@@ -22,6 +22,7 @@ class Establishment extends Model
         'desc',
         'status',
         'isAccredited',
+        'verified',
     ];
 
     function owner()

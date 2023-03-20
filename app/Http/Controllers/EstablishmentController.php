@@ -75,4 +75,13 @@ class EstablishmentController extends Controller
         return response()->json(['data' => $tourists]);
     }
 
+    public function verify($id)
+    {
+        $data = Establishment::findOrFail($id);
+        $data->verified = 1;
+        $data->save();
+
+        return redirect()->route('establishments')->with('message', 'Hotel approved!');
+    }
+
 }
