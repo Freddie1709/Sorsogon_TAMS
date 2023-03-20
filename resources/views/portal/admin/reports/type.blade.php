@@ -180,7 +180,7 @@
             $.ajax({
 
                 type: "GET",
-                url: "/reports/type/filter",
+                url: "/tams/reports/type/filter",
                 data: {
                     'year':year,
                     'month':month

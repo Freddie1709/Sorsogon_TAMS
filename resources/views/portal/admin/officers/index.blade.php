@@ -35,7 +35,7 @@
                             <tr>
                                 <td></td>
                                 <td>{{ $officer->name }}</td>
-                                <td>{{ $officer->email }}/td>
+                                <td>{{ $officer->email }}</td>
                                 <td>{{ $officer->contact_no }}</td>
                                 <td>{{ $officer->municipality }}</td>
                             </tr>
