@@ -138,7 +138,7 @@
                                                     <div class="desc">{!! $event->desc !!}</div>
                                                 </div>
                                             </div>
-                                            <div class="cover-photo" style="background-image: linear-gradient(180deg, rgba(2,0,36,0) 100%, rgba(255,255,255,1) 65%), 100('{{ asset('images/uploads/events/'. $event->cover_photo) }}')"></div>
+                                            <div class="cover-photo" style="background-image: linear-gradient(180deg, rgba(2,0,36,0) 100%, rgba(255,255,255,1) 100%), url('{{ asset('images/uploads/events/'. $event->cover_photo) }}')"></div>
                                         </div>
                                     </div>
                                 </div>
