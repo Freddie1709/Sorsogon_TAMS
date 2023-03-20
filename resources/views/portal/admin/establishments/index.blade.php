@@ -51,10 +51,16 @@
                                 <tbody>
                                     @foreach ($acc_establishments as $acc_establishment)
                                         <tr>
-                                            <td class="td-action">
-                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $acc_establishment->id }}" type="button" class="btn-table show-tourists">
+                                            <td class="td-action d-flex align-items-center gap-2">
+                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $non_acc_establishment->id }}" type="button" class="btn-table show-tourists">
                                                     <i class='bx bx-group'></i>
                                                 </button>
+                                                @if ($acc_establishment->verified == 0)
+                                                    <a href="{{ route('verify.establishment', $acc_establishment->id) }}" data-tippy-content="Verified" data-tippy-arrow="false" type="button" class="btn-table show-tourists">
+                                                        <i class='bx bx-check'></i>
+                                                    </a>
+                                                @endif
+                                                
                                             </td>
                                             <td>{{ $acc_establishment->hotel_name }}</td>
                                             <td class="td-address">{{ $acc_establishment->address }}, {{ $acc_establishment->municipality }}, {{ $acc_establishment->province }}</td>
@@ -90,10 +96,15 @@
                                 <tbody>
                                     @foreach ($non_acc_establishments as $non_acc_establishment)
                                         <tr>
-                                            <td class="td-action">
+                                            <td class="td-action d-flex align-items-center gap-2">
                                                 <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $non_acc_establishment->id }}" type="button" class="btn-table show-tourists">
                                                     <i class='bx bx-group'></i>
                                                 </button>
+                                                @if ($non_acc_establishment->verified == 0)
+                                                    <a href="{{ route('verify.establishment', $acc_establishment->id) }}" data-tippy-content="Verified" data-tippy-arrow="false" type="button" class="btn-table show-tourists">
+                                                        <i class='bx bx-check'></i>
+                                                    </a>
+                                                @endif
                                             </td>
                                             <td>{{ $non_acc_establishment->hotel_name }}</td>
                                             <td class="td-address">{{ $non_acc_establishment->address }}, {{ $non_acc_establishment->municipality }}, {{ $non_acc_establishment->province }}</td>

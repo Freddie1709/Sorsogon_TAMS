@@ -28,7 +28,14 @@
             <div class="col-xl-3 mb-5">
                 <div class="card hotel-card">
                     <div class="card-body">
-                        <span class="est">Est. {{ $establishment->est_date }}</span>
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="est">Est. {{ $establishment->est_date }}</span>
+
+                            @if ($establishment->verified == 1)
+                                <i class='bx bxs-check-circle dash-icon' style="color: #06a94d;"></i>
+                            @endif
+
+                        </div>
                         <h4>{{ $establishment->hotel_name }}</h4>
                         <div class="row">
                             <span class="location">

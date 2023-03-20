@@ -43,7 +43,13 @@
                                 <td>{{ $tourist->age }}</td>
                                 <td>{{ $tourist->country }}</td>
                                 {{-- <td></td> --}}
-                                <td>{{ $tourist->establishments->hotel_name }}</td>
+
+                                @if (is_null($tourist->hotel))
+                                    <td></td>
+                                @else
+                                    <td>{{ $tourist->establishments->hotel_name }}</td>   
+                                @endif
+
                                 <td>{{ $tourist->purpose }}</td>
                                 <td>{{ $tourist->check_in }} |{{ $tourist->check_in_time }}</td>
                                 <td>{{ $tourist->check_out }} | {{ $tourist->check_out_time }}</td>
