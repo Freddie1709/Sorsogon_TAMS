@@ -113,20 +113,26 @@
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink">
                             <li>
                                 <a class="dropdown-item" href="{{ route('reports') }}">
-                                    <i class='bx bxs-calendar'></i>
+                                    {{-- <i class='bx bxs-calendar'></i> --}}
                                     Reports
                                 </a>
                             </li>
                             <li>
                                 <a class="dropdown-item" href="{{ route('region') }}">
-                                    <i class='bx bxs-map'></i>
+                                    {{-- <i class='bx bxs-map'></i> --}}
                                     By Region
                                 </a>
                             </li>
                             <li>
                                 <a class="dropdown-item" href="{{ route('type') }}">
-                                    <i class='bx bxs-group'></i>
+                                    {{-- <i class='bx bxs-group'></i> --}}
                                     By Type
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('age') }}">
+                                    {{-- <i class='bx bxs-group'></i> --}}
+                                    By Age
                                 </a>
                             </li>
                         </ul>

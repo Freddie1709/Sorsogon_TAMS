@@ -15,22 +15,18 @@ class ReportController extends Controller
         $yearNow = Carbon::now()->year;
         // $yearNow = '2022';
 
-        $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $yearNow)
-                                ->count();
-
         $years = Tourist::select(\DB::raw("YEAR(created) as year"), \DB::raw("max(created) as created_At"))
                                 ->groupBy('year')
                                 ->orderBy('created_At')
                                 ->pluck('year');
 
-        // $months = Tourist::select(\DB::raw("MONTHNAME(created) as monthname"), \DB::raw("max(created) as created_At"))
-        //                         ->groupBy('monthname')
-        //                         ->orderBy('created_At')
-        //                         ->pluck('monthname');
-
         if(Auth::user()->hasRole('tourismOfficer'))
         {
             $municipality = Auth::user()->municipality;
+
+            $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $yearNow)
+                            ->where(DB::raw("municipality"), "=", $municipality)
+                            ->count();
 
             $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("MONTHNAME(created) as monthname"), \DB::raw("max(created) as created_At"))
                             ->where(DB::raw("YEAR(created)"), "=", $yearNow)
@@ -40,6 +36,9 @@ class ReportController extends Controller
                             ->get();
 
         } else {
+            $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $yearNow)
+                                ->count();
+
             $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("MONTHNAME(created) as monthname"), \DB::raw("max(created) as created_At"))
                             ->where(DB::raw("YEAR(created)"), "=", $yearNow)
                             ->groupBy('monthname')
@@ -65,9 +64,6 @@ class ReportController extends Controller
         $yearNow = Carbon::now()->year;
         // $yearNow = '2022';
 
-        $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $yearNow)
-                                ->count();
-
         $years = Tourist::select(\DB::raw("YEAR(created) as year"), \DB::raw("max(created) as created_At"))
                                 ->groupBy('year')
                                 ->orderBy('created_At')
@@ -78,6 +74,10 @@ class ReportController extends Controller
         {
             $municipality = Auth::user()->municipality;
 
+            $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $yearNow)
+                            ->where(DB::raw("municipality"), "=", $municipality)
+                            ->count();
+
             $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("continent as regions"), \DB::raw("max(created) as created_At"))
                             ->where(DB::raw("YEAR(created)"), "=", $yearNow)
                             ->where(DB::raw("municipality"), "=", $municipality)
@@ -86,6 +86,9 @@ class ReportController extends Controller
                             ->get();
 
         } else {
+            $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $yearNow)
+                            ->count();
+
             $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("continent as regions"), \DB::raw("max(created) as created_At"))
                             ->where(DB::raw("YEAR(created)"), "=", $yearNow)
                             ->groupBy('regions')
@@ -111,9 +114,6 @@ class ReportController extends Controller
         $yearNow = Carbon::now()->year;
         // $yearNow = '2022';
 
-        $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $yearNow)
-                                ->count();
-
         $years = Tourist::select(\DB::raw("YEAR(created) as year"), \DB::raw("max(created) as created_At"))
                                 ->groupBy('year')
                                 ->orderBy('created_At')
@@ -122,6 +122,10 @@ class ReportController extends Controller
         if(Auth::user()->hasRole('tourismOfficer'))
         {
             $municipality = Auth::user()->municipality;
+
+            $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $yearNow)
+                            ->where(DB::raw("municipality"), "=", $municipality)
+                            ->count();
 
             $touristDomestic = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("MONTHNAME(created) as monthname"), \DB::raw("max(created) as created_At"))
                                 ->where(DB::raw("YEAR(created)"), "=", $yearNow)
@@ -140,6 +144,10 @@ class ReportController extends Controller
                                     ->get();
 
         } else {
+            $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $yearNow)
+                            // ->where(DB::raw("municipality"), "=", $municipality)
+                            ->count();
+
             $touristDomestic = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("MONTHNAME(created) as monthname"), \DB::raw("max(created) as created_At"))
                                     ->where(DB::raw("YEAR(created)"), "=", $yearNow)
                                     ->where(DB::raw("type"), "=", "Domestic")
@@ -603,5 +611,157 @@ class ReportController extends Controller
         }
 
         return response()->json(['domestic'=>$touristDomesticArray, 'foreign'=>$touristForeignArray, 'countByYear'=>$countByYear, 'month'=>$month, 'year'=>$year]);
+    }
+
+    public function age()
+    {
+        $yearNow = Carbon::now()->year;
+
+        $years = Tourist::select(\DB::raw("YEAR(created) as year"), \DB::raw("max(created) as created_At"))
+                                ->groupBy('year')
+                                ->orderBy('created_At')
+                                ->pluck('year');
+
+        if(Auth::user()->hasRole('tourismOfficer'))
+        {
+            $municipality = Auth::user()->municipality;
+
+            $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $yearNow)
+                            ->where(DB::raw("municipality"), "=", $municipality)
+                            ->count();
+
+            $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("age as age"), \DB::raw("max(created) as created_At"))
+                            ->where(DB::raw("YEAR(created)"), "=", $yearNow)
+                            ->where(DB::raw("municipality"), "=", $municipality)
+                            ->groupBy('age')
+                            ->orderBy('age')
+                            ->get();
+
+        } else {
+            $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $yearNow)
+                                ->count();
+
+            $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("age as age"), \DB::raw("max(created) as created_At"))
+                            ->where(DB::raw("YEAR(created)"), "=", $yearNow)
+                            ->groupBy('age')
+                            ->orderBy('age')
+                            ->get();
+        }
+        
+
+        $touristDataArray = [];
+
+        foreach ($touristData as $data) {
+            $touristDataArray['label'][] = $data->age;
+            $touristDataArray['data'][] = (int) $data->count;
+        }
+
+        $touristDataArray['chart_data'] = json_encode($touristDataArray);
+        
+        return view('portal.admin.reports.age',['touristData' => $touristDataArray], compact('years', 'countByYear', 'yearNow'));
+        
+    }
+
+    public function filter_age(Request $request)
+    {
+        $year = $request->year;
+        $month = $request->month;
+
+        if(Auth::user()->hasRole('tourismOfficer'))
+        {
+            $municipality = Auth::user()->municipality;
+
+            if($month){
+                $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $year)
+                                        ->where(DB::raw("MONTHNAME(created)"), "=", $month)
+                                        ->where(DB::raw("municipality"), "=", $municipality)
+                                        ->count();
+                                    
+                $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("age as age"), \DB::raw("max(created) as created_At"))
+                                    ->where(DB::raw("YEAR(created)"), "=", $year)
+                                    ->where(DB::raw("MONTHNAME(created)"), "=", $month)
+                                    ->where(DB::raw("municipality"), "=", $municipality)
+                                    ->groupBy('age')
+                                    ->orderBy('age')
+                                    ->get();
+    
+                 $touristDataArray = [];
+    
+                foreach ($touristData as $data) {
+                    $touristDataArray['label'][] = $data->age;
+                    $touristDataArray['data'][] = (int) $data->count;
+                }
+    
+                // $touristDataArray['chart_data'] = json_encode($touristDataArray);
+    
+            } else {
+                $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $year)
+                                        ->count();
+    
+                $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("age as age"), \DB::raw("max(created) as created_At"))
+                                ->where(DB::raw("YEAR(created)"), "=", $year)
+                                ->where(DB::raw("municipality"), "=", $municipality)
+                                ->groupBy('age')
+                                ->orderBy('age')
+                                ->get();
+    
+                $touristDataArray = [];
+    
+                foreach ($touristData as $data) {
+                    $touristDataArray['label'][] = $data->age;
+                    $touristDataArray['data'][] = (int) $data->count;
+                }
+    
+                // $touristDataArray['chart_data'] = json_encode($touristDataArray);
+    
+            }
+
+        } else {
+
+            if($month){
+                $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $year)
+                                        ->where(DB::raw("MONTHNAME(created)"), "=", $month)
+                                        ->count();
+                                    
+                $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("age as age"), \DB::raw("max(created) as created_At"))
+                                    ->where(DB::raw("YEAR(created)"), "=", $year)
+                                    ->where(DB::raw("MONTHNAME(created)"), "=", $month)
+                                    ->groupBy('age')
+                                    ->orderBy('age')
+                                    ->get();
+    
+                 $touristDataArray = [];
+    
+                foreach ($touristData as $data) {
+                    $touristDataArray['label'][] = $data->age;
+                    $touristDataArray['data'][] = (int) $data->count;
+                }
+    
+                // $touristDataArray['chart_data'] = json_encode($touristDataArray);
+    
+            } else {
+                $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $year)
+                                        ->count();
+    
+                $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("age as age"), \DB::raw("max(created) as created_At"))
+                                ->where(DB::raw("YEAR(created)"), "=", $year)
+                                ->groupBy('age')
+                                ->orderBy('age')
+                                ->get();
+    
+                $touristDataArray = [];
+    
+                foreach ($touristData as $data) {
+                    $touristDataArray['label'][] = $data->age;
+                    $touristDataArray['data'][] = (int) $data->count;
+                }
+    
+                // $touristDataArray['chart_data'] = json_encode($touristDataArray);
+    
+            }
+        }
+
+        return response()->json(['data'=>$touristDataArray, 'countByYear'=>$countByYear, 'month'=>$month, 'year'=>$year]);
+        
     }
 }

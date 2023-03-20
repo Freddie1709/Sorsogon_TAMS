@@ -77,10 +77,12 @@ Route::post('/tams/officers/add', [App\Http\Controllers\OfficerController::class
 Route::get('/tams/reports', [App\Http\Controllers\ReportController::class, 'index'])->name('reports')->middleware('auth');
 Route::get('/tams/reports/region', [App\Http\Controllers\ReportController::class, 'region'])->name('region')->middleware('auth');
 Route::get('/tams/reports/type', [App\Http\Controllers\ReportController::class, 'type'])->name('type')->middleware('auth');
+Route::get('/tams/reports/age', [App\Http\Controllers\ReportController::class, 'age'])->name('age')->middleware('auth');
 Route::get('/tams/reports/monthly', [App\Http\Controllers\ReportController::class, 'monthly'])->name('monthly')->middleware('auth');
 Route::get('/tams/reports/monthly/region', [App\Http\Controllers\ReportController::class, 'monthly_region'])->name('monthly.region')->middleware('auth');
 
 Route::get('/tams/reports/filter', [App\Http\Controllers\ReportController::class, 'filter_reports'])->name('filter.reports')->middleware('auth');
+Route::get('/tams/reports/age/filter', [App\Http\Controllers\ReportController::class, 'filter_age'])->name('filter.age')->middleware('auth');
 Route::get('/tams/reports/region/filter', [App\Http\Controllers\ReportController::class, 'filter_region'])->name('filter.region')->middleware('auth');
 Route::get('/tams/reports/type/filter', [App\Http\Controllers\ReportController::class, 'filter_type'])->name('filter.type')->middleware('auth');
 
