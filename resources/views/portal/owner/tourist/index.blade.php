@@ -85,15 +85,17 @@
                 <div class="modal-body">
                     <div class="form-row">
                         <label for="">Hotel</label>
-                        <select name="hotel" id="" class="form-control form-select">
+                        <select name="hotel" id="hotel" class="form-control form-select">
+                            <option value="">Select Hotel</option>
                             @foreach ($establishments as $establishment)
-                                <option value="{{ $establishment->id }}">{{ $establishment->hotel_name }}</option>
+                                <option value="{{ $establishment->id }}" data-municipality="{{ $establishment->municipality }}">{{ $establishment->hotel_name }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div class="form-row">
                         <label for="">Name</label>
                         <input type="text" name="name" id="" class="form-control" placeholder="">
+                        <input type="hidden" name="municipality" id="municipality" class="form-control" placeholder="">
                     </div>
                     <div class="form-row">
                         <label for="">Type</label>
@@ -240,6 +242,14 @@
                     } else {
                         $('.other_country').hide();
                     }
+
+                });
+
+                $('#hotel').on('change', function(){
+
+                    var municipality = $(this).find(':selected').data('municipality');
+
+                    $('#municipality').val(municipality);
 
                 });
 

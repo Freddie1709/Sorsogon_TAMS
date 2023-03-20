@@ -72,12 +72,14 @@
                         </button>
                     </div>
                 </div>
-                <div class="form-row">
-                    <button type="submit" class="btn btn-print">
-                        <i class='bx bx-printer btn-icon'></i>
-                        DOT Report
-                    </button>
-                </div>
+                @if (Auth::user()->hasRole('superAdmin'))
+                    <div class="form-row">
+                        <button type="submit" class="btn btn-print">
+                            <i class='bx bx-printer btn-icon'></i>
+                            DOT Report
+                        </button>
+                    </div>
+                @endif
                 <div class="form-row">
                     <a href="{{ route('monthly') }}" type="button" class="btn btn-print">
                         <i class='bx bx-calendar btn-icon'></i>
@@ -166,7 +168,7 @@
                 $.ajax({
 
                     type: "GET",
-                    url: "/reports/filter",
+                    url: "/tams/reports/filter",
                     data: {
                         'year':year,
                         'month':month

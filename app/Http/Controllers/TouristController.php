@@ -15,7 +15,19 @@ class TouristController extends Controller
     
     public function tourists()
     {
-        $tourists = Tourist::all();
+        if(Auth::user()->hasRole('tourismOfficer'))
+        {
+            $municipality = Auth::user()->municipality;
+            $hotels = Establishment::where('municipality', $municipality)->get(); 
+
+            foreach ($hotels as $hotel) 
+            {
+                $tourists = Tourist::where('hotel', $hotel->id)->get();
+            }
+
+        } else {
+            $tourists = Tourist::all();
+        }
 
         return view('portal.admin.tourists.index', compact('tourists'));
     }
@@ -44,6 +56,8 @@ class TouristController extends Controller
             'purpose' => $request->input('purpose'),
             'check_in' => $request->input('check_in'),
             'check_in_time' => $request->input('check_in_time'),
+            'municipality' => $request->input('municipality'),
+            'created' => Carbon::now(),
             // 'check_out' => $request->input('check_out'),
             // 'check_out_time' => $request->input('check_out_time'),
             // 'days' => '3 days'

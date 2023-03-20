@@ -25,6 +25,7 @@ class Tourist extends Model
         'check_out_time',
         'days',
         'passport',
+        'municipality',
         'created',
     ];
 
