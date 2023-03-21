@@ -52,7 +52,7 @@
                                     @foreach ($acc_establishments as $acc_establishment)
                                         <tr>
                                             <td class="td-action d-flex align-items-center gap-2">
-                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $non_acc_establishment->id }}" type="button" class="btn-table show-tourists">
+                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $acc_establishment->id }}" type="button" class="btn-table show-tourists">
                                                     <i class='bx bx-group'></i>
                                                 </button>
                                                 @if ($acc_establishment->verified == 0)
@@ -101,7 +101,7 @@
                                                     <i class='bx bx-group'></i>
                                                 </button>
                                                 @if ($non_acc_establishment->verified == 0)
-                                                    <a href="{{ route('verify.establishment', $acc_establishment->id) }}" data-tippy-content="Verified" data-tippy-arrow="false" type="button" class="btn-table show-tourists">
+                                                    <a href="{{ route('verify.establishment', $non_acc_establishment->id) }}" data-tippy-content="Verified" data-tippy-arrow="false" type="button" class="btn-table show-tourists">
                                                         <i class='bx bx-check'></i>
                                                     </a>
                                                 @endif

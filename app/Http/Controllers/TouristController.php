@@ -30,7 +30,9 @@ class TouristController extends Controller
 
     public function arrived()
     {
-        $establishments = Establishment::where('owner_id', Auth::user()->id)->get();
+        $establishments = Establishment::where('owner_id', Auth::user()->id)
+                                        ->where('verified', 1)
+                                        ->get();
 
         $tourists = Tourist::with('establishments')->get(); 
 

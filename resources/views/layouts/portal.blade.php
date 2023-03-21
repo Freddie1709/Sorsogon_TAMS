@@ -153,6 +153,14 @@
                                 <span class="text nav-text">Arrived Tourists</span>
                             </a>
                         </li>
+
+                        <li class="nav-link {{ request()->segment(2) == 'owner-reports' ? 'nav-active' : '' }}"
+                            data-tippy-content="Employees" data-tippy-arrow="false">
+                            <a href="{{ route('owner.reports') }}">
+                                <i class='bx bxs-report icon'></i>
+                                <span class="text nav-text">Reports</span>
+                            </a>
+                        </li>
                     @endif
 
                     <div class="sidebar-card">
