@@ -80,11 +80,26 @@ Route::get('/tams/reports/type', [App\Http\Controllers\ReportController::class, 
 Route::get('/tams/reports/age', [App\Http\Controllers\ReportController::class, 'age'])->name('age')->middleware('auth');
 Route::get('/tams/reports/monthly', [App\Http\Controllers\ReportController::class, 'monthly'])->name('monthly')->middleware('auth');
 Route::get('/tams/reports/monthly/region', [App\Http\Controllers\ReportController::class, 'monthly_region'])->name('monthly.region')->middleware('auth');
+Route::get('/tams/reports/municipality', [App\Http\Controllers\ReportController::class, 'municipality'])->name('municipality.reports')->middleware('auth');
+
 
 Route::get('/tams/reports/filter', [App\Http\Controllers\ReportController::class, 'filter_reports'])->name('filter.reports')->middleware('auth');
 Route::get('/tams/reports/age/filter', [App\Http\Controllers\ReportController::class, 'filter_age'])->name('filter.age')->middleware('auth');
 Route::get('/tams/reports/region/filter', [App\Http\Controllers\ReportController::class, 'filter_region'])->name('filter.region')->middleware('auth');
 Route::get('/tams/reports/type/filter', [App\Http\Controllers\ReportController::class, 'filter_type'])->name('filter.type')->middleware('auth');
+Route::get('/tams/reports/municipality/filter', [App\Http\Controllers\ReportController::class, 'filter_municipality'])->name('filter.municipality')->middleware('auth');
+
+// Owner Reports
+Route::get('/tams/owner-reports', [App\Http\Controllers\ReportController::class, 'ownerReport'])->name('owner.reports')->middleware('auth');
+Route::get('/tams/owner-reports/region', [App\Http\Controllers\ReportController::class, 'ownerReportRegion'])->name('owner.reports.region')->middleware('auth');
+Route::get('/tams/owner-reports/type', [App\Http\Controllers\ReportController::class, 'ownerReportType'])->name('owner.reports.type')->middleware('auth');
+Route::get('/tams/owner-reports/age', [App\Http\Controllers\ReportController::class, 'ownerReportAge'])->name('owner.reports.age')->middleware('auth');
+
+
+Route::get('/tams/owner-reports/filter', [App\Http\Controllers\ReportController::class, 'filter_ownerReport'])->name('filter.owner.reports')->middleware('auth');
+Route::get('/tams/owner-reports/region/filter', [App\Http\Controllers\ReportController::class, 'filter_ownerReportRegion'])->name('filter.owner.reports.region')->middleware('auth');
+Route::get('/tams/owner-reports/type/filter', [App\Http\Controllers\ReportController::class, 'filter_ownerReportType'])->name('filter.owner.reports.age')->middleware('auth');
+Route::get('/tams/owner-reports/age/filter', [App\Http\Controllers\ReportController::class, 'filter_ownerReportAge'])->name('filter.owner.reports.type')->middleware('auth');
 
 // Municipalities
 Route::get('/sorsogon-city', [App\Http\Controllers\MunicipalityController::class, 'sorsogon_city'])->name('sorsogon_city');
