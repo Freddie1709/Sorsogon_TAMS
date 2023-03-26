@@ -34,7 +34,7 @@ class TouristController extends Controller
                                         ->where('verified', 1)
                                         ->get();
 
-        $tourists = Tourist::with('establishments')->get(); 
+        $tourists = Tourist::with('establishments')->where('owner_id', Auth::user()->id)->get(); 
 
         $countries = Country::all(); 
         
@@ -49,9 +49,12 @@ class TouristController extends Controller
             'type' => $request->input('type'),
             'continent' => $request->input('continent'),
             'hotel' => $request->input('hotel'),
+            'owner_id' => $request->input('owner_id'),
+            'id_type' => $request->input('id_type'),
+            'id_no' => $request->input('id_no'),
             'email' => $request->input('email'),
             'phone_no' => $request->input('phone_no'),
-            'purpose' => $request->input('purpose'),
+            // 'purpose' => $request->input('purpose'),
             'check_in' => $request->input('check_in'),
             'check_in_time' => $request->input('check_in_time'),
             'municipality' => $request->input('municipality'),
@@ -68,8 +71,63 @@ class TouristController extends Controller
         } else {
             $saveCountry->country = $request->country;
         }
+
+        if ($request->purpose === 'Other') {
+            $saveCountry->purpose = $request->other_purpose;
+        } else {
+            $saveCountry->purpose = $request->purpose;
+        }
         
         $saveCountry->save();
+
+
+        if($request->companion_type){
+
+            $companion_type = $request->companion_type;
+            $companion_country = $request->companion_country;
+            $companion_continent = $request->companion_continent;
+            $companion_other_country = $request->companion_other_country;
+            $companion_age = $request->companion_age;
+            $companion_id_type = $request->companion_id_type;
+            $companion_id_number = $request->companion_id_number;
+
+            $companion_name = "Companion of". " " . $request->name;
+
+            for ($l = 0; $l < count($companion_type); $l++) {
+                $datasave = [
+                    'name' => $companion_name,
+                    'age' => $companion_age[$l],
+                    'type' => $companion_type[$l],
+                    'continent' => $companion_continent[$l],
+                    'hotel' => $request->input('hotel'),
+                    'owner_id' => $request->input('owner_id'),
+                    'id_type' => $companion_id_type[$l],
+                    'id_no' => $companion_id_number[$l],
+                    // 'email' => $request->input('email'),
+                    // 'phone_no' => $request->input('phone_no'),
+                    'purpose' => $request->input('purpose'),
+                    'check_in' => $request->input('check_in'),
+                    'check_in_time' => $request->input('check_in_time'),
+                    'municipality' => $request->input('municipality'),
+                    'created' => Carbon::now(),
+                ];
+
+                $companion = Tourist::create($datasave);
+
+                // dd($companion);
+                
+                $saveCompanionCountry = Tourist::findOrFail($companion->id);
+
+                if ($request->companion_country[$l] === 'Others and Unspecified') {
+                    $saveCompanionCountry->country = $request->companion_other_country[$l];
+                } else {
+                    $saveCompanionCountry->country = $request->companion_country[$l];
+                }
+                
+                $saveCompanionCountry->save();
+            }
+        }
+
 
         return redirect()->route('arrived-tourists')->with('message', 'Tourist added successfully!');
     }

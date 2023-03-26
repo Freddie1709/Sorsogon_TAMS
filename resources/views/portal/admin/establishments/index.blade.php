@@ -55,14 +55,19 @@
                                                 <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $acc_establishment->id }}" type="button" class="btn-table show-tourists">
                                                     <i class='bx bx-group'></i>
                                                 </button>
-                                                @if ($acc_establishment->verified == 0)
-                                                    <a href="{{ route('verify.establishment', $acc_establishment->id) }}" data-tippy-content="Verified" data-tippy-arrow="false" type="button" class="btn-table show-tourists">
-                                                        <i class='bx bx-check'></i>
-                                                    </a>
-                                                @endif
+                                                <button data-tippy-content="Verified" data-tippy-arrow="false" data-bs-toggle="modal" data-bs-target="#infoModal" data-id="{{ $acc_establishment->id }} type="button" class="btn-table show-info">
+                                                    <i class='bx bx-window-open'></i>
+                                                </button>
                                                 
                                             </td>
-                                            <td>{{ $acc_establishment->hotel_name }}</td>
+                                            <td>
+                                                <div class="d-flex gap-2">
+                                                    {{ $acc_establishment->hotel_name }}
+                                                    @if ($acc_establishment->verified == 1)
+                                                        <i class='bx bxs-check-circle dash-icon' style="color: #06a94d; margin-top: -2px;"></i>
+                                                    @endif
+                                                </div>
+                                            </td>
                                             <td class="td-address">{{ $acc_establishment->address }}, {{ $acc_establishment->municipality }}, {{ $acc_establishment->province }}</td>
                                             <td>{{ $acc_establishment->owner->name }}</td>
                                             <td>{{ $acc_establishment->owner->contact_no }}</td>
@@ -100,13 +105,18 @@
                                                 <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $non_acc_establishment->id }}" type="button" class="btn-table show-tourists">
                                                     <i class='bx bx-group'></i>
                                                 </button>
-                                                @if ($non_acc_establishment->verified == 0)
-                                                    <a href="{{ route('verify.establishment', $non_acc_establishment->id) }}" data-tippy-content="Verified" data-tippy-arrow="false" type="button" class="btn-table show-tourists">
-                                                        <i class='bx bx-check'></i>
-                                                    </a>
-                                                @endif
+                                                <button data-tippy-content="Verified" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#infoModal" data-id="{{ $non_acc_establishment->id }} type="button" class="btn-table show-info">
+                                                    <i class='bx bx-window-open'></i>
+                                                </button>
                                             </td>
-                                            <td>{{ $non_acc_establishment->hotel_name }}</td>
+                                            <td>
+                                                <div class="d-flex gap-2">
+                                                    {{ $non_acc_establishment->hotel_name }}
+                                                    @if ($non_acc_establishment->verified == 1)
+                                                        <i class='bx bxs-check-circle dash-icon' style="color: #06a94d; margin-top: -2px;"></i>
+                                                    @endif
+                                                </div>
+                                            </td>
                                             <td class="td-address">{{ $non_acc_establishment->address }}, {{ $non_acc_establishment->municipality }}, {{ $non_acc_establishment->province }}</td>
                                             <td>{{ $non_acc_establishment->owner->name }}</td>
                                             <td>{{ $non_acc_establishment->owner->contact_no }}</td>
@@ -161,6 +171,53 @@
         </div>
     </div>
 
+    <!-- Modal -->
+    <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-title" id="exampleModalLabel">
+                        <i class='bx bxs-info-circle'></i>
+                        Information
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h2 id="hotel_name"></h2>
+                    <span class="">
+                        <i class='bx bx-map' ></i>
+                        <span id="hotel_address"></span>, <span id="hotel_municipality"></span>, <span id="hotel_province"></span> 
+                    </span>
+                    <br>
+                    <span class="">
+                        <i class='bx bx-bed' ></i>
+                        <span id="hotel_room"></span>
+                    </span>
+                    <div class="mt-3">
+                        <span class="">
+                            <i class='bx bx-user' ></i>
+                            <span id="hotel_owner"></span>, <span id="hotel_owner_position"></span>
+                        </span>
+                        <br>
+                        <span class="">
+                            <i class='bx bx-phone' ></i>
+                            <span id="hotel_owner_contact"></span>
+                        </span>
+                    </div>
+                    <div class="mt-3">
+                        <p id="hotel_desc"></p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <a href="" type="submit" class="btn btn-save" id="btn_approve">
+                        <i class='bx bx-check'></i>
+                        Approve
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
     @section('page-scripts')
         
         <script>
@@ -171,6 +228,46 @@
                     $.fn.dataTable.tables( {visible: true, api: true} ).columns.adjust();
                 });
 
+                $('.show-info').on('click', function(){
+
+                    var id = $(this).data('id');
+
+                    $.ajax({
+
+                        type: "GET",
+                        url: "/tams/establishments/get-info/" + id,
+                        dataType: 'json',
+                        success: function (response){
+                            console.log(response.owner.name);
+
+                            $('#hotel_name').html(response.data.hotel_name);
+                            $('#hotel_address').html(response.data.address);
+                            $('#hotel_municipality').html(response.data.municipality);
+                            $('#hotel_province').html(response.data.province);
+                            $('#hotel_room').html(response.data.rooms);
+                            $('#hotel_owner').html(response.owner.name);
+                            $('#hotel_owner_position').html(response.owner.position);
+                            $('#hotel_owner_contact').html(response.owner.contact_no);
+                            $('#hotel_desc').html(response.data.desc);
+
+                            var path = '/tams/establishments/verify/' + response.data.id;
+
+                            $("#btn_approve").attr("href", path);
+
+                            if(response.data.verified === "1"){
+                                $('#btn_approve').hide();
+                            } else {
+                                $('#btn_approve').show();
+                            }
+                        },
+                        error: function(error){
+                            console.log(error);
+                        }
+
+                    });
+
+                });
+
                 $('.show-tourists').on('click', function(){
 
                     var id = $(this).data('id');
@@ -178,7 +275,7 @@
                     $.ajax({
 
                         type: "GET",
-                        url: "/establishments/get-tourists/" + id,
+                        url: "/tams/establishments/get-tourists/" + id,
                         dataType: 'json',
                         success: function (response){
                             var tr = '';

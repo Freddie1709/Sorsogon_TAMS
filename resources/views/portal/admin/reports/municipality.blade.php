@@ -76,6 +76,17 @@
                 </div>
                 <div class="form-row row">
                     <div class="col-xl-12">
+                        <label for="">Municipalities</label>
+                        <select name="municipality" id="municipality" class="form-select form-control" id="">
+                            <option value=""></option>
+                            @foreach ($municipalities as $municipality)
+                                <option value="{{ $municipality }}">{{ $municipality }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row row">
+                    <div class="col-xl-12">
                         <button type="button" class="btn btn-form" id="btn_generate">
                             <i class='bx bx-filter btn-icon'></i>
                             Filter
@@ -179,6 +190,7 @@
                 
                 var year = $('#year').val();
                 var month = $('#month').val();
+                var municipality = $('#municipality').val();
 
 
                 $.ajax({
@@ -188,6 +200,7 @@
                     data: {
                         'year':year,
                         'month':month,
+                        'municipality':municipality,
                     },
                     dataType: 'json',
                     success: function (response){
