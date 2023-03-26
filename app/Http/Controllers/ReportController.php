@@ -1179,15 +1179,20 @@ class ReportController extends Controller
 
         $years = Tourist::select(\DB::raw("YEAR(created) as year"), \DB::raw("max(created) as created_At"))
                                 ->groupBy('year')
-                                ->orderBy('created_At')
+                                ->orderBy('created_At', 'desc')
                                 ->pluck('year');
+
+        $municipalities = Tourist::select(\DB::raw("municipality as municipality"), \DB::raw("max(created) as created_At"))
+                                ->groupBy('municipality')
+                                ->orderBy('municipality', 'asc')
+                                ->pluck('municipality');
 
         $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $yearNow)
         ->count();
 
-        $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("municipality as municipality"), \DB::raw("max(created) as created_At"))
+        $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("continent as continent"), \DB::raw("max(created) as created_At"))
                         ->where(DB::raw("YEAR(created)"), "=", $yearNow)
-                        ->groupBy('municipality')
+                        ->groupBy('continent')
                         ->orderBy('created_At')
                         ->get();
         
@@ -1195,36 +1200,39 @@ class ReportController extends Controller
         $touristDataArray = [];
 
         foreach ($touristData as $data) {
-            $touristDataArray['label'][] = $data->municipality;
+            $touristDataArray['label'][] = $data->continent;
             $touristDataArray['data'][] = (int) $data->count;
         }
 
         $touristDataArray['chart_data'] = json_encode($touristDataArray);
         
-        return view('portal.admin.reports.municipality',['touristData' => $touristDataArray], compact('years', 'countByYear', 'yearNow'));
+        return view('portal.admin.reports.municipality',['touristData' => $touristDataArray], compact('years', 'countByYear', 'yearNow', 'municipalities'));
     }
 
     public function filter_municipality(Request $request)
     {
         $year = $request->year;
         $month = $request->month;
+        $municipality = $request->municipality;
 
         if($month){
             $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $year)
                                     ->where(DB::raw("MONTHNAME(created)"), "=", $month)
+                                    ->where(DB::raw("municipality"), "=", $municipality)
                                     ->count();
                                 
-            $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("municipality as municipality"), \DB::raw("max(created) as created_At"))
+            $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("continent as continent"), \DB::raw("max(created) as created_At"))
                                 ->where(DB::raw("YEAR(created)"), "=", $year)
                                 ->where(DB::raw("MONTHNAME(created)"), "=", $month)
-                                ->groupBy('municipality')
+                                ->where(DB::raw("municipality"), "=", $municipality)
+                                ->groupBy('continent')
                                 ->orderBy('created_At')
                                 ->get();
 
              $touristDataArray = [];
 
             foreach ($touristData as $data) {
-                $touristDataArray['label'][] = $data->municipality;
+                $touristDataArray['label'][] = $data->continent;
                 $touristDataArray['data'][] = (int) $data->count;
             }
 
@@ -1232,18 +1240,20 @@ class ReportController extends Controller
 
         } else {
             $countByYear = Tourist::where(DB::raw("YEAR(created)"), "=", $year)
+                                    ->where(DB::raw("municipality"), "=", $municipality)
                                     ->count();
 
-            $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("municipality as municipality"), \DB::raw("max(created) as created_At"))
+            $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("continent as continent"), \DB::raw("max(created) as created_At"))
                             ->where(DB::raw("YEAR(created)"), "=", $year)
-                            ->groupBy('municipality')
+                            ->where(DB::raw("municipality"), "=", $municipality)
+                            ->groupBy('continent')
                             ->orderBy('created_At')
                             ->get();
 
             $touristDataArray = [];
 
             foreach ($touristData as $data) {
-                $touristDataArray['label'][] = $data->municipality;
+                $touristDataArray['label'][] = $data->continent;
                 $touristDataArray['data'][] = (int) $data->count;
             }
 

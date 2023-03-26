@@ -31,9 +31,9 @@ class TouristSeeder extends Seeder
                 'country' => $faker->country(),
                 'continent' => $faker->randomElement(['Philippines', 'ASEAN', 'East Asia', 'South Asia', 'Middle East', 'North America', 'South America', 'Western Europe', 'Northern Europe', 'Southern Europe', 'Eastern Europe', 'Australia/Pacific', 'Africa', 'Others and Unspecified']),
                 'created' =>  $faker->dateTimeBetween($startDate = '-2 years', $endDate = 'now', $timezone = null),
-                'municipality' =>  'Gubat',
-                'age' =>  rand(18, 65),
-                'hotel' => $faker->randomElement([1, 2]),
+                'municipality' =>  $faker->randomElement(['Barcelona', 'Bulan', 'Bulusan', 'Casiguran', 'Castilla', 'Donsol', 'Gubat', 'Irosin', 'Juban', 'Magallanes', 'Matnog', 'Pilar', 'Prieto Diaz', 'Santa Magdalena', 'Sorsogon City']),
+                'age' =>  $faker->randomElement(['0-10', '11-17', '18-30', '31-45', '45-59', '60 and above']),
+                // 'hotel' => $faker->randomElement([1, 2]),
 
             ];
         }

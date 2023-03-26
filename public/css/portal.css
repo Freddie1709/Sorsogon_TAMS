@@ -60,6 +60,14 @@ a:hover {
     padding: 0px;
 }
 
+.form-left {
+    padding-right: 1.5rem;
+}
+
+.form-right {
+    padding-left: 1.5rem;
+}
+
 .form-control {
     border-radius: 10px;
 
@@ -1020,6 +1028,19 @@ body.dark .mode .sun-moon i.moon{
     border-radius: 30px;
 }
 
+.companion-wrp {
+    padding: .5rem 1.5rem;
+
+    background-color: var(--primary-color);
+
+    border-radius: 20px;
+}
+
+.companion-wrp h5 {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
 .filter-wrp {
     display: flex;
     align-items: center;
@@ -1437,6 +1458,21 @@ body.dark .mode .sun-moon i.moon{
     box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
 }
 
+#hotel_name {
+    font-weight: 700;
+}
+
+#hotel_address,
+#hotel_municipality,
+#hotel_province,
+#hotel_room,
+#hotel_owner,
+#hotel_owner_position,
+#hotel_owner_contact,
+#hotel_desc {
+    font-size: 0.8rem;
+}
+
 /* Tabs */
 .tab {
     background-color: var(--body-color);
@@ -1740,3 +1776,11 @@ tr {
 /* .ownerChart {
     display: none;
 } */
+
+.companion_other_country {
+    display: none;
+}
+
+.other_purpose {
+    display: none;
+}

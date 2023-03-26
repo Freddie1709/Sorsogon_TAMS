@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use App\Models\Tourist;
 use Illuminate\Http\Request;
 use App\Models\Establishment;
@@ -73,6 +74,14 @@ class EstablishmentController extends Controller
         }
 
         return response()->json(['data' => $tourists]);
+    }
+
+    public function getInfo($id)
+    {
+        $data = Establishment::findOrFail($id);
+        $owner = User::findOrFail($data->owner_id);
+
+        return response()->json(['data' => $data, 'owner' => $owner]);
     }
 
     public function verify($id)
