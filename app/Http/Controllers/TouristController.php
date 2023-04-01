@@ -81,7 +81,7 @@ class TouristController extends Controller
         $saveCountry->save();
 
 
-        if($request->companion_type){
+        if($request->is_companion){
 
             $companion_type = $request->companion_type;
             $companion_country = $request->companion_country;
@@ -91,9 +91,11 @@ class TouristController extends Controller
             $companion_id_type = $request->companion_id_type;
             $companion_id_number = $request->companion_id_number;
 
+            $isCompanion = $request->is_companion;
+
             $companion_name = "Companion of". " " . $request->name;
 
-            for ($l = 0; $l < count($companion_type); $l++) {
+            for ($l = 0; $l < count($isCompanion); $l++) {
                 $datasave = [
                     'name' => $companion_name,
                     'age' => $companion_age[$l],
@@ -106,6 +108,7 @@ class TouristController extends Controller
                     // 'email' => $request->input('email'),
                     // 'phone_no' => $request->input('phone_no'),
                     'purpose' => $request->input('purpose'),
+                    'companion_of' => $tourist->id,
                     'check_in' => $request->input('check_in'),
                     'check_in_time' => $request->input('check_in_time'),
                     'municipality' => $request->input('municipality'),

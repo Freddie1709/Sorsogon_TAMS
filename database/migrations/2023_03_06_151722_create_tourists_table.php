@@ -32,8 +32,9 @@ return new class extends Migration
             $table->string('check_out')->nullable();
             $table->string('check_out_time')->nullable();
             $table->string('days')->nullable();
-            $table->string('passport')->nullable();
+            $table->string('companion_of')->nullable();
             $table->string('municipality')->nullable();
+            $table->string('checked_out')->nullable();
             $table->string('created')->nullable();
             $table->timestamps();
         });

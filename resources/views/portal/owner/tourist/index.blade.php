@@ -47,10 +47,12 @@
                     <tbody>
                         @foreach ($tourists as $tourist)
                             <tr>
-                                <td>
-                                    <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#checkOut" data-id="{{ $tourist->id }}" type="button" class="btn-table btn-checkOut">
-                                        <i class='bx bxs-log-out'></i>
-                                    </button>
+                                <td class="td-action">
+                                    @if ($tourist->checked_out == 0)
+                                        <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#checkOut" data-id="{{ $tourist->id }}" type="button" class="btn-table btn-checkOut">
+                                            <i class='bx bxs-log-out'></i>
+                                        </button>
+                                    @endif
                                 </td>
                                 <td>{{ $tourist->name }}</td>
                                 <td>{{ $tourist->age }} years old</td>
@@ -71,7 +73,7 @@
 
     <!-- Modal -->
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-xl">
+        <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
                 <div class="modal-title" id="exampleModalLabel">
@@ -83,7 +85,7 @@
                 <form action="{{ route('add.tourists') }}" method="post">
                     @csrf
                     <div class="modal-body row">
-                        <div class="col-xl-6 form-left">
+                        <div class="col-xl-12">
                             <div class="form-row">
                                 <label for="">Hotel</label>
                                 <select name="hotel" id="hotel" class="form-control form-select" required>
@@ -97,7 +99,7 @@
                                 <label for="">Name</label>
                                 <input type="text" name="name" id="" class="form-control" placeholder="">
                                 <input type="hidden" name="municipality" id="municipality" class="form-control" placeholder="">
-                                <input type="hidden" name="owner_id" id="owner_id" class="form-control" placeholder="">
+                                <input type="hidden" name="owner_id" id="owner_id" value="{{ Auth::user()->id }}" class="form-control" placeholder="">
                             </div>
                             <div class="form-row row">
                                 <div class="col-xl-6">
@@ -216,8 +218,6 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-xl-6 form-right">
                             <div class="form-row row">
                                 <div class="col-xl-6">
                                    <div class="d-flex align-items-center" style="height: 100%;">
@@ -234,7 +234,7 @@
                                 </div>
                             </div>
                             <div id="companion_forms">
-                                <div>
+                                {{-- <div>
                                     <div class="form-row row">
                                         <div class="col-xl-6">
                                             <label for="">Type</label>
@@ -244,13 +244,6 @@
                                                 <option value="Foreign">Foreign</option>
                                             </select>
                                         </div>
-                                        {{-- <div class="col-xl-6">
-                                            <div class="d-flex justify-content-end align-items-center" style="height: 100%;">
-                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  type="button" class="btn-table remove-field">
-                                                    <i class='bx bx-x'></i>
-                                                </button>
-                                            </div>
-                                        </div> --}}
                                     </div>
                                     <div class="form-row row">
                                         <div class="col-xl-6">
@@ -276,7 +269,6 @@
                                     <div class="form-row row">
                                         <div class="col-xl-6">
                                             <label for="">Age</label>
-                                            {{-- <input type="text" name="age" id="" class="form-control" placeholder=""> --}}
                                             <select name="companion_age[]" id="companion_age" class="form-control form-select">
                                                 <option value="">Select age</option>
                                                 <option value="0-10">0-10</option>
@@ -318,7 +310,7 @@
                                             <input type="text" name="companion_id_number[]" id="" class="form-control" placeholder="">
                                         </div>
                                     </div>
-                                </div>
+                                </div> --}}
                             </div>
                         </div>
                     </div>
@@ -417,19 +409,19 @@
 
                 });
 
-                $('#companion_country').on('change', function(){
+                // $('#companion_country').on('change', function(){
 
-                    var continent = $(this).find(':selected').data('continent');
+                //     var continent = $(this).find(':selected').data('continent');
 
-                    $('#companion_continent').val(continent);
+                //     $('#companion_continent').val(continent);
 
-                    if(continent === 'Others and Unspecified') {
-                        $('.companion_other_country').css('display', 'block');
-                    } else {
-                        $('.companion_other_country').css('display', 'none');
-                    }
+                //     if(continent === 'Others and Unspecified') {
+                //         $('.companion_other_country').css('display', 'block');
+                //     } else {
+                //         $('.companion_other_country').css('display', 'none');
+                //     }
 
-                });
+                // });
 
                 $('#companion_forms').on('change', '.companion_country', function(e) {
                     e.preventDefault();
@@ -483,7 +475,7 @@
                 $('#add_companion').on('click', function(e) {
                     var ref_no = $('#ref_no').val();
 
-                    $('#companion_forms').append('<div> <hr> <div class="form-row row"> <div class="col-xl-6"> <label for="">Type</label> <select name="companion_type[]" id="companion_type" class="form-control form-select"> <option value="">Select Type</option> <option value="Domestic">Domestic</option> <option value="Foreign">Foreign</option> </select></div><div class="col-xl-6"> <div class="d-flex justify-content-end align-items-center" style="height: 100%;"> <button data-tippy-content="Add new event" data-tippy-arrow="false" type="button" class="btn-table remove_field"> <i class="bx bx-x"></i> </button> </div></div></div><div class="form-row row"> <div class="col-xl-6"> <label for="">Country of Origin</label> <select name="companion_country[]" id="companion_country" class="form-control form-select companion_country"> <option value="">Select country</option> @foreach ($countries as $country) <option value="{{$country->country}}" data-continent="{{$country->continent}}">{{$country->country}}</option> @endforeach </select> </div><div class="col-xl-6"> <label for="">Continent</label> <input type="text" name="companion_continent[]" id="companion_continent'+ ref_no +'" class="form-control" placeholder="" readonly> </div></div><div class="form-row row companion_other_country" id="companion_other_country'+ ref_no +'"> <div class="col-xl-12"> <label for="">Please input country of origin</label> <input type="text" name="companion_other_country[]" id="txt_companion_other_country'+ ref_no +'" class="form-control" placeholder=""> </div></div><div class="form-row row"> <div class="col-xl-6"> <label for="">Age</label>{{-- <input type="text" name="age" id="" class="form-control" placeholder=""> --}}<select name="companion_age[]" id="companion_age" class="form-control form-select"> <option value="">Select age</option> <option value="0-10">0-10</option> <option value="11-17">11-17</option> <option value="18-30">18-30</option> <option value="31-45">31-45</option> <option value="45-59">45-59</option> <option value="60 above">60 above</option> </select> </div><div class="col-xl-6"> <label for="">ID</label> <select name="companion_id_type[]" id="companion_id_type" class="form-control form-select"> <option value="">Select ID</option> <option value="Passport">Passport</option> <option value="e-Card / UMID">e-Card / UMID</option> <option value="Employee’s ID / Office Id">Employee’s ID / Office Id</option> <option value="Driver’s License">Driver’s License</option> <option value="Professional Regulation Commission (PRC) ID">Professional Regulation Commission (PRC) ID</option> <option value="Senior Citizen ID">Senior Citizen ID</option> <option value="SSS ID">SSS ID </option> <option value="COMELEC / Voter’s ID / COMELEC Registration Form">COMELEC / Voter’s ID / COMELEC Registration Form</option> <option value="Philippine Identification (PhilID) ">Philippine Identification (PhilID) </option> <option value="Integrated Bar of the Philippines (IBP) ID ">Integrated Bar of the Philippines (IBP) ID </option> <option value="BIR (TIN)">BIR (TIN)</option> <option value="Pag-ibig ID">Pag-ibig ID</option> <option value="Person’s With Disability (PWD) ID">Person’s With Disability (PWD) ID</option> <option value="Philippine Postal ID">Philippine Postal ID</option> <option value="Phil-health ID">Phil-health ID</option> <option value="Other valid government-issued IDs or Documents with picture and signature">Other valid government-issued IDs or Documents with picture and signature</option> </select> </div></div><div class="form-row row"> <div class="col-xl-6"> <label for="">ID Number</label> <input type="text" name="companion_id_number[]" id="" class="form-control" placeholder=""> </div></div></div>');
+                    $('#companion_forms').append('<div> <hr> <div class="form-row row"> <div class="col-xl-6"> <label for="">Type</label> <select name="companion_type[]" id="companion_type" class="form-control form-select"> <option value="">Select Type</option> <option value="Domestic">Domestic</option> <option value="Foreign">Foreign</option> </select><input type="hidden" name="is_companion[]" value="1"></div><div class="col-xl-6"> <div class="d-flex justify-content-end align-items-center" style="height: 100%;"> <button data-tippy-content="Add new event" data-tippy-arrow="false" type="button" class="btn-table remove_field"> <i class="bx bx-x"></i> </button> </div></div></div><div class="form-row row"> <div class="col-xl-6"> <label for="">Country of Origin</label> <select name="companion_country[]" id="companion_country" class="form-control form-select companion_country"> <option value="">Select country</option> @foreach ($countries as $country) <option value="{{$country->country}}" data-continent="{{$country->continent}}">{{$country->country}}</option> @endforeach </select> </div><div class="col-xl-6"> <label for="">Continent</label> <input type="text" name="companion_continent[]" id="companion_continent'+ ref_no +'" class="form-control" placeholder="" readonly> </div></div><div class="form-row row companion_other_country" id="companion_other_country'+ ref_no +'"> <div class="col-xl-12"> <label for="">Please input country of origin</label> <input type="text" name="companion_other_country[]" id="txt_companion_other_country'+ ref_no +'" class="form-control" placeholder=""> </div></div><div class="form-row row"> <div class="col-xl-6"> <label for="">Age</label>{{-- <input type="text" name="age" id="" class="form-control" placeholder=""> --}}<select name="companion_age[]" id="companion_age" class="form-control form-select"> <option value="">Select age</option> <option value="0-10">0-10</option> <option value="11-17">11-17</option> <option value="18-30">18-30</option> <option value="31-45">31-45</option> <option value="45-59">45-59</option> <option value="60 above">60 above</option> </select> </div><div class="col-xl-6"> <label for="">ID</label> <select name="companion_id_type[]" id="companion_id_type" class="form-control form-select"> <option value="">Select ID</option> <option value="Passport">Passport</option> <option value="e-Card / UMID">e-Card / UMID</option> <option value="Employee’s ID / Office Id">Employee’s ID / Office Id</option> <option value="Driver’s License">Driver’s License</option> <option value="Professional Regulation Commission (PRC) ID">Professional Regulation Commission (PRC) ID</option> <option value="Senior Citizen ID">Senior Citizen ID</option> <option value="SSS ID">SSS ID </option> <option value="COMELEC / Voter’s ID / COMELEC Registration Form">COMELEC / Voter’s ID / COMELEC Registration Form</option> <option value="Philippine Identification (PhilID) ">Philippine Identification (PhilID) </option> <option value="Integrated Bar of the Philippines (IBP) ID ">Integrated Bar of the Philippines (IBP) ID </option> <option value="BIR (TIN)">BIR (TIN)</option> <option value="Pag-ibig ID">Pag-ibig ID</option> <option value="Person’s With Disability (PWD) ID">Person’s With Disability (PWD) ID</option> <option value="Philippine Postal ID">Philippine Postal ID</option> <option value="Phil-health ID">Phil-health ID</option> <option value="Other valid government-issued IDs or Documents with picture and signature">Other valid government-issued IDs or Documents with picture and signature</option> </select> </div></div><div class="form-row row"> <div class="col-xl-6"> <label for="">ID Number</label> <input type="text" name="companion_id_number[]" id="" class="form-control" placeholder=""> </div></div></div>');
                 });
 
                 $('#companion_forms').on('click', '.remove_field', function(e) {
