@@ -26,6 +26,7 @@ class EstablishmentSeeder extends Seeder
                 'hotel_name' => $faker->company(), 
                 // 'age' => rand(16, 40),
                 'status' => $faker->randomElement(['Accredited', 'Non-Accredited']),
+                'municipality' =>  $faker->randomElement(['Barcelona', 'Bulan', 'Bulusan', 'Casiguran', 'Castilla', 'Donsol', 'Gubat', 'Irosin', 'Juban', 'Magallanes', 'Matnog', 'Pilar', 'Prieto Diaz', 'Santa Magdalena', 'Sorsogon City']),
             ];
         }
 
