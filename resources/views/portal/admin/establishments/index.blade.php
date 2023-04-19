@@ -43,9 +43,9 @@
                                     <th>Action</th>
                                     <th>Name</th>
                                     <th>Address</th>
-                                    <th>Contact Person</th>
+                                    {{-- <th>Contact Person</th>
                                     <th>Contact No.</th>
-                                    <th>Position</th>
+                                    <th>Position</th> --}}
                                     <th>Rooms</th>
                                 </thead>
                                 <tbody>
@@ -69,9 +69,9 @@
                                                 </div>
                                             </td>
                                             <td class="td-address">{{ $acc_establishment->address }}, {{ $acc_establishment->municipality }}, {{ $acc_establishment->province }}</td>
-                                            <td>{{ $acc_establishment->owner->name }}</td>
-                                            <td>{{ $acc_establishment->owner->contact_no }}</td>
-                                            <td>{{ $acc_establishment->owner->position }}</td>
+                                            {{-- <td>{{ $acc_establishment->owner->name }}</td> --}}
+                                            {{-- <td>{{ $acc_establishment->owner->contact_no }}</td>
+                                            <td>{{ $acc_establishment->owner->position }}</td> --}}
                                             <td class="td-rooms">{{ $acc_establishment->rooms }}</td>
                                         </tr>
                                     @endforeach
@@ -93,9 +93,9 @@
                                     <th>Action</th>
                                     <th>Name</th>
                                     <th>Address</th>
-                                    <th>Contact Person</th>
+                                    {{-- <th>Contact Person</th>
                                     <th>Contact No.</th>
-                                    <th>Position</th>
+                                    <th>Position</th> --}}
                                     <th>Rooms</th>
                                 </thead>
                                 <tbody>
@@ -118,9 +118,9 @@
                                                 </div>
                                             </td>
                                             <td class="td-address">{{ $non_acc_establishment->address }}, {{ $non_acc_establishment->municipality }}, {{ $non_acc_establishment->province }}</td>
-                                            <td>{{ $non_acc_establishment->owner->name }}</td>
+                                            {{-- <td>{{ $non_acc_establishment->owner->name }}</td>
                                             <td>{{ $non_acc_establishment->owner->contact_no }}</td>
-                                            <td>{{ $non_acc_establishment->owner->position }}</td>
+                                            <td>{{ $non_acc_establishment->owner->position }}</td> --}}
                                             <td class="td-rooms">{{ $non_acc_establishment->rooms }}</td>
                                         </tr>
                                     @endforeach
