@@ -27,7 +27,7 @@ return new class extends Migration
             $table->string('verified')->default(0);
             $table->string('license_no')->nullable();
             $table->longText('desc')->nullable();
-            $table->longText('status')->nullable();
+            $table->string('status')->nullable();
             $table->timestamps();
         });
     }

@@ -69,7 +69,47 @@ main {
 }
 
 /* Navigation Bar */
-.navigation-bar {
+
+.navbar {
+    padding: 1rem 4rem;
+
+    position: absolute;
+    z-index: 3;
+
+    width: 100%;
+}
+
+.container-fluid {
+    padding: 0;
+    gap: 2rem;
+}
+
+.navbar-collapse {
+    background-color: var(--body-color);
+
+    /* padding: 1rem; */
+
+    /* -webkit-box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    -moz-box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px; */
+}
+
+.dropdown-menu {
+    padding: .5rem;
+
+    -webkit-box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    -moz-box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+
+    border: none;
+    border-radius: 20px;
+}
+
+.navbar-toggler {
+    font-size: 2rem;
+}
+
+/* .navigation-bar {
     padding: 2rem 4rem;
 
     display: flex;
@@ -80,35 +120,42 @@ main {
     z-index: 3;
 
     width: 100%;
-}
+} */
 
 .site-logo {
     width: 80px;
     height: 80px;
 }
 
-.navigation-container {
+/* .navigation-container {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
-}
+} */
 
-.navigation-links {
+.navigation-links,
+.navbar-nav {
     list-style-type: none;
 
     display: flex;
-    align-items: center;
-    gap: 2rem;
+    /* align-items: center; */
+    gap: 1.5rem;
 }
 
-.link-item a {
+.link-item a,
+.nav-link,
+.dropdown-item {
     text-decoration: none;
 
     font-size: .8rem;
     font-weight: bold;
 
     color: #000;
+}
+
+.dropdown-item {
+    padding: .5rem 1rem;
 }
 
 .affiliates-logos {
@@ -118,8 +165,8 @@ main {
 }
 
 .affiliates-logos img {
-    width: 55px;
-    height: 55px;
+    width: 45px;
+    height: 45px;
 }
 
 .portal {
@@ -127,7 +174,7 @@ main {
     align-items: center;
     gap: .5rem;
 
-    padding: .5rem 1rem;
+    padding: .5rem 1rem !important;
 
     background-color: var(--sidebarcard-color);
     color: var(--body-color) !important;
@@ -173,7 +220,7 @@ main {
 /* Hero Banner */
 
 .hero-banner {
-    min-height: 120vh;
+    /* height: auto; */
     position: relative;
     /* right: 0; */
     top: 0;
@@ -188,6 +235,16 @@ main {
 
 }
 
+.hero-banner .left-pane {
+    position: relative; 
+    height: 800px;
+}
+
+.hero-banner .right-pane {
+    position: relative; 
+    height: 800px;
+}
+
 .content {
     padding: 0rem 4rem;
 }
@@ -195,7 +252,7 @@ main {
 .site-heading {
     font-family: var(--sara);
     /* text-transform: uppercase; */
-    font-size: 8.5rem;
+    font-size: 8rem;
 
     /* width: 50%; */
 
@@ -214,11 +271,11 @@ main {
 .site-heading1 {
     font-family: var(--poppins);
     text-transform: uppercase;
-    font-size: 1.8rem;
+    font-size: 1.5rem;
 
     letter-spacing: .6rem;
 
-    margin-top: -50px;
+    margin-top: -45px;
 
     /* width: 50%; */
 }
@@ -320,7 +377,7 @@ main {
     box-shadow: none;
 
     border: none;
-    border-radius: 20px 0px 0px 0px;
+    border-radius: 20px;
 
     background-color: var(--body-color);
 
@@ -330,8 +387,8 @@ main {
 .event {
     position: absolute;
 
-    height: 50%;
-    width: 40%;
+    height: 40%;
+    width: 30%;
 
     top: 25%;
     right: 10%;
@@ -360,11 +417,11 @@ main {
 .hotspot {
     position: absolute;
 
-    height: 30%;
-    width: 40%;
+    height: 28%;
+    width: 38%;
 
-    top: 20%;
-    left: 8%;
+    top: 22%;
+    left: 20%;
 
     background-color: #003d90;
 
@@ -390,11 +447,11 @@ main {
 .about {
     position: absolute;
 
-    height: 35%;
-    width: 25%;
+    height: 30%;
+    width: 20%;
 
-    bottom: 10%;
-    left: 18%;
+    bottom: 17%;
+    left: 30%;
 
     background-color: #2874ac;
 
@@ -428,17 +485,17 @@ main {
 }
 
 .shape1 {
-    height: 20%;
-    width: 10%;
+    height: 15%;
+    width: 8%;
 
-    top: 10%;
-    left: 15%;
+    top: 18%;
+    left: 18%;
 
     border-radius: 20px;
 
     background-color: #ee414b;
 
-    z-index: 3;
+    /* z-index: 3; */
 }
 
 .shape2 {
@@ -446,11 +503,13 @@ main {
     width: 30%;
 
     top: 15%;
-    right: 30%;
+    right: 33%;
 
     border-radius: 20px 100px 20px 20px;
 
     background-color: #292663;
+
+    z-index: 1;
 
 }
 
@@ -465,22 +524,22 @@ main {
 
     background-color: #00adbd;
 
-    z-index: 1;
+    /* z-index: 1; */
 
 }
 
 .shape4 {
-    height: 40%;
-    width: 40%;
+    height: 30%;
+    width: 30%;
 
-    top: 43%;
+    top: 53%;
     right: 5%;
 
     border-radius: 20px;
 
     background-color: #0086c9;
 
-    z-index: 1;
+    /* z-index: 1; */
 
 }
 
@@ -489,7 +548,7 @@ main {
     width: 20%;
 
     bottom: 20%;
-    left: 30%;
+    left: 40%;
 
     border-radius: 20px;
 
@@ -503,10 +562,80 @@ main {
     height: 25%;
     width: 25%;
 
-    top: 45%;
-    left: 10%;
+    top: 46%;
+    left: 13%;
 
     border-radius: 20px 20px 20px 100px;
+
+    background-color: #f68333;
+
+    z-index: 1;
+
+}
+
+/* .hero-municipality .shape {
+    -webkit-transform: skewX(0deg);
+    -moz-transform: skewX(0deg);
+    -ms-transform: skewX(0deg);
+    -o-transform: skewX(0deg);
+    transform: skewX(0deg);
+
+    position: absolute;  
+} */
+
+.hero-municipality .shape2 {
+    height: 30%;
+    width: 30%;
+
+    top: 15%;
+    right: 33%;
+
+    border-radius: 20px 100px 20px 20px;
+
+    background-color: #292663;
+
+    z-index: 1;
+
+}
+
+.hero-municipality .shape4 {
+    height: 30%;
+    width: 30%;
+
+    top: 53%;
+    right: 0%;
+
+    border-radius: 20px;
+
+    background-color: #0086c9;
+
+    /* z-index: 1; */
+
+}
+
+.hero-municipality .shape5 {
+    height: 20%;
+    width: 20%;
+
+    bottom: 5%;
+    left: 30%;
+
+    border-radius: 20px;
+
+    background-color: #fdb934;
+
+    /* z-index: 4; */
+
+}
+
+.hero-municipality .shape6 {
+    height: 25%;
+    width: 25%;
+
+    top: 46%;
+    left: 0%;
+
+    border-radius: 20px 20px 20px 20px;
 
     background-color: #f68333;
 
@@ -616,7 +745,7 @@ main {
 
 .map-wpr {
     position: relative; 
-    height: 80vh;
+    height: 700px;
 
     top: 0%;
 }
@@ -630,6 +759,8 @@ main {
     cursor: pointer;
 
     padding: .5rem;
+
+    color: var(--body-color);
 }
 
 .pin:hover {
@@ -641,105 +772,90 @@ main {
     top: 18%;
     left: 10%;
 
-    color: var(--body-color);
 }
 
 .pin-pilar {
     top: 17%;
     left: 28%;
 
-    color: var(--body-color);
 }
 
 .pin-castilla {
     top: 23%;
     left: 45%;
 
-    color: var(--body-color);
 }
 
 .pin-sorsogon {
     top: 14%;
     right: 24%;
 
-    color: var(--body-color);
 }
 
 .pin-prieto-diaz {
     top: 10%;
     right: 3%;
 
-    color: var(--body-color);
 }
 
 .pin-gubat {
     top: 25%;
     right: 10%;
 
-    color: var(--body-color);
 }
 
 .pin-barcelona {
     top: 43%;
     right: 8%;
 
-    color: var(--body-color);
 }
 
 .pin-casiguran {
     top: 40%;
     right: 19%;
 
-    color: var(--body-color);
 }
 
 .pin-juban {
     top: 45%;
     right: 28%;
 
-    color: var(--body-color);
 }
 
 .pin-magallanes {
     top: 45%;
     right: 42%;
 
-    color: var(--body-color);
 }
 
 .pin-irosin {
     top: 62%;
     right: 20%;
 
-    color: var(--body-color);
 }
 
 .pin-bulan {
     top: 71%;
     right: 35%;
 
-    color: var(--body-color);
 }
 
 .pin-bulusan {
     top: 55%;
     right: 9%;
 
-    color: var(--body-color);
 }
 
 .pin-sta-magdalena {
     top: 73%;
     right: 13%;
 
-    color: var(--body-color);
 }
 
 .pin-matnog {
     top: 85%;
     right: 17%;
 
-    color: var(--body-color);
 }
 
 .explore {
@@ -751,7 +867,13 @@ main {
     width: 40%;
 }
 
-.details {
+.section-explore2 {
+    text-align: center;
+    display: none;
+}
+
+.details,
+.details-muni {
     padding: 1.5rem;
 
     position: absolute;
@@ -760,7 +882,8 @@ main {
     right: 0%;
 }
 
-.details h2 {
+.details h2,
+.details-muni h2 {
     /* font-family: var(--poppins); */
     font-weight: 700;
     font-size: 2.5rem;
@@ -768,10 +891,28 @@ main {
     line-height: 2.5rem;
 }
 
-.details p {
+.details p,
+.details-muni p {
     font-size: .8rem;
 
     margin-top: 1rem;
+}
+
+.details-close {
+    font-size: 2rem;
+    /* display: none; */
+    margin-bottom: 1rem;
+    cursor: pointer;
+}
+
+.prov-details {
+    height: 80vh; 
+    position: relative;
+}
+
+.map-column {
+    height: 800px; 
+    position: relative;
 }
 
 .footer-wpr {
@@ -808,7 +949,7 @@ main {
     width: 200px;
     height: 200px;
 
-    z-index: 2;
+    /* z-index: 2; */
 
     position: relative;
 }
@@ -875,9 +1016,9 @@ main {
 /* Municipalities */
 
 .hero-municipality {
-    min-height: 100vh;
+    min-height: 800px;
 
-    background: var(--body-color);
+    /* background: var(--body-color); */
 
     z-index: -2;
 
@@ -885,16 +1026,28 @@ main {
 
 .hero-municipality h2 {
     font-family: var(--sara);
-    font-size: 6rem;
-    font-weight: 700;
+    font-size: 8rem;
+    /* font-weight: 600; */
 
-    line-height: 4.5rem;
+    /* line-height: 4.5rem; */
 
-    color: var(--text-color);
+    /* color: var(--text-color); */
+
+    background: #24A3B6;
+    background: -webkit-linear-gradient(to right, #24A3B6 9%, #6DBC83 23%, #FFB104 41%, #EE560A 79%, #CF1F1F 81%);
+    background: -moz-linear-gradient(to right, #24A3B6 9%, #6DBC83 23%, #FFB104 41%, #EE560A 79%, #CF1F1F 81%);
+    background: linear-gradient(to right, #24A3B6 9%, #6DBC83 23%, #FFB104 41%, #EE560A 79%, #CF1F1F 81%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    padding-left: 11px;
+    padding-right: 11px;
 
     /* padding-left: 11px; */
 
-    margin-top: 1rem;
+    margin-top: 200px;
+    /* margin-bottom: 20px; */
 }
 
 .section h2 {
@@ -918,11 +1071,16 @@ main {
 
     margin-top: 1rem;
 
-    width: 90%;
+    width: 50%;
+}
+
+.hero-muni-content {
+    height: 400px;
 }
 
 .section p,
-.explore p {
+.explore p,
+.section-explore2 p {
     font-family: var(--poppins);
     font-weight: 400;
     font-size: .8rem;
@@ -955,17 +1113,122 @@ iframe {
     border-radius: 20px;
 
     z-index: 2;
-    position: absolute;
+    position: relative;
 
-    top: 25%;
-    left: 20%;
+    top: 5%;
+    left: 0%;
 
     -webkit-box-shadow: 20px 21px 61px -3px rgba(0,0,0,0.46);
     -moz-box-shadow: 20px 21px 61px -3px rgba(0,0,0,0.46);
     box-shadow: 20px 21px 61px -3px rgba(0,0,0,0.46);
 
-    width: 70%;
-    height: 50%;
+    width: 95%;
+    height: 70%;
+}
+
+.card-grid-wrp {
+    padding: 100px 0px 200px 0px;
+    height: auto;
+}
+
+p.small.text-muted {
+    width: 100%;
+}
+
+.page-item:last-child .page-link {
+    border-top-right-radius: 100%;
+    border-bottom-right-radius: 100%;
+
+    margin-right: 4px;
+}
+
+.page-item:first-child .page-link {
+    border-top-left-radius: 100%;
+    border-bottom-left-radius: 100%;
+
+    margin-right: 4px;
+}
+
+.page-item.active .page-link  {
+    background-color: var(--btnColor) !important;
+    color: var(--primaryColor);
+
+    border: none;
+
+    font-size: var(--Bold);
+}
+
+.pagination > li > a, 
+.pagination > li > span{
+    background-color: var(--body-color);
+    color: var(--text-color);
+
+    border-radius: 10px;
+
+    margin: 0rem .3rem;
+
+    font-size: .9rem;
+}
+
+.pagination > li > a:hover, 
+.pagination > li > span:hover{
+    background-color: var(--btnColor) !important;
+    color: var(--primaryColor);
+}
+
+.filter-wrp {
+
+    padding: .5rem 1.5rem;
+
+    background-color: var(--primary-color);
+
+    border-radius: 30px;
+
+    margin-top: 30px;
+}
+
+.filter-wrp p {
+    font-size: .8rem;
+    /* font-family: var(--roboto); */
+    font-weight: var(--Bold);
+    width: 100%;
+
+    /* margin-bottom: 0px; */
+}
+
+.filter-wrp .form-control {
+    border-radius: 30px;
+    font-size: .8rem;
+}
+
+.filter-wrp .btn-filter {
+    border-radius: 30px;
+    border: none;
+
+    font-size: .8rem;
+    font-weight: var(--Bold);
+
+    background-color: var(--btnColor);
+    color: var(--primaryColor);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+
+    padding: 0.5rem 1rem;
+
+    transition: var(--tran-05);
+
+    width: 100%;
+}
+
+.filter-wrp .btn-filter i {
+    font-size: 1.5rem;
+}
+
+.filter-wrp .btn-filter:hover {
+    transform: scale(1.1);
 }
 
 .event-card {
@@ -1141,15 +1404,23 @@ iframe {
     font-size: 1.5rem;
 
     color: #a6a6a6;
+
+    text-align: center;
 }
 
 .swiper {
     width: 80%;
     height: auto;
+
+    padding-bottom: 30px !important;
 }
 
 .swiper-slide {
     padding: 1rem;
+}
+
+.swiper-horizontal>.swiper-pagination-bullets, .swiper-pagination-bullets.swiper-pagination-horizontal, .swiper-pagination-custom, .swiper-pagination-fraction {
+    bottom: 0px !important;
 }
 
 .promotional-wpr {
@@ -1194,6 +1465,28 @@ iframe {
 .close:hover {
     cursor: pointer;
     transform: scale(1.1);
+}
+
+.details-province {
+    display: block;
+}
+
+.details-sorsogon,
+.details-castilla,
+.details-pilar,
+.details-donsol,
+.details-prieto-diaz,
+.details-gubat,
+.details-barcelona,
+.details-sta-magdalena,
+.details-matnog,
+.details-bulan,
+.details-irosin,
+.details-magallanes,
+.details-juban,
+.details-bulusan,
+.details-casiguran {
+    display: none;
 }
 
 
@@ -1247,4 +1540,334 @@ iframe {
     from {margin-top: 0px;}
     to {margin-top: -10px;}
 }
+
+
+@media only screen and (max-width: 480px) {
+    
+    /* body {
+        overflow-x: hidden;
+    } */
+
+    .navbar-collapse {
+        background-color: var(--body-color);
+    
+        padding: 1rem;
+    
+        -webkit-box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+        -moz-box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+        box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    }
+
+    .navbar,
+    .content {
+        padding: 1.5rem;
+    }
+
+    .affiliates-logos {
+        display: flex;
+        justify-content: start;
+        gap: 1rem;
+
+        margin-top: 2rem;
+    }
+
+    .navbar-nav {
+        gap: .5rem;
+    }
+
+    .site-heading,
+    .hero-municipality h2 {
+        font-size: 5.5rem;
+    }
+
+    .hero-municipality h2 {
+        font-size: 6rem;
+        line-height: 6rem;
+    }
+
+    .hero-municipality p{
+        width: 100%;
+    }
+
+    .site-subheading {
+        font-size: 1.2rem;
+    }
+
+    .site-heading1 {
+        font-size: 1.3rem;
+        margin-top: -40px;
+    }
+
+    .hero-banner .left-pane {
+        position: relative; 
+        height: 600px;
+    }
+
+    .hero-banner .right-pane {
+        position: relative; 
+        height: 1000px;
+    }
+
+    .social-icons {
+        bottom: 0%;
+    }
+
+    .middle-4 {
+        bottom: 0%;
+        left: 0%;
+    
+        width: 100%;
+    }
+
+    .event {
+        height: 25%;
+        width: 50%;
+    
+        top: 30%;
+        right: 10%;
+    }
+    
+    .hotspot {
+        height: 25%;
+        width: 50%;
+    
+        top: 13%;
+        left: 8%;
+
+        z-index: 3;
+    }
+    
+    .about {
+        height: 25%;
+        width: 50%;
+    
+        bottom: 27%;
+        left: 8%;
+    }
+    
+    .shape1 {
+        height: 10%;
+        width: 18%;
+    
+        top: 10%;
+        left: 7%;
+    }
+    
+    .shape2 {
+        height: 25%;
+        width: 50%;
+    
+        top: 20%;
+        right: 13%;
+    
+    }
+    
+    .shape4 {
+        height: 20%;
+        width: 30%;
+    
+        top: 40%;
+        right: 8%;
+    
+    }
+    
+    .shape5 {
+        height: 10%;
+        width: 25%;
+    
+        bottom: 26%;
+        left: 40%;
+    
+    }
+    
+    .shape6 {
+        height: 15%;
+        width: 25%;
+    
+        top: 46%;
+        left: 5%;
+    
+    }
+
+    .explore {
+        display: none;
+    }
+
+    .section-explore2 {
+        display: block;
+    }
+
+    .map-wpr {
+        top: 10%;
+        height: 400px;
+    }
+
+    .details {
+        top: 0%;
+    }
+
+    .explore-row:nth-child(2n) .col-sm-12:first-child {
+        order: 2;
+     }
+
+     .prov-details {
+        height: 400px; 
+    }
+
+    .map-column {
+        height: 500px; 
+    }
+
+    .details-muni {
+        position: fixed;
+        background-color: var(--btnColor);
+        color: var(--body-color);
+
+        z-index: 100;
+
+        height: auto;
+        overflow-y: auto;
+
+        bottom: 0%;
+
+    }
+
+    .details-muni .btn-hero {
+        color: var(--btnColor);
+        background-color: var(--body-color);
+    }
+
+    .details-close {
+        display: block;
+    }
+
+    .details-muni h2,
+    .details h2 {
+        font-size: 2rem;
+    }
+
+    .pin {
+        font-size: 2rem;
+    }
+    
+    .pin-donsol {
+        top: 18%;
+        left: 8%;
+    
+    }
+    
+    .pin-pilar {
+        top: 17%;
+        left: 24%;
+    
+    }
+    
+    .pin-castilla {
+        top: 23%;
+        left: 40%;
+    
+    }
+    
+    .pin-sorsogon {
+        top: 14%;
+        right: 24%;
+    
+    }
+    
+    .pin-prieto-diaz {
+        top: 7%;
+        right: -1%;
+    
+    }
+    
+    .pin-gubat {
+        top: 23%;
+        right: 5%;
+    
+    }
+    
+    .pin-barcelona {
+        top: 40%;
+        right: 5%;
+    
+    }
+    
+    .pin-casiguran {
+        top: 38%;
+        right: 15%;
+    
+    }
+    
+    .pin-juban {
+        top: 45%;
+        right: 24%;
+    
+    }
+    
+    .pin-magallanes {
+        top: 45%;
+        right: 37%;
+    
+    }
+    
+    .pin-irosin {
+        top: 62%;
+        right: 18%;
+    
+    }
+    
+    .pin-bulan {
+        top: 68%;
+        right: 30%;
+    
+    }
+    
+    .pin-bulusan {
+        top: 55%;
+        right: 5%;
+    
+    }
+    
+    .pin-sta-magdalena {
+        top: 70%;
+        right: 10%;
+    
+    }
+    
+    .pin-matnog {
+        top: 81%;
+        right: 14%;
+    
+    }
+
+    .footer-wpr .site-logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .footer-links {
+        padding-top: 3rem;
+    }
+
+    .footer-links-muni,
+    .footer-links-contact,
+    .footer-links-img {
+        padding-top: 2rem;
+    }
+
+    .promotional-video {
+        width: 90%;
+        height: 40%;
+    }
+
+    .section-p,
+    .swiper {
+        width: 100%;
+    }
+
+    .section h2 {
+        font-size: 2rem;
+    }
+
+  }
 

@@ -9,12 +9,18 @@
     <div class="hero-municipality">
         <div class="content">
             <div class="row">
-                <div class="col-xl-4 section-left-pane d-flex align-items-center" style="height: 100vh;">
-                    <div>
-                        <h2 class="">Sorsogon City</h2>
-                        <p class="">Officially the City of Sorsogon (Waray Sorsogon: Syudad san Sorsogon; Central Bikol: Siyudad nin Sorsogon; Filipino: Lungsod ng Sorsogon), is a 3rd class component city and capital of the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 182,237 people.</p>
+                <div class="col-xl-12 section-left-pane d-flex align-items-center hero-muni-content" style="">
+                    <div class="text-center">
+                        <div class="d-flex justify-content-center">
+                            <h2 class="">Sorsogon City</h2>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            <p class="">Officially the City of Sorsogon (Waray Sorsogon: Syudad san Sorsogon; Central Bikol: Siyudad nin Sorsogon; Filipino: Lungsod ng Sorsogon), is a 3rd class component city and capital of the province of Sorsogon, Philippines. According to the 2020 census, it has a population of 182,237 people.</p>
+                        </div>
                     </div>
                 </div>
+            </div>
+            <div class="row justify-content-center">
                 <div class="col-xl-8 d-flex align-items-center justify-content-center" style="height: 100vh; position: relative;">
                     <iframe src="https://www.youtube.com/embed/XsO0rzp2ObY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                     {{-- <div class="shape shape1"></div> --}}
@@ -74,7 +80,6 @@
                                         </div>
                                     </div>
                                 @endforeach
-                            ...
                             </div>
                             <!-- If we need pagination -->
                             <div class="swiper-pagination"></div>
@@ -147,7 +152,6 @@
                                         </div>
                                     </div>
                                 @endforeach
-                            ...
                             </div>
                             <!-- If we need pagination -->
                             <div class="swiper-pagination"></div>
@@ -226,7 +230,25 @@
                                         </div>
                                     </div>
                                 @endforeach
-                            ...
+                                <div class="swiper-slide">
+                                    <div class="card hotel-card">
+                                        <div class="card-body">
+                                            <h3>See more establishments</h3>
+                                            <div class="row">
+                                                <span class="location">
+                                                    {{-- <i class='bx bx-map' ></i> --}}
+                                                    in {{ $municipality }}
+                                                </span>
+                                            </div>
+                                            <div class="hero-buttons">
+                                                <button class="btn-hero">
+                                                    Explore
+                                                    <i class='bx bx-right-arrow-alt'></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                             <!-- If we need pagination -->
                             <div class="swiper-pagination"></div>
@@ -262,6 +284,28 @@
                 loop: false,
                 slidesPerView: 3,
                 spaceBetween: 10,
+                breakpoints: {
+                    // when window width is >= 320px
+                    320: {
+                    slidesPerView: 1,
+                    spaceBetween: 10
+                    },
+                    // when window width is >= 480px
+                    480: {
+                    slidesPerView: 1,
+                    spaceBetween: 10
+                    },
+                    // when window width is >= 640px
+                    640: {
+                    slidesPerView: 2,
+                    spaceBetween: 10
+                    },
+                    // when window width is >= 1024
+                    1024: {
+                    slidesPerView: 3,
+                    spaceBetween: 10
+                    }
+                },
 
                 // If we need pagination
                 pagination: {

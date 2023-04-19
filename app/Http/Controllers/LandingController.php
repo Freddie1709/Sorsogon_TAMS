@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Establishment;
 
 class LandingController extends Controller
 {
@@ -18,7 +19,19 @@ class LandingController extends Controller
 
     public function events()
     {
-        return view('events');
+        $establishments = Establishment::where('status', 'Accredited')->paginate(12);
+
+        $municipalities = Establishment::select(\DB::raw("municipality as municipalities"))
+                                    ->groupBy('municipalities')
+                                    ->orderBy('municipalities', 'asc')
+                                    ->pluck('municipalities');
+
+        $statuses = Establishment::select(\DB::raw("status as statuses"))
+                                    ->groupBy('statuses')
+                                    ->orderBy('statuses', 'asc')
+                                    ->pluck('statuses');
+
+        return view('events', compact('establishments', 'municipalities', 'statuses'));
     }
 
     public function spots()
@@ -28,6 +41,18 @@ class LandingController extends Controller
 
     public function establishments()
     {
-        return view('establishments');
+        $establishments = Establishment::where('status', 'Accredited')->paginate(12);
+
+        $municipalities = Establishment::select(\DB::raw("municipality as municipalities"))
+                                    ->groupBy('municipalities')
+                                    ->orderBy('municipalities', 'asc')
+                                    ->pluck('municipalities');
+
+        $statuses = Establishment::select(\DB::raw("status as statuses"))
+                                    ->groupBy('statuses')
+                                    ->orderBy('statuses', 'asc')
+                                    ->pluck('statuses');
+
+        return view('establishments', compact('establishments', 'municipalities', 'statuses'));
     }
 }
