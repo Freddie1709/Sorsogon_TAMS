@@ -38,7 +38,7 @@
                 <div class="col-lg-12">
                     <div class="card table-card">
                         <div class="card-body">
-                            <table class="table page-table" style="width: 100%">
+                            <table class="table" style="width: 100%">
                                 <thead>
                                     <th>Action</th>
                                     <th>Name</th>
@@ -55,7 +55,7 @@
                                                 <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $acc_establishment->id }}" type="button" class="btn-table show-tourists">
                                                     <i class='bx bx-group'></i>
                                                 </button>
-                                                <button data-tippy-content="Verified" data-tippy-arrow="false" data-bs-toggle="modal" data-bs-target="#infoModal" data-id="{{ $acc_establishment->id }} type="button" class="btn-table show-info">
+                                                <button data-tippy-content="Verified" data-tippy-arrow="false" data-bs-toggle="modal" data-bs-target="#infoModal" data-id="{{ $acc_establishment->id }}" type="button" class="btn-table show-info">
                                                     <i class='bx bx-window-open'></i>
                                                 </button>
                                                 
@@ -77,6 +77,9 @@
                                     @endforeach
                                 </tbody>
                             </table>
+                            <div class="row mt-5">
+                                {!! $acc_establishments->withQueryString()->links('pagination::bootstrap-5') !!}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -88,7 +91,7 @@
                 <div class="col-lg-12">
                     <div class="card table-card">
                         <div class="card-body">
-                            <table class="table page-table" style="width: 100%">
+                            <table class="table" style="width: 100%">
                                 <thead>
                                     <th>Action</th>
                                     <th>Name</th>
@@ -126,6 +129,9 @@
                                     @endforeach
                                 </tbody>
                             </table>
+                            <div class="row mt-5">
+                                {!! $non_acc_establishments->withQueryString()->links('pagination::bootstrap-5') !!}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -146,7 +152,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <table class="table page-table" style="width: 100%">
+                    <table class="table" style="width: 100%">
                         <thead>
                             <th>Name</th>
                             <th>Age</th>
@@ -235,22 +241,22 @@
                     $.ajax({
 
                         type: "GET",
-                        url: "/tams/establishments/get-info/" + id,
+                        url: "/establishments/get-info/" + id,
                         dataType: 'json',
                         success: function (response){
-                            console.log(response.owner.name);
+                            // console.log(response.owner.name);
 
                             $('#hotel_name').html(response.data.hotel_name);
                             $('#hotel_address').html(response.data.address);
                             $('#hotel_municipality').html(response.data.municipality);
                             $('#hotel_province').html(response.data.province);
                             $('#hotel_room').html(response.data.rooms);
-                            $('#hotel_owner').html(response.owner.name);
-                            $('#hotel_owner_position').html(response.owner.position);
-                            $('#hotel_owner_contact').html(response.owner.contact_no);
+                            // $('#hotel_owner').html(response.owner.name);
+                            // $('#hotel_owner_position').html(response.owner.position);
+                            // $('#hotel_owner_contact').html(response.owner.contact_no);
                             $('#hotel_desc').html(response.data.desc);
 
-                            var path = '/tams/establishments/verify/' + response.data.id;
+                            var path = '/establishments/verify/' + response.data.id;
 
                             $("#btn_approve").attr("href", path);
 
@@ -275,7 +281,7 @@
                     $.ajax({
 
                         type: "GET",
-                        url: "/tams/establishments/get-tourists/" + id,
+                        url: "/establishments/get-tourists/" + id,
                         dataType: 'json',
                         success: function (response){
                             var tr = '';

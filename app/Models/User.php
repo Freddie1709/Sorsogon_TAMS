@@ -26,6 +26,7 @@ class User extends Authenticatable
         'contact_no',
         'position',
         'municipality',
+        'assigned_hotel',
     ];
 
     /**
@@ -50,5 +51,10 @@ class User extends Authenticatable
     public function establishments()
     {
         return $this->hasMany(Establishment::class);
+    }
+
+    public function assigned()
+    {
+        return $this->hasOne(Establishment::class);
     }
 }

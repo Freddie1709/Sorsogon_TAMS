@@ -23,11 +23,17 @@ class Establishment extends Model
         'status',
         'isAccredited',
         'verified',
+        'manager',
     ];
 
     function owner()
     {
         return $this->belongsTo(User::class, 'owner_id');
+    }
+
+    function managers()
+    {
+        return $this->belongsTo(User::class, 'manager');
     }
 
     public function tourists()

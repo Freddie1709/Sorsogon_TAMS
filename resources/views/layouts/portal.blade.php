@@ -48,6 +48,7 @@
 
     {{-- Icons --}}
     <link href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 
     {{-- TinyMCE --}}
     <script src="https://cdn.tiny.cloud/1/0gi9ii1xyute0e1jx10sm5n1v3g8fqz86psea8bldtq24ojk/tinymce/6/tinymce.min.js"
@@ -137,12 +138,12 @@
                         </li>
                     @endif
 
-                    @if (Auth::user()->hasRole('hotelOwner'))
+                    @if (Auth::user()->hasRole(['hotelOwner', 'manager']))
                         <li class="nav-link {{ request()->segment(2) == 'my-hotel' ? 'nav-active' : '' }}"
                             data-tippy-content="My Hotel" data-tippy-arrow="false">
                             <a href="{{ route('my-hotel') }}">
                                 <i class='bx bxs-hotel icon'></i>
-                                <span class="text nav-text">My Hotel</span>
+                                <span class="text nav-text">Hotels</span>
                             </a>
                         </li>
 
@@ -151,6 +152,14 @@
                             <a href="{{ route('arrived-tourists') }}">
                                 <i class='bx bxs-plane-land icon'></i>
                                 <span class="text nav-text">Arrived Tourists</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-link {{ request()->segment(2) == 'arrived-tourists' ? 'nav-active' : '' }}"
+                            data-tippy-content="Arrived Tourists" data-tippy-arrow="false">
+                            <a href="{{ route('managers') }}">
+                                <i class='bx bxs-user-pin icon'></i>
+                                <span class="text nav-text">Managers</span>
                             </a>
                         </li>
 
@@ -402,6 +411,8 @@
         integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous">
     </script>
 
+    <script src="http://ajax.aspnetcdn.com/ajax/jquery.validate/1.11.1/jquery.validate.min.js"></script>
+
     {{-- Tippy --}}
     <script src="https://unpkg.com/tippy.js@6"></script>
 
@@ -489,7 +500,7 @@
 
         // DataTable
 
-        $('.table').DataTable({
+        $('.page-table').DataTable({
             scrollX: true,
             deferRender: true,
             pagingType: 'full_numbers',

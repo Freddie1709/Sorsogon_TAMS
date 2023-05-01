@@ -185,7 +185,7 @@
                 $.ajax({
 
                     type: "GET",
-                    url: "/tams/owner-reports/age/filter",
+                    url: "/owner-reports/age/filter",
                     data: {
                         'year':year,
                         'month':month,

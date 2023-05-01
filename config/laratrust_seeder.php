@@ -40,6 +40,10 @@ return [
         'hotelOwner' => [
             'users' => 'c,r,u,d',
             'profile' => 'r,u'
+        ],
+        'manager' => [
+            'users' => 'c,r,u,d',
+            'profile' => 'r,u'
         ]
     ],
 

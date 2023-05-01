@@ -28,6 +28,7 @@ return new class extends Migration
             $table->string('license_no')->nullable();
             $table->longText('desc')->nullable();
             $table->string('status')->nullable();
+            $table->string('manager')->nullable();
             $table->timestamps();
         });
     }

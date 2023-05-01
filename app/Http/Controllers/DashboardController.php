@@ -16,7 +16,7 @@ class DashboardController extends Controller
     
     public function dashboard()
     {
-        if (Auth::user()->hasRole('hotelOwner')) {
+        if (Auth::user()->hasRole(['hotelOwner','manager'])) {
             return redirect()->route('my-hotel');
         } else {
             $getdate = Carbon::now();
