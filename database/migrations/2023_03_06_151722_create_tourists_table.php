@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('continent')->nullable();
             $table->string('hotel')->nullable();
             $table->string('owner_id')->nullable();
+            $table->string('manager')->nullable();
             $table->string('id_type')->nullable();
             $table->string('id_no')->nullable();
             $table->string('email')->nullable();

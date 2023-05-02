@@ -17,6 +17,7 @@ class Tourist extends Model
         'continent',
         'hotel',
         'owner_id',
+        'manager',
         'id_type',
         'id_no',
         'email',

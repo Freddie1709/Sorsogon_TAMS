@@ -1997,6 +1997,11 @@ select.list-dt:focus {
     content: "\f236";
 }
 
+#progressbar #companion:before {
+    font-family: FontAwesome;
+    content: "\f0c0";
+}
+
 /*ProgressBar before any progress*/
 #progressbar li:before {
     width: 50px;

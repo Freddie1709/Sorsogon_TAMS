@@ -155,19 +155,21 @@
                             </a>
                         </li>
 
-                        <li class="nav-link {{ request()->segment(2) == 'arrived-tourists' ? 'nav-active' : '' }}"
-                            data-tippy-content="Arrived Tourists" data-tippy-arrow="false">
-                            <a href="{{ route('managers') }}">
-                                <i class='bx bxs-user-pin icon'></i>
-                                <span class="text nav-text">Managers</span>
-                            </a>
-                        </li>
-
                         <li class="nav-link {{ request()->segment(2) == 'owner-reports' ? 'nav-active' : '' }}"
                             data-tippy-content="Employees" data-tippy-arrow="false">
                             <a href="{{ route('owner.reports') }}">
                                 <i class='bx bxs-report icon'></i>
                                 <span class="text nav-text">Reports</span>
+                            </a>
+                        </li>
+                    @endif
+
+                    @if (Auth::user()->hasRole(['hotelOwner']))
+                        <li class="nav-link {{ request()->segment(2) == 'arrived-tourists' ? 'nav-active' : '' }}"
+                            data-tippy-content="Arrived Tourists" data-tippy-arrow="false">
+                            <a href="{{ route('managers') }}">
+                                <i class='bx bxs-user-pin icon'></i>
+                                <span class="text nav-text">Managers</span>
                             </a>
                         </li>
                     @endif
