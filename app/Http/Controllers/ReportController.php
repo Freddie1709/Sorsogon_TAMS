@@ -778,9 +778,16 @@ class ReportController extends Controller
                                 ->orderBy('created_At', 'desc')
                                 ->pluck('year');
 
-        $hotels = Establishment::where('owner_id', Auth::user()->id)
+        if(Auth::user()->hasRole('manager')) {
+            $hotels = Establishment::where('manager', Auth::user()->id)
                                 ->where('verified', 1)                        
                                 ->get();
+
+        } else {
+            $hotels = Establishment::where('owner_id', Auth::user()->id)
+                                ->where('verified', 1)                        
+                                ->get();
+        } 
 
         $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("MONTHNAME(created) as monthname"), \DB::raw("max(created) as created_At"))
                                 ->where(DB::raw("YEAR(created)"), "=", "0000")
@@ -809,10 +816,16 @@ class ReportController extends Controller
                                 ->orderBy('created_At', 'desc')
                                 ->pluck('year');
 
-        $hotels = Establishment::where('owner_id', Auth::user()->id)
+        if(Auth::user()->hasRole('manager')) {
+            $hotels = Establishment::where('manager', Auth::user()->id)
                                 ->where('verified', 1)                        
                                 ->get();
 
+        } else {
+            $hotels = Establishment::where('owner_id', Auth::user()->id)
+                                ->where('verified', 1)                        
+                                ->get();
+        } 
 
         $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("MONTHNAME(created) as monthname"), \DB::raw("max(created) as created_At"))
                                 ->where(DB::raw("YEAR(created)"), "=", "0000")
@@ -843,9 +856,16 @@ class ReportController extends Controller
                                 ->orderBy('created_At', 'desc')
                                 ->pluck('year');
 
-        $hotels = Establishment::where('owner_id', Auth::user()->id)
+        if(Auth::user()->hasRole('manager')) {
+            $hotels = Establishment::where('manager', Auth::user()->id)
                                 ->where('verified', 1)                        
                                 ->get();
+
+        } else {
+            $hotels = Establishment::where('owner_id', Auth::user()->id)
+                                ->where('verified', 1)                        
+                                ->get();
+        } 
     
         $touristDomestic = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("MONTHNAME(created) as monthname"), \DB::raw("max(created) as created_At"))
                                 ->where(DB::raw("YEAR(created)"), "=", "0000")
@@ -895,9 +915,16 @@ class ReportController extends Controller
                                 ->orderBy('created_At', 'desc')
                                 ->pluck('year');
 
-        $hotels = Establishment::where('owner_id', Auth::user()->id)
+        if(Auth::user()->hasRole('manager')) {
+            $hotels = Establishment::where('manager', Auth::user()->id)
                                 ->where('verified', 1)                        
-                                ->get();           
+                                ->get();
+
+        } else {
+            $hotels = Establishment::where('owner_id', Auth::user()->id)
+                                ->where('verified', 1)                        
+                                ->get();
+        }            
 
         $touristData = Tourist::select(\DB::raw("COUNT(*) as count"), \DB::raw("age as age"), \DB::raw("max(created) as created_At"))
                         ->where(DB::raw("YEAR(created)"), "=", "0000")

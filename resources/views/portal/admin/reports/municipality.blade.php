@@ -196,7 +196,7 @@
                 $.ajax({
 
                     type: "GET",
-                    url: "/tams/reports/municipality/filter",
+                    url: "/reports/municipality/filter",
                     data: {
                         'year':year,
                         'month':month,

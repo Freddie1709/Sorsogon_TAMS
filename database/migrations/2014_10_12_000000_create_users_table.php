@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('contact_no')->nullable();
             $table->string('position')->nullable();
             $table->string('municipality')->nullable();
+            $table->string('assigned_hotel')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

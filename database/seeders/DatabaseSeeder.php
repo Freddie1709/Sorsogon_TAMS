@@ -26,6 +26,6 @@ class DatabaseSeeder extends Seeder
         $this->call(UserSeeder::class);
         $this->call(CountrySeeder::class);
         // $this->call(TouristSeeder::class);
-        $this->call(EstablishmentSeeder::class);
+        // $this->call(EstablishmentSeeder::class);
     }
 }

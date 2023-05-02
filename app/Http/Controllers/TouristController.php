@@ -30,11 +30,20 @@ class TouristController extends Controller
 
     public function arrived()
     {
-        $establishments = Establishment::where('owner_id', Auth::user()->id)
+        if(Auth::user()->hasRole('manager')) {
+            $establishments = Establishment::where('manager', Auth::user()->id)
                                         ->where('verified', 1)
                                         ->get();
 
-        $tourists = Tourist::with('establishments')->where('owner_id', Auth::user()->id)->get(); 
+            $tourists = Tourist::with('establishments')->where('manager', Auth::user()->id)->get();
+
+        } else {
+            $establishments = Establishment::where('owner_id', Auth::user()->id)
+                                        ->where('verified', 1)
+                                        ->get();
+
+            $tourists = Tourist::with('establishments')->where('owner_id', Auth::user()->id)->get();
+        } 
 
         $countries = Country::all(); 
         
@@ -49,11 +58,12 @@ class TouristController extends Controller
             'type' => $request->input('type'),
             'continent' => $request->input('continent'),
             'hotel' => $request->input('hotel'),
-            'owner_id' => $request->input('owner_id'),
             'id_type' => $request->input('id_type'),
-            'id_no' => $request->input('id_no'),
+            'id_no' => $request->input('id_number'),
             'email' => $request->input('email'),
             'phone_no' => $request->input('phone_no'),
+            'manager' => $request->input('manager'),
+            'owner_id' => $request->input('owner'),
             // 'purpose' => $request->input('purpose'),
             'check_in' => $request->input('check_in'),
             'check_in_time' => $request->input('check_in_time'),
@@ -80,7 +90,6 @@ class TouristController extends Controller
         
         $saveCountry->save();
 
-
         if($request->is_companion){
 
             $companion_type = $request->companion_type;
@@ -102,7 +111,8 @@ class TouristController extends Controller
                     'type' => $companion_type[$l],
                     'continent' => $companion_continent[$l],
                     'hotel' => $request->input('hotel'),
-                    'owner_id' => $request->input('owner_id'),
+                    'manager' => $request->input('manager'),
+                    'owner_id' => $request->input('owner'),
                     'id_type' => $companion_id_type[$l],
                     'id_no' => $companion_id_number[$l],
                     // 'email' => $request->input('email'),

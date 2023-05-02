@@ -174,7 +174,7 @@
                 $.ajax({
 
                     type: "GET",
-                    url: "/tams/reports/filter",
+                    url: "/reports/filter",
                     data: {
                         'year':year,
                         'month':month
