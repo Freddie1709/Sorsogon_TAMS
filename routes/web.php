@@ -62,6 +62,9 @@ Route::post('/tourists/checkout', [App\Http\Controllers\TouristController::class
 Route::get('/events', [App\Http\Controllers\EventController::class, 'index'])->name('events')->middleware('auth');
 Route::post('/events/add', [App\Http\Controllers\EventController::class, 'add'])->name('add.events')->middleware('auth');
 
+Route::get('/hotel/events', [App\Http\Controllers\EventController::class, 'hotel_event_index'])->name('hotel.events')->middleware('auth');
+Route::post('/hotel/events/add', [App\Http\Controllers\EventController::class, 'hotel_event_add'])->name('hotel.add.events')->middleware('auth');
+
 // Hotspots
 Route::get('/hotspots', [App\Http\Controllers\HotspotController::class, 'index'])->name('hotspots')->middleware('auth');
 Route::post('/hotspots/add', [App\Http\Controllers\HotspotController::class, 'add'])->name('add.hotspots')->middleware('auth');

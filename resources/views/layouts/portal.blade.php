@@ -155,6 +155,14 @@
                             </a>
                         </li>
 
+                        <li class="nav-link {{ request()->segment(2) == 'events' ? 'nav-active' : '' }}"
+                            data-tippy-content="Employees" data-tippy-arrow="false">
+                            <a href="{{ route('hotel.events') }}">
+                                <i class='bx bxs-calendar-event icon'></i>
+                                <span class="text nav-text">Events</span>
+                            </a>
+                        </li>
+
                         <li class="nav-link {{ request()->segment(2) == 'owner-reports' ? 'nav-active' : '' }}"
                             data-tippy-content="Employees" data-tippy-arrow="false">
                             <a href="{{ route('owner.reports') }}">

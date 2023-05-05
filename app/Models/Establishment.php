@@ -41,5 +41,10 @@ class Establishment extends Model
         return $this->hasMany(Tourist::class);
     }
 
+    public function events()
+    {
+        return $this->hasMany(HotelEvent::class);
+    }
+
 
 }
