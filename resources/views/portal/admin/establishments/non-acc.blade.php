@@ -30,113 +30,53 @@
     </div>
 
     <div class="row">
-        <div class="tab-content" id="myTabContent">
-
-            {{-- Accredited Tab --}}
-
-            <div class="tab-pane fade show active" id="acc" role="tabpanel" aria-labelledby="acc-tab">
-                <div class="col-lg-12">
-                    <div class="card table-card">
-                        <div class="card-body">
-                            <table class="table" style="width: 100%">
-                                <thead>
-                                    <th>Action</th>
-                                    <th>Name</th>
-                                    <th>Address</th>
-                                    {{-- <th>Contact Person</th>
-                                    <th>Contact No.</th>
-                                    <th>Position</th> --}}
-                                    <th>Rooms</th>
-                                </thead>
-                                <tbody>
-                                    @foreach ($acc_establishments as $acc_establishment)
-                                        <tr>
-                                            <td class="td-action d-flex align-items-center gap-2">
-                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $acc_establishment->id }}" type="button" class="btn-table show-tourists">
-                                                    <i class='bx bx-group'></i>
-                                                </button>
-                                                <button data-tippy-content="Verified" data-tippy-arrow="false" data-bs-toggle="modal" data-bs-target="#infoModal" data-id="{{ $acc_establishment->id }}" type="button" class="btn-table show-info">
-                                                    <i class='bx bx-window-open'></i>
-                                                </button>
-                                                
-                                            </td>
-                                            <td>
-                                                <div class="d-flex gap-2">
-                                                    {{ $acc_establishment->hotel_name }}
-                                                    @if ($acc_establishment->verified == 1)
-                                                        <i class='bx bxs-check-circle dash-icon' style="color: #06a94d; margin-top: -2px;"></i>
-                                                    @endif
-                                                </div>
-                                            </td>
-                                            <td class="td-address">{{ $acc_establishment->address }}, {{ $acc_establishment->municipality }}, {{ $acc_establishment->province }}</td>
-                                            {{-- <td>{{ $acc_establishment->owner->name }}</td> --}}
-                                            {{-- <td>{{ $acc_establishment->owner->contact_no }}</td>
-                                            <td>{{ $acc_establishment->owner->position }}</td> --}}
-                                            <td class="td-rooms">{{ $acc_establishment->rooms }}</td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                            <div class="row mt-5">
-                                {!! $acc_establishments->withQueryString()->links('pagination::bootstrap-5') !!}
+        @foreach ($non_acc_establishments as $non_acc_establishment)
+    
+            <div class="col-xl-3 mb-5">
+                <div class="card hotel-card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <span class="est">Est. {{ $non_acc_establishment->est_date }}</span>
+        
+                            @if ($non_acc_establishment->verified == 1)
+                            <i class='bx bxs-check-circle dash-icon' style="color: #06a94d;"></i>
+                            @endif
+        
+                        </div>
+                        <h4>{{ $non_acc_establishment->hotel_name }}</h4>
+                        <div class="row">
+                            <span class="location">
+                                <i class='bx bx-map'></i>
+                                {{ $non_acc_establishment->address }}, {{ $non_acc_establishment->municipality }}, {{ $non_acc_establishment->province
+                                }}
+                            </span>
+                        </div>
+                        <div class="row">
+                            <span class="room">
+                                <i class='bx bx-bed'></i>
+                                {{ $non_acc_establishment->rooms }}
+                            </span>
+                        </div>
+                        {{-- <div class="row">
+                            <div class="desc">{!! $non_acc_establishment->desc !!}</div>
+                        </div> --}}
+                        <div class="stat d-flex align-items-center justify-content-between">
+                            @if ($non_acc_establishment->status)
+                            <span class="status">{{ $non_acc_establishment->status }}</span>
+                            @endif
+                            <div class="action-wpr">
+                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $non_acc_establishment->id }}" type="button" class="btn-table show-tourists">
+                                    <i class='bx bx-group'></i>
+                                </button>
+                                <button data-tippy-content="Verified" data-tippy-arrow="false" data-bs-toggle="modal" data-bs-target="#infoModal" data-id="{{ $non_acc_establishment->id }}" type="button" class="btn-table show-info">
+                                    <i class='bx bx-window-open'></i>
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-
-            {{-- Npn Accredited Tab --}}
-
-            <div class="tab-pane fade show" id="nonacc" role="tabpanel" aria-labelledby="nonacc-tab">
-                <div class="col-lg-12">
-                    <div class="card table-card">
-                        <div class="card-body">
-                            <table class="table" style="width: 100%">
-                                <thead>
-                                    <th>Action</th>
-                                    <th>Name</th>
-                                    <th>Address</th>
-                                    {{-- <th>Contact Person</th>
-                                    <th>Contact No.</th>
-                                    <th>Position</th> --}}
-                                    <th>Rooms</th>
-                                </thead>
-                                <tbody>
-                                    @foreach ($non_acc_establishments as $non_acc_establishment)
-                                        <tr>
-                                            <td class="td-action d-flex align-items-center gap-2">
-                                                <button data-tippy-content="Add new event" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#exampleModal" data-id="{{ $non_acc_establishment->id }}" type="button" class="btn-table show-tourists">
-                                                    <i class='bx bx-group'></i>
-                                                </button>
-                                                <button data-tippy-content="Verified" data-tippy-arrow="false"  data-bs-toggle="modal" data-bs-target="#infoModal" data-id="{{ $non_acc_establishment->id }} type="button" class="btn-table show-info">
-                                                    <i class='bx bx-window-open'></i>
-                                                </button>
-                                            </td>
-                                            <td>
-                                                <div class="d-flex gap-2">
-                                                    {{ $non_acc_establishment->hotel_name }}
-                                                    @if ($non_acc_establishment->verified == 1)
-                                                        <i class='bx bxs-check-circle dash-icon' style="color: #06a94d; margin-top: -2px;"></i>
-                                                    @endif
-                                                </div>
-                                            </td>
-                                            <td class="td-address">{{ $non_acc_establishment->address }}, {{ $non_acc_establishment->municipality }}, {{ $non_acc_establishment->province }}</td>
-                                            {{-- <td>{{ $non_acc_establishment->owner->name }}</td>
-                                            <td>{{ $non_acc_establishment->owner->contact_no }}</td>
-                                            <td>{{ $non_acc_establishment->owner->position }}</td> --}}
-                                            <td class="td-rooms">{{ $non_acc_establishment->rooms }}</td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                            <div class="row mt-5">
-                                {!! $non_acc_establishments->withQueryString()->links('pagination::bootstrap-5') !!}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        @endforeach
     </div>
 
     <!-- Modal -->

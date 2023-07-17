@@ -38,7 +38,8 @@ Route::get('logout', function ()
 Route::get('/overview', [App\Http\Controllers\DashboardController::class, 'dashboard'])->name('overview')->middleware('auth');
 
 // Establishments
-Route::get('/establishments', [App\Http\Controllers\EstablishmentController::class, 'establishments'])->name('establishments')->middleware('auth');
+Route::get('/establishments/accredited', [App\Http\Controllers\EstablishmentController::class, 'establishments_acc'])->name('establishments.accredited')->middleware('auth');
+Route::get('/establishments/non-accredited', [App\Http\Controllers\EstablishmentController::class, 'establishments_n_acc'])->name('establishments.nonaccredited')->middleware('auth');
 Route::get('/establishments/get-tourists/{id}', [App\Http\Controllers\EstablishmentController::class, 'getTourists'])->name('establishments.getTourists')->middleware('auth');
 Route::get('/establishments/get-info/{id}', [App\Http\Controllers\EstablishmentController::class, 'getInfo'])->name('establishments.getInfo')->middleware('auth');
 

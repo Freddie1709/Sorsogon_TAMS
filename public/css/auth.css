@@ -10,16 +10,26 @@
     src: url('/fonts/BARABARA-final.otf');
 }
 
+@font-face {
+    font-family: SARAH SCRIPT Regular;
+    src: url('/fonts/SARAH SCRIPT Regular.ttf');
+}
+
 :root {
     /* Fonts */
     --barabara: BARABARA-final;
-    --roboto: 'Roboto', sans-serif;
+    /* --poppins: 'Roboto', sans-serif; */
+    --sara: SARAH SCRIPT Regular;
+    --poppins: 'Poppins', sans-serif;
 
     /* Colors */
     --primaryColor: #d53240;
     --secondaryColor: #2874ac;
 }
 
+body {
+    overflow-x: hidden;
+}
 .card-body {
     padding: 0px;
 }
@@ -61,16 +71,21 @@
 }
 
 .auth-heading {
-    font-family: var(--barabara);
+    font-family: var(--poppins);
     font-weight: 700;
-    font-size: 1.3rem;
+    font-size: 30px;
+    line-height: 30px;
 
-    text-transform: uppercase;
+    /* text-transform: uppercase; */
+}
+
+.auth-icon {
+    font-size: 3rem;
 }
 
 .auth-subheading {
-    font-family: var(--roboto);
-    font-size: .8rem;
+    font-family: var(--poppins);
+    font-size: 12px;
 }
 
 .form-container {
@@ -82,15 +97,15 @@
 }
 
 .form-control {
-    border-radius: 10px;
+    border-radius: 30px;
 
     background-color: var(--body-color);
     color: var(--text-color);
 
     padding: 0.5rem 1.5rem;
 
-    font-size: 0.8rem;
-    font-family: var(--roboto);
+    font-size: 012px;
+    font-family: var(--poppins);
 
     transition: all 0.3s ease-in-out;
 }
@@ -104,22 +119,24 @@
     align-items: center;
     gap: 8px;
 
-    font-size: .8rem;
-    font-family: var(--roboto);
+    font-size: 12px;
+    font-family: var(--poppins);
     font-weight: 700;
 }
 
 .auth-links {
-    font-size: .8rem;
-    font-family: var(--roboto);
+    font-size: 12px;
+    font-family: var(--poppins);
     font-weight: 700;
     text-decoration: none;
 
-    color: #2874ac;
+    color: #000;
 }
 
 .btn-row {
-    margin-top: 1.5rem;
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
 }
 
 .btn {
@@ -127,7 +144,7 @@
 
     border-radius: 30px;
 
-    font-size: .8rem;
+    font-size: 12px;
     font-weight: 700;
 
     margin-bottom: 1rem;
@@ -138,7 +155,7 @@
 }
 
 .btn-form {
-    background-color: #d53240;
+    background-color: #2498ED;
     color: #fff;
 
     display: flex;
@@ -187,4 +204,147 @@
 
 .left-pane .auth-subheading {
     color: #fff;
+}
+
+.row {
+    padding-left: 0px;
+}
+
+.frm {
+    position: relative;
+    z-index: 2;
+    background-color: #fff;
+    padding: 0;
+    height: 100vh;
+}
+
+.auth-wpr {
+    display: flex;
+    align-items: center;
+
+    height: 100%;
+}
+
+.landing-link-wpr {
+    height: 100vh;
+    position: relative;
+}
+
+.vid-showcase {
+    height: 100%;
+    width: auto;
+    right: -40%;
+    position: absolute;
+}
+
+.landing-link-overlay {
+    background-color: #000;
+    opacity: .7;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 0;
+}
+
+.landing-link-content {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    height: 100%;
+
+    padding-left: 5rem;
+
+    display: flex;
+    align-items: center;
+
+}
+
+.site-heading {
+    font-family: var(--sara);
+    /* text-transform: uppercase; */
+    font-size: 7rem;
+
+    /* width: 50%; */
+
+    background: #fff;
+    /* background: -webkit-linear-gradient(to right, #24A3B6 9%, #6DBC83 23%, #FFB104 41%, #EE560A 79%, #CF1F1F 81%);
+    background: -moz-linear-gradient(to right, #24A3B6 9%, #6DBC83 23%, #FFB104 41%, #EE560A 79%, #CF1F1F 81%);
+    background: linear-gradient(to right, #24A3B6 9%, #6DBC83 23%, #FFB104 41%, #EE560A 79%, #CF1F1F 81%); */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    padding-left: 11px;
+    padding-right: 11px;
+
+    opacity: 1;
+
+}
+.site-heading1 {
+    font-family: var(--poppins);
+    text-transform: uppercase;
+    font-size: 1.3rem;
+    color: #fff;
+
+    letter-spacing: .6rem;
+
+    margin-top: -45px;
+
+    opacity: 1;
+
+    /* width: 50%; */
+}
+
+.hero-p {
+    font-family: var(--poppins);
+    font-weight: 400;
+    font-size: 12px;
+
+    margin-top: 2rem;
+
+    color: #fff;
+
+    width: 80%;
+    
+    /* width: 55%; */
+}
+
+.btn-video {
+    background-color: #fff;
+    color: #000;
+
+    font-size: 2rem;
+
+    height: 40px;
+    width: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* padding: .5rem; */
+
+    border: none;
+    border-radius: 100%;
+}
+
+.auth-footer {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+}
+
+.site-logo {
+    width: 83px;
+    height: 80px;
+
+    position: absolute;
+    bottom: 25px;
+    right: 30px;
+
+    z-index: 3;
 }

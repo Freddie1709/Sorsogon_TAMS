@@ -115,7 +115,7 @@
 
                         <li class="nav-link {{ request()->segment(2) == 'establishments' ? 'nav-active' : '' }}"
                             data-tippy-content="Establishments" data-tippy-arrow="false">
-                            <a href="{{ route('establishments') }}">
+                            <a href="{{ route('establishments.accredited') }}">
                                 <i class='bx bxs-building-house icon'></i>
                                 <span class="text nav-text">Establishments</span>
                             </a>

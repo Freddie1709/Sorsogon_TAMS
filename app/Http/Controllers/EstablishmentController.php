@@ -12,21 +12,38 @@ use Illuminate\Support\Facades\Hash;
 class EstablishmentController extends Controller
 {
     
-    public function establishments()
+    public function establishments_acc()
     {
         if(Auth::user()->hasRole('tourismOfficer'))
         {
             $municipality = Auth::user()->municipality;
 
             $acc_establishments = Establishment::where('status', 'Accredited')->where('municipality', $municipality)->get();
-            $non_acc_establishments = Establishment::where('status', 'Non-Accredited')->where('municipality', $municipality)->get();
+            // $non_acc_establishments = Establishment::where('status', 'Non-Accredited')->where('municipality', $municipality)->get();
 
         } else {
             $acc_establishments = Establishment::where('status', 'Accredited')->paginate(10);
+            // $non_acc_establishments = Establishment::where('status', 'Non-Accredited')->paginate(10);
+        }
+
+        return view('portal.admin.establishments.acc', compact('acc_establishments'));
+    }
+
+    public function establishments_n_acc()
+    {
+        if(Auth::user()->hasRole('tourismOfficer'))
+        {
+            $municipality = Auth::user()->municipality;
+
+            // $acc_establishments = Establishment::where('status', 'Accredited')->where('municipality', $municipality)->get();
+            $non_acc_establishments = Establishment::where('status', 'Non-Accredited')->where('municipality', $municipality)->get();
+
+        } else {
+            // $acc_establishments = Establishment::where('status', 'Accredited')->paginate(10);
             $non_acc_establishments = Establishment::where('status', 'Non-Accredited')->paginate(10);
         }
 
-        return view('portal.admin.establishments.index', compact('acc_establishments', 'non_acc_establishments'));
+        return view('portal.admin.establishments.non-acc', compact('non_acc_establishments'));
     }
 
     public function myHotel()
