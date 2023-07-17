@@ -13,7 +13,7 @@
 
     <div class="row">
         <div class="col-xl-4">
-            <a href="{{ route('establishments') }}" class="dash-link">
+            <a href="{{ route('establishments.accredited') }}" class="dash-link">
                 <div class="card hotel-card dash-card">
                     <div class="card-body">
                         <div>

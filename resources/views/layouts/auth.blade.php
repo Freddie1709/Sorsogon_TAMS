@@ -21,10 +21,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
     <style type="text/css">
         @font-face {
             font-family: BARABARA-final;
             src: url('{{ public_path('fonts/BARABARA-final.otf') }}');
+        }
+
+        @font-face {
+            font-family: SARAH SCRIPT Regular;
+            src: url('{{ public_path(' fonts/SARAH SCRIPT Regular.ttf') }}');
         }
     </style>
 
